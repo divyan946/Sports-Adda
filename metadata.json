@@ -1,0 +1,8 @@
+{
+  "name": "Sports Adda",
+  "description": "Enterprise Multi-Sport Management Platform with dynamic sport switching, youth to pro tier controls, live match scoring, tournament brackets, and fintech revenue operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
