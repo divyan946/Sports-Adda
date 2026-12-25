@@ -84,70 +84,75 @@ module.exports = {
   {
     id: 'data-architecture',
     title: '2. Flexible Data Architecture & Tech Stack',
-    subtitle: 'PostgreSQL JSONB schema for dynamic sport statistics without database bloating',
+    subtitle: 'MongoDB document & time-series collections for dynamic multi-sport statistics and IoT telemetry',
     badge: 'Database & Schema',
     content: `
-### Recommended Tech Stack
-* **Frontend:** Next.js 15+ / React 19 (Server Components for instantaneous initial hydration + Client Islands for real-time live score ticking and WebSocket listeners).
-* **Styling & Motion:** Tailwind CSS v4 + Motion for fluid score updates, bracket line connections, and scorekeeper dials.
-* **Backend API & Real-time:** Node.js Fastify / Express with Bun or Go microservices for low-latency live websocket broadcasts (<50ms).
-* **Database:** PostgreSQL with native \`JSONB\` columns, GIN indexing, and generated virtual columns for high-query performance, backed by Redis for sub-millisecond match cache.
+### Recommended Tech Stack (MERN + IoT + ML)
+* **Frontend:** React 19 + Vite + TypeScript (offline-ready Progressive Web App with Service Worker caching for live scorekeeping).
+* **Styling:** Tailwind CSS v4 with a daylight editorial dashboard layout.
+* **Backend API & Real-time:** Node.js + Express REST API with Socket.IO / WebSockets for low-latency live score broadcasts.
+* **Database:** **MongoDB** (local Community Server or **MongoDB Atlas** cloud) with **Mongoose** ODM—storing nested sport-specific stats naturally as BSON documents and ESP32 sensor streams in a native **time-series collection**.
 
-### Flexible JSONB Database Schema Strategy
-Instead of creating dozens of separate sport-specific tables (\`soccer_player_stats\`, \`basketball_player_stats\`, \`tennis_player_stats\`), we utilize a polymorphic, hybrid relational + JSONB schema:
-1. **Core Relational Attributes:** \`id\`, \`name\`, \`jersey_number\`, \`team_id\`, \`sport_code\`, \`tier\` stay strongly typed in SQL for index efficiency and foreign key integrity.
-2. **Dynamic Metrics JSONB (\`metrics\` column):** Sport-specific stats (e.g. \`goals\`, \`pass_accuracy\`, \`rebounds_per_game\`, \`serve_speed\`) are stored in a schema-validated JSONB document.
-3. **GIN Indexing:** Enables hyper-fast querying across nested sport metrics without schema migrations when introducing a new sport!
+### Flexible MongoDB Collection Strategy
+Instead of creating separate tables per sport (\`soccer_player_stats\`, \`basketball_player_stats\`, \`tennis_player_stats\`), MongoDB documents hold shared indexed fields alongside flexible sub-documents:
+1. **Core Indexed Fields:** \`teamId\`, \`sportCode\`, \`tier\`, and \`role\` stay strongly typed and compound-indexed for fast queries.
+2. **Dynamic Metrics Sub-document (\`metrics\`):** Sport-specific stats (\`goals\`, \`passAccuracy\`, \`rebounds\`, \`serveSpeed\`) live inside a flexible \`Mixed\` / schema-validated object—zero schema migrations when adding a new sport.
+3. **Time-Series IoT Collection (\`telemetrySamples\`):** Stores ESP32 wearable heart rate, ambient heat index, and lightning strike distances with automatic expiration (TTL) if desired.
     `,
     codeSnippets: [
       {
-        filename: 'schema.sql',
-        language: 'sql',
-        code: `-- Enable UUID and JSONB extensions
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+        filename: 'models/apexModels.ts',
+        language: 'typescript',
+        code: `import mongoose, { Schema } from 'mongoose';
 
--- Core Multi-Tenant Organizations
-CREATE TABLE organizations (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    name VARCHAR(255) NOT NULL,
-    tier VARCHAR(50) NOT NULL CHECK (tier IN ('youth', 'school', 'pro')),
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
+// 1. Multi-Sport Player Document (flexible metrics per sport)
+const PlayerSchema = new Schema({
+  teamId: { type: Schema.Types.ObjectId, ref: 'Team', index: true, required: true },
+  sportCode: { type: String, required: true, index: true }, // 'soccer' | 'basketball' | 'cricket' ...
+  tier: { type: String, enum: ['youth', 'school', 'pro'], required: true },
+  fullName: { type: String, required: true },
+  jerseyNumber: Number,
+  position: String,
+  status: { type: String, enum: ['active', 'injured', 'ineligible'], default: 'active' },
+  metrics: { type: Schema.Types.Mixed, default: {} }, // sport-specific stats
+  tierData: { type: Schema.Types.Mixed, default: {} }, // COPPA / GPA / biometric load
+}, { timestamps: true });
 
--- Teams Table
-CREATE TABLE teams (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    org_id UUID REFERENCES organizations(id) ON DELETE CASCADE,
-    sport_code VARCHAR(50) NOT NULL, -- 'soccer', 'basketball', etc.
-    name VARCHAR(255) NOT NULL,
-    division VARCHAR(100),
-    coach_name VARCHAR(255),
-    home_venue VARCHAR(255),
-    metadata JSONB DEFAULT '{}'::jsonb,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
+PlayerSchema.index({ sportCode: 1, teamId: 1 });
 
--- Polymorphic Players Table with Dynamic JSONB Metrics
-CREATE TABLE players (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    team_id UUID REFERENCES teams(id) ON DELETE CASCADE,
-    sport_code VARCHAR(50) NOT NULL,
-    first_name VARCHAR(100) NOT NULL,
-    last_name VARCHAR(100) NOT NULL,
-    jersey_number INT,
-    position VARCHAR(100),
-    status VARCHAR(50) DEFAULT 'active',
-    -- Sport-Specific Dynamic Statistics (xG, 3PT%, Aces, Touchdowns)
-    metrics JSONB NOT NULL DEFAULT '{}'::jsonb,
-    -- Tier-Specific Compliance & Operational Data (COPPA, GPA, Bio)
-    tier_data JSONB NOT NULL DEFAULT '{}'::jsonb,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
+// 2. IoT Wearable & Weather Telemetry (MongoDB Time-Series Collection)
+const TelemetrySchema = new Schema({
+  timestamp: { type: Date, required: true },
+  meta: {
+    athleteId: String,
+    deviceId: String, // e.g. 'ESP32-VEST-01'
+  },
+  heartRateBpm: Number,
+  coreTempC: Number,
+  sprintKmh: Number,
+  ambientTempC: Number,
+  humidityPct: Number,
+  lightningKm: Number,
+  batteryPct: Number,
+}, {
+  timeseries: { timeField: 'timestamp', metaField: 'meta', granularity: 'seconds' },
+});
 
--- GIN Index for rapid dynamic querying inside JSONB
-CREATE INDEX idx_players_metrics_gin ON players USING GIN (metrics);
-CREATE INDEX idx_players_tier_data_gin ON players USING GIN (tier_data);
-CREATE INDEX idx_players_sport_team ON players (sport_code, team_id);`,
+// 3. Academic Review Hub (Team of 4, Guide Meetings, Milestones)
+const AcademicProjectSchema = new Schema({
+  projectTitle: { type: String, required: true },
+  titleLocked: { type: Boolean, default: false },
+  teamLocked: { type: Boolean, default: false },
+  approvalStatus: { type: String, enum: ['pending', 'approved'], default: 'pending' },
+  guideName: String,
+  githubUrl: String,
+  members: [{ name: String, rollNo: String, role: String, sem6Contribution: String, sem7Contribution: String }],
+  meetings: [{ date: String, topic: String, actionItems: String, coordinates: String, photoUrl: String }],
+}, { timestamps: true });
+
+export const Player = mongoose.model('Player', PlayerSchema);
+export const TelemetrySample = mongoose.model('TelemetrySample', TelemetrySchema);
+export const AcademicProject = mongoose.model('AcademicProject', AcademicProjectSchema);`,
       },
     ],
   },
@@ -200,21 +205,21 @@ export async function handleStripeWebhook(req: Request, res: Response) {
       const session = event.data.object as Stripe.Checkout.Session;
       const { playerId, teamId, feeType, tournamentId } = session.metadata || {};
       
-      // Update registration status to 'paid' in PostgreSQL
-      await db.query(
-        \`UPDATE registrations SET payment_status = 'succeeded', stripe_payment_id = $1 
-         WHERE player_id = $2 AND tournament_id = $3\`,
-        [session.payment_intent, playerId, tournamentId]
+      // Update registration status to 'paid' in MongoDB
+      await Registration.findOneAndUpdate(
+        { playerId, tournamentId },
+        { paymentStatus: 'succeeded', stripePaymentId: session.payment_intent },
+        { new: true }
       );
       break;
     }
     case 'invoice.payment_succeeded': {
       const invoice = event.data.object as Stripe.Invoice;
-      // Auto-renew monthly academy tuition
-      await db.query(
-        \`UPDATE athlete_tuitions SET status = 'active', valid_until = NOW() + INTERVAL '1 month' 
-         WHERE stripe_subscription_id = $1\`,
-        [invoice.subscription]
+      const nextMonth = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+      // Auto-renew monthly academy tuition in MongoDB
+      await AthleteTuition.findOneAndUpdate(
+        { stripeSubscriptionId: invoice.subscription },
+        { status: 'active', validUntil: nextMonth }
       );
       break;
     }

@@ -11,6 +11,7 @@ import {
   Lock,
   MapPin,
   Plus,
+  Printer,
   Trash2,
   Unlock,
   Upload,
@@ -53,6 +54,8 @@ interface GuideMeetingLog {
 interface AcademicState {
   projectTitle: string;
   titleLocked: boolean;
+  teamLocked: boolean;
+  approvalStatus: 'pending' | 'approved';
   guideName: string;
   githubUrl: string;
   members: TeamMemberRecord[];
@@ -64,12 +67,13 @@ interface AcademicState {
 }
 
 const STORAGE_KEY = 'apex_pitch_academic_hub_v1';
-const GUIDELINES_PDF_PATH =
-  './assets/aistudio/ACFrOgAnkKtdz5duY173O7oXubW0vmk86taUbCWUIw5zzVkTNrT5HIyvft-odM7YVy5drnsmzgfDSoLBRcHcZiZ2GNNai2gDPg2y811QTmcpjcWATqfwosvWRtbavWSB7Wf65t_IQ0oXw76kgYmMwkLst-Inz3YkcAA3Kychhg___9dd76aa3.pdf';
+const GUIDELINES_PDF_PATH = './assets/aistudio/colege_guide_38348532.pdf';
 
 const DEFAULT_STATE: AcademicState = {
   projectTitle: 'Apex Pitch Group: AI & IoT-Enabled Multi-Sport Performance, Safety & Accreditation Platform',
   titleLocked: false,
+  teamLocked: false,
+  approvalStatus: 'pending',
   guideName: 'To be allocated after Presentation 1',
   githubUrl: 'https://github.com/your-username/apex-pitch-group',
   members: [
@@ -79,11 +83,11 @@ const DEFAULT_STATE: AcademicState = {
       rollNo: 'CSE-2026-001',
       role: 'Team Lead & Full-Stack Architecture',
       sem6Contribution: 'Core web platform, PWA offline mode, sport-switching engine, and GitHub CI workflow.',
-      sem7Contribution: 'Backend API deployment, database persistence, and end-to-end evaluation testing.',
+      sem7Contribution: 'Node.js/Express API deployment, MongoDB Atlas persistence, and end-to-end evaluation testing.',
     },
     {
       id: 'mem-2',
-      name: 'Team Member 2',
+      name: 'Soham',
       rollNo: 'CSE-2026-002',
       role: 'AI / ML Modeling & Analytics',
       sem6Contribution: 'ACWR workload model, logistic injury-risk scoring, and Elo match forecaster.',
@@ -91,7 +95,7 @@ const DEFAULT_STATE: AcademicState = {
     },
     {
       id: 'mem-3',
-      name: 'Team Member 3',
+      name: 'Kalpesh',
       rollNo: 'CSE-2026-003',
       role: 'IoT Firmware & Sensor Integration',
       sem6Contribution: 'ESP32 telemetry schema, JSON ingestion pipeline, and safety threshold logic.',
@@ -99,7 +103,7 @@ const DEFAULT_STATE: AcademicState = {
     },
     {
       id: 'mem-4',
-      name: 'Team Member 4',
+      name: 'Vedika',
       rollNo: 'CSE-2026-004',
       role: 'Security, QA & Documentation',
       sem6Contribution: 'RBAC workflows, Digital ID pass UI, Presentation 1–3 docs, and user testing.',
@@ -140,7 +144,7 @@ const DEFAULT_STATE: AcademicState = {
     {
       key: 'tech',
       label: 'Technologies and Tools',
-      value: 'React 19, TypeScript, Vite, Tailwind CSS, Progressive Web App (Service Worker), Python/scikit-learn (for offline model training in Sem 7), ESP32 C++/Arduino firmware, MQTT/HTTP JSON ingestion, Git & GitHub.',
+      value: 'React 19, TypeScript, Vite, Tailwind CSS, Progressive Web App (Service Worker), Node.js, Express, MongoDB & Mongoose (Atlas for Sem 7), Python/scikit-learn (offline model training), ESP32 C++/Arduino firmware, MQTT/HTTP JSON ingestion, Git & GitHub.',
     },
     {
       key: 'hardware',
@@ -155,7 +159,7 @@ const DEFAULT_STATE: AcademicState = {
     {
       key: 'plan',
       label: 'Implementation Plan (Sem 6 & Sem 7)',
-      value: 'Semester 6: Core architecture, multi-sport UI, PWA offline mode, algorithmic ML Lab, simulated IoT hub, and Presentation 1–3 reviews. Semester 7: Live backend/database persistence, physical ESP32 sensor integration, real dataset model validation, and final deployment.',
+      value: 'Semester 6: Core architecture, multi-sport UI, PWA offline mode, algorithmic ML Lab, simulated IoT hub, and Presentation 1–3 reviews. Semester 7: Live Node.js/Express + MongoDB Atlas persistence, physical ESP32 sensor integration, real dataset model validation, and final deployment.',
     },
   ],
   futureWork: [
@@ -177,22 +181,22 @@ const DEFAULT_STATE: AcademicState = {
     {
       key: 'newFeatures',
       label: 'Proposed Additional Features (Semester 7)',
-      value: 'Full-stack Express/PostgreSQL or Firestore backend with real Auth/RBAC, physical ESP32 sensor bench prototype over MQTT/HTTPS, automated tournament bracket optimization, and computer-vision highlight/pose tracking prototype.',
+      value: 'Full-stack Node.js, Express, and MongoDB (Mongoose / Atlas) backend with real Auth/RBAC, physical ESP32 sensor bench prototype over MQTT/HTTPS, automated tournament bracket optimization, and computer-vision highlight/pose tracking prototype.',
     },
     {
       key: 'techImprovements',
       label: 'Technical Improvements & Enhancements',
-      value: 'Fit and cross-validate injury-risk weights in Python/scikit-learn (reporting ROC-AUC, precision, recall), add WebSocket live score synchronization across devices, and harden API validation & security rules.',
+      value: 'Fit and cross-validate injury-risk weights in Python/scikit-learn (reporting ROC-AUC, precision, recall), store IoT telemetry in MongoDB time-series collections, add WebSocket live score synchronization, and harden API validation & security rules.',
     },
     {
       key: 'sem7Outcomes',
       label: 'Expected Outcomes for Semester 7',
-      value: 'Production-deployed multi-user web/PWA system streaming real hardware sensor data, statistically benchmarked ML predictions exported via CSV, and final IEEE-format project report for viva evaluation.',
+      value: 'Production-deployed multi-user web/PWA system backed by MongoDB Atlas streaming real hardware sensor data, statistically benchmarked ML predictions exported via CSV, and final IEEE-format project report for viva evaluation.',
     },
     {
       key: 'timeline',
       label: 'Tentative Timeline for Completion',
-      value: 'Weeks 1–4: Backend API, database & Auth. Weeks 5–8: ESP32 hardware wiring (MAX30102, DHT22, RC522, AS3935) & live MQTT bridge. Weeks 9–12: Dataset ML training & cross-validation. Weeks 13–16: Load/security testing, report & final viva.',
+      value: 'Weeks 1–4: Express API, MongoDB schemas (Mongoose) & Auth. Weeks 5–8: ESP32 hardware wiring (MAX30102, DHT22, RC522, AS3935) & live MQTT bridge. Weeks 9–12: Dataset ML training & cross-validation. Weeks 13–16: Load/security testing, report & final viva.',
     },
   ],
   references: [
@@ -208,7 +212,7 @@ const DEFAULT_STATE: AcademicState = {
     { id: 'm4', semester: 'sem6', phase: 'Presentation 2', title: 'Demonstrate AI/ML ACWR injury-risk simulator & Elo forecaster', done: true },
     { id: 'm5', semester: 'sem6', phase: 'Presentation 3', title: 'Demonstrate IoT JSON ingestion, z-score anomaly alerts & RFID validator', done: true },
     { id: 'm6', semester: 'sem6', phase: 'Presentation 3', title: 'Submit Future Work Plan document for Semester 7 continuation', done: false },
-    { id: 'm7', semester: 'sem7', phase: 'Presentation 1', title: 'Connect persistent database, real Auth/RBAC, and server API endpoints', done: false },
+    { id: 'm7', semester: 'sem7', phase: 'Presentation 1', title: 'Connect MongoDB Atlas (Mongoose), Express API endpoints, and real Auth/RBAC', done: false },
     { id: 'm8', semester: 'sem7', phase: 'Presentation 2', title: 'Wire physical ESP32 HR/weather/RFID bench prototype to ingestion API', done: false },
     { id: 'm9', semester: 'sem7', phase: 'Presentation 2', title: 'Validate ML injury model on labeled sports workload dataset', done: false },
     { id: 'm10', semester: 'sem7', phase: 'Presentation 3', title: 'Complete final performance testing, IEEE report, and viva demonstration', done: false },
@@ -228,15 +232,30 @@ const RUBRIC_ITEMS = [
   { id: 9, criterion: 'Presentation skills and technical understanding', mappedTo: 'Exportable Presentation 1–3 structured summary copy button' },
 ];
 
+const PLACEHOLDER_MEMBER_NAMES: Record<string, string> = {
+  'Team Member 2': 'Soham',
+  'Team Member 3': 'Kalpesh',
+  'Team Member 4': 'Vedika',
+};
+
 function loadSavedState(): AcademicState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<AcademicState>;
+    const savedMembers =
+      Array.isArray(parsed.members) && parsed.members.length > 0
+        ? parsed.members.slice(0, 4).map((m) => ({
+            ...m,
+            name: PLACEHOLDER_MEMBER_NAMES[m.name] ?? m.name,
+          }))
+        : DEFAULT_STATE.members;
     return {
       ...DEFAULT_STATE,
       ...parsed,
-      members: Array.isArray(parsed.members) && parsed.members.length > 0 ? parsed.members.slice(0, 4) : DEFAULT_STATE.members,
+      teamLocked: typeof parsed.teamLocked === 'boolean' ? parsed.teamLocked : false,
+      approvalStatus: parsed.approvalStatus === 'approved' ? 'approved' : 'pending',
+      members: savedMembers,
       proposal: Array.isArray(parsed.proposal) && parsed.proposal.length > 0 ? parsed.proposal : DEFAULT_STATE.proposal,
       futureWork: Array.isArray(parsed.futureWork) && parsed.futureWork.length > 0 ? parsed.futureWork : DEFAULT_STATE.futureWork,
       references: typeof parsed.references === 'string' ? parsed.references : DEFAULT_STATE.references,
@@ -297,14 +316,14 @@ export const AcademicHub: React.FC = () => {
   };
 
   const addMember = () => {
-    if (state.members.length >= 4) return;
+    if (state.teamLocked || state.members.length >= 4) return;
     setState((prev) => ({
       ...prev,
       members: [
         ...prev.members,
         {
           id: `mem-${Date.now()}`,
-          name: `Team Member ${prev.members.length + 1}`,
+          name: `Member ${prev.members.length + 1}`,
           rollNo: '',
           role: 'Contributor',
           sem6Contribution: '',
@@ -315,7 +334,7 @@ export const AcademicHub: React.FC = () => {
   };
 
   const removeMember = (id: string) => {
-    if (state.members.length <= 1) return;
+    if (state.teamLocked || state.members.length <= 1) return;
     setState((prev) => ({
       ...prev,
       members: prev.members.filter((m) => m.id !== id),
@@ -394,8 +413,10 @@ export const AcademicHub: React.FC = () => {
   const copyPresentationOutline = () => {
     const lines = [
       'ONE-YEAR PROJECT PROPOSAL & FUTURE WORK PLAN (SEM 6 & SEM 7, 2026–2027)',
-      `Faculty Guide: ${state.guideName}`,
-      `GitHub Repository: ${state.githubUrl}`,
+      `Department Approval Status (Sec 4.8): ${state.approvalStatus === 'approved' ? 'Approved' : 'Pending Presentation 1'}`,
+      `Title Locked (Sec 1.4): ${state.titleLocked ? 'Yes' : 'No'} | Team Locked (Sec 1.3): ${state.teamLocked ? 'Yes' : 'No'}`,
+      `Faculty Guide (Sec 5.1): ${state.guideName}`,
+      `GitHub Repository (Sec 9.3): ${state.githubUrl}`,
       '',
       '=== PRESENTATION 1: PROJECT APPROVAL ===',
       ...state.proposal.map((f, idx) => `${idx + 1}. ${f.label}\n${f.value}\n`),
@@ -456,42 +477,50 @@ export const AcademicHub: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#283548] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#575652]">
             <span>Academic Year 2026–2027</span>
             <span aria-hidden="true">·</span>
             <span>Semester 6 &amp; Semester 7</span>
             <span aria-hidden="true">·</span>
             <span>CSE Department</span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-[#141413] tracking-tight">
             College Project Guidelines &amp; Review Hub
           </h2>
-          <p className="text-sm text-slate-400 max-w-3xl">
+          <p className="text-sm text-[#575652] max-w-3xl">
             Tracks every requirement from the One-Year Project Guidelines (Coordinator: Pravesh Kumar Dwivedi · HOD: Dr. Sumitra Menaria). Edits save automatically in your browser so everything works offline in VS Code.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 print:hidden">
           <button
             type="button"
             onClick={copyPresentationOutline}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-4 py-2 bg-[#14532D] hover:bg-[#166534] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
             {copiedSummary ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedSummary ? 'Copied full outline' : 'Copy full report outline'}</span>
           </button>
           <button
             type="button"
-            onClick={exportBackupJson}
-            className="px-3.5 py-2 bg-[#151C28] hover:bg-[#1E293B] border border-[#283548] text-slate-200 rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+            onClick={() => window.print()}
+            className="px-3.5 py-2 bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-[#141413] rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Download className="w-3.5 h-3.5 text-cyan-400" />
+            <Printer className="w-3.5 h-3.5 text-[#14532D]" />
+            <span>Print / PDF</span>
+          </button>
+          <button
+            type="button"
+            onClick={exportBackupJson}
+            className="px-3.5 py-2 bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-[#141413] rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Download className="w-3.5 h-3.5 text-[#1E3A4C]" />
             <span>Export JSON</span>
           </button>
-          <label className="px-3.5 py-2 bg-[#151C28] hover:bg-[#1E293B] border border-[#283548] text-slate-200 rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-            <Upload className="w-3.5 h-3.5 text-amber-400" />
+          <label className="px-3.5 py-2 bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-[#141413] rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+            <Upload className="w-3.5 h-3.5 text-[#B45309]" />
             <span>Import JSON</span>
             <input type="file" accept="application/json" onChange={importBackupJson} className="hidden" />
           </label>
@@ -499,28 +528,28 @@ export const AcademicHub: React.FC = () => {
             href={GUIDELINES_PDF_PATH}
             target="_blank"
             rel="noreferrer"
-            className="px-3.5 py-2 bg-[#151C28] hover:bg-[#1E293B] border border-[#283548] text-slate-200 rounded-lg text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-3.5 py-2 bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-[#141413] rounded-lg text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            <FileText className="w-3.5 h-3.5 text-emerald-400" />
+            <FileText className="w-3.5 h-3.5 text-[#14532D]" />
             <span>Open Guidelines PDF</span>
           </a>
         </div>
       </div>
       {backupNotice && (
-        <div className="bg-[#151C28] border border-emerald-500/40 rounded-lg px-4 py-2 text-xs text-emerald-300">
+        <div className="bg-white border border-[#14532D]/40 rounded-lg px-4 py-2 text-xs text-[#14532D]">
           {backupNotice}
         </div>
       )}
 
       {/* Quick Metadata Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-4 space-y-1.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs text-[#575652]">
             <span>Approved title status</span>
             <button
               type="button"
               onClick={() => setState((prev) => ({ ...prev, titleLocked: !prev.titleLocked }))}
-              className="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 cursor-pointer"
+              className="flex items-center gap-1 text-[#14532D] hover:text-[#14532D] cursor-pointer"
             >
               {state.titleLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
               <span>{state.titleLocked ? 'Locked' : 'Lock title'}</span>
@@ -538,14 +567,14 @@ export const AcademicHub: React.FC = () => {
                 proposal: prev.proposal.map((f) => (f.key === 'title' ? { ...f, value: val } : f)),
               }));
             }}
-            className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg px-2.5 py-1.5 text-xs text-white disabled:opacity-70 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-2.5 py-1.5 text-xs text-[#141413] disabled:opacity-70 focus:outline-none focus:border-[#14532D]"
           />
-          <p className="text-xs text-slate-400">Section 1.4: Cannot change after departmental approval.</p>
+          <p className="text-xs text-[#575652]">Section 1.4: Cannot change after departmental approval.</p>
         </div>
 
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-4 space-y-1.5">
-          <label htmlFor="github-repo-input" className="text-xs text-slate-400 flex items-center gap-1.5">
-            <GitBranch className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-4 space-y-1.5">
+          <label htmlFor="github-repo-input" className="text-xs text-[#575652] flex items-center gap-1.5">
+            <GitBranch className="w-3.5 h-3.5 text-[#14532D]" />
             <span>GitHub repository link (Section 9.3)</span>
           </label>
           <div className="flex gap-2">
@@ -554,7 +583,7 @@ export const AcademicHub: React.FC = () => {
               type="url"
               value={state.githubUrl}
               onChange={(e) => setState((prev) => ({ ...prev, githubUrl: e.target.value }))}
-              className="flex-1 min-w-0 bg-[#0B0F17] border border-[#283548] rounded-lg px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
+              className="flex-1 min-w-0 bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
             />
             {state.githubUrl.startsWith('http') && (
               <a
@@ -562,42 +591,60 @@ export const AcademicHub: React.FC = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Open GitHub repository"
-                className="px-2.5 py-1.5 bg-[#0B0F17] border border-[#283548] rounded-lg text-slate-300 hover:text-white flex items-center"
+                className="px-2.5 py-1.5 bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg text-[#575652] hover:text-[#141413] flex items-center"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
-          <p className="text-xs text-slate-400">Keep commits updated before each review presentation.</p>
+          <p className="text-xs text-[#575652]">Keep commits updated before each review presentation.</p>
         </div>
 
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-4 space-y-1.5">
-          <label htmlFor="guide-name-input" className="text-xs text-slate-400 flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Allocated faculty guide</span>
-          </label>
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-4 space-y-1.5">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#575652]">
+            <label htmlFor="guide-name-input" className="flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-[#14532D]" />
+              <span>Faculty guide (Sec 5.1)</span>
+            </label>
+            <select
+              aria-label="Department approval status"
+              value={state.approvalStatus}
+              onChange={(e) =>
+                setState((prev) => ({
+                  ...prev,
+                  approvalStatus: e.target.value === 'approved' ? 'approved' : 'pending',
+                }))
+              }
+              className="bg-[#F5F5F0] border border-[#E2E1DB] rounded px-1.5 py-0.5 text-[11px] font-medium text-[#141413] focus:outline-none focus:border-[#14532D]"
+            >
+              <option value="pending">Pending approval</option>
+              <option value="approved">Approved by dept.</option>
+            </select>
+          </div>
           <input
             id="guide-name-input"
             type="text"
             value={state.guideName}
             onChange={(e) => setState((prev) => ({ ...prev, guideName: e.target.value }))}
-            className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+            className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-2.5 py-1.5 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
           />
-          <p className="text-xs font-mono tabular-nums text-slate-400">
-            Progress: {completedCount} / {totalMilestones} milestones · {state.meetings.length} logged meetings
+          <p className="text-xs font-mono tabular-nums text-[#575652]">
+            {state.approvalStatus === 'pending'
+              ? 'Guide assigned after Presentation 1 approval'
+              : `Progress: ${completedCount}/${totalMilestones} · ${state.meetings.length} meetings`}
           </p>
         </div>
       </div>
 
       {/* Section Tabs */}
-      <div className="flex items-center gap-1 bg-[#151C28] border border-[#283548] p-1 rounded-xl overflow-x-auto">
+      <div className="flex items-center gap-1 bg-white border border-[#E2E1DB] p-1 rounded-lg overflow-x-auto print:hidden">
         {([
           { id: 'proposal', label: 'Presentation 1 (10)' },
           { id: 'future', label: 'Sem 7 Future Plan & Refs' },
           { id: 'team', label: `Team (${state.members.length}/4)` },
-          { id: 'roadmap', label: 'Pres 2 & 3 / Roadmap' },
+          { id: 'roadmap', label: 'All 6 Presentations' },
           { id: 'meetings', label: `Guide Meetings (${state.meetings.length})` },
-          { id: 'rubric', label: 'Evaluation Rubric (9)' },
+          { id: 'rubric', label: 'Compliance & Rubric' },
         ] as const).map((tab) => (
           <button
             key={tab.id}
@@ -605,8 +652,8 @@ export const AcademicHub: React.FC = () => {
             onClick={() => setSection(tab.id)}
             className={`px-3.5 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               section === tab.id
-                ? 'bg-emerald-600 text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#14532D] text-white'
+                : 'text-[#575652] hover:text-[#141413]'
             }`}
           >
             {tab.label}
@@ -616,16 +663,16 @@ export const AcademicHub: React.FC = () => {
 
       {/* Presentation 1 Required Fields */}
       {section === 'proposal' && (
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-4">
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-white">Presentation 1 — Project Approval Content (Section 4.4)</h3>
-            <p className="text-xs text-slate-400">Edit any section below before your classroom approval presentation.</p>
+            <h3 className="text-sm font-semibold text-[#141413]">Presentation 1 — Project Approval Content (Section 4.4)</h3>
+            <p className="text-xs text-[#575652]">Edit any section below before your classroom approval presentation.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {state.proposal.map((field, index) => (
               <div key={field.key} className="space-y-1.5">
-                <label htmlFor={`prop-${field.key}`} className="text-xs font-medium text-slate-200 block">
+                <label htmlFor={`prop-${field.key}`} className="text-xs font-medium text-[#141413] block">
                   {String(index + 1).padStart(2, '0')}. {field.label}
                 </label>
                 <textarea
@@ -634,7 +681,7 @@ export const AcademicHub: React.FC = () => {
                   disabled={field.key === 'title' && state.titleLocked}
                   value={field.value}
                   onChange={(e) => updateProposalField(field.key, e.target.value)}
-                  className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg p-3 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500 disabled:opacity-70"
+                  className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg p-3 text-xs text-[#141413] leading-relaxed focus:outline-none focus:border-[#14532D] disabled:opacity-70"
                 />
               </div>
             ))}
@@ -645,17 +692,17 @@ export const AcademicHub: React.FC = () => {
       {/* Semester 7 Future Work Plan (Section 7) & References (Section 9.5) */}
       {section === 'future' && (
         <div className="space-y-6">
-          <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-4">
+          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
             <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-white">Future Work Plan for Semester 7 (Section 7)</h3>
-              <p className="text-xs text-slate-400">
+              <h3 className="text-sm font-semibold text-[#141413]">Future Work Plan for Semester 7 (Section 7)</h3>
+              <p className="text-xs text-[#575652]">
                 Required at the end of Semester 6 to demonstrate how the project expands into Semester 7.
               </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {state.futureWork.map((field, index) => (
                 <div key={field.key} className="space-y-1.5">
-                  <label htmlFor={`fw-${field.key}`} className="text-xs font-medium text-slate-200 block">
+                  <label htmlFor={`fw-${field.key}`} className="text-xs font-medium text-[#141413] block">
                     {String(index + 1).padStart(2, '0')}. {field.label}
                   </label>
                   <textarea
@@ -663,17 +710,17 @@ export const AcademicHub: React.FC = () => {
                     rows={3}
                     value={field.value}
                     onChange={(e) => updateFutureWorkField(field.key, e.target.value)}
-                    className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg p-3 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg p-3 text-xs text-[#141413] leading-relaxed focus:outline-none focus:border-[#14532D]"
                   />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-3">
+          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
             <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-white">References &amp; Acknowledgements (Section 9.5)</h3>
-              <p className="text-xs text-slate-400">
+              <h3 className="text-sm font-semibold text-[#141413]">References &amp; Acknowledgements (Section 9.5)</h3>
+              <p className="text-xs text-[#575652]">
                 Acknowledge all research papers, open-source libraries, datasets, and hardware datasheets used.
               </p>
             </div>
@@ -681,7 +728,7 @@ export const AcademicHub: React.FC = () => {
               rows={5}
               value={state.references}
               onChange={(e) => setState((prev) => ({ ...prev, references: e.target.value }))}
-              className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg p-3 text-xs font-mono text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg p-3 text-xs font-mono text-[#141413] leading-relaxed focus:outline-none focus:border-[#14532D]"
             />
           </div>
         </div>
@@ -689,39 +736,55 @@ export const AcademicHub: React.FC = () => {
 
       {/* Team Formation (Max 4) */}
       {section === 'team' && (
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-4">
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-emerald-400" />
-                <h3 className="text-sm font-semibold text-white">Team Members &amp; Individual Contributions (Max 4 Students)</h3>
+                <Users className="w-4 h-4 text-[#14532D]" />
+                <h3 className="text-sm font-semibold text-[#141413]">Team Members &amp; Individual Contributions (Max 4 Students)</h3>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#575652]">
                 Section 1.3: Membership cannot change after final submission. Document each student's Sem 6 and Sem 7 work for individual evaluation.
               </p>
             </div>
-            {state.members.length < 4 && (
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={addMember}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                onClick={() => setState((prev) => ({ ...prev, teamLocked: !prev.teamLocked }))}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 border ${
+                  state.teamLocked
+                    ? 'bg-[#EFEFE9] border-[#CECCC4] text-[#141413]'
+                    : 'bg-white border-[#E2E1DB] text-[#14532D] hover:bg-[#F5F5F0]'
+                }`}
               >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add member</span>
+                {state.teamLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                <span>{state.teamLocked ? 'Team locked' : 'Lock team'}</span>
               </button>
-            )}
+              {!state.teamLocked && state.members.length < 4 && (
+                <button
+                  type="button"
+                  onClick={addMember}
+                  className="px-3 py-1.5 bg-[#14532D] hover:bg-[#166534] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add member</span>
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="space-y-4 divide-y divide-[#283548]">
+          <div className="space-y-4 divide-y divide-[#E2E1DB]">
             {state.members.map((member, idx) => (
               <div key={member.id} className="pt-4 first:pt-0 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-emerald-400">Member {idx + 1}</span>
-                  {state.members.length > 1 && (
+                  <span className="text-xs font-semibold text-[#14532D]">
+                    Member {idx + 1} — {member.name || 'Unnamed'}
+                  </span>
+                  {!state.teamLocked && state.members.length > 1 && (
                     <button
                       type="button"
                       onClick={() => removeMember(member.id)}
-                      className="text-xs text-slate-400 hover:text-red-400 flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-[#575652] hover:text-[#B91C1C] flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Remove</span>
@@ -732,44 +795,46 @@ export const AcademicHub: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <input
                     type="text"
+                    disabled={state.teamLocked}
                     value={member.name}
                     onChange={(e) => updateMember(member.id, { name: e.target.value })}
                     placeholder="Full name"
-                    className="bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs text-[#141413] disabled:opacity-70 focus:outline-none focus:border-[#14532D]"
                   />
                   <input
                     type="text"
+                    disabled={state.teamLocked}
                     value={member.rollNo}
                     onChange={(e) => updateMember(member.id, { rollNo: e.target.value })}
                     placeholder="Roll number"
-                    className="bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
+                    className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs font-mono text-[#141413] disabled:opacity-70 focus:outline-none focus:border-[#14532D]"
                   />
                   <input
                     type="text"
                     value={member.role}
                     onChange={(e) => updateMember(member.id, { role: e.target.value })}
                     placeholder="Assigned role"
-                    className="bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs text-slate-400 block">Semester 6 contribution</label>
+                    <label className="text-xs text-[#575652] block">Semester 6 contribution</label>
                     <textarea
                       rows={2}
                       value={member.sem6Contribution}
                       onChange={(e) => updateMember(member.id, { sem6Contribution: e.target.value })}
-                      className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs text-slate-400 block">Semester 7 planned enhancement</label>
+                    <label className="text-xs text-[#575652] block">Semester 7 planned enhancement</label>
                     <textarea
                       rows={2}
                       value={member.sem7Contribution}
                       onChange={(e) => updateMember(member.id, { sem7Contribution: e.target.value })}
-                      className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
                     />
                   </div>
                 </div>
@@ -786,22 +851,22 @@ export const AcademicHub: React.FC = () => {
             const items = state.milestones.filter((m) => m.semester === sem);
             const done = items.filter((m) => m.done).length;
             return (
-              <div key={sem} className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-4">
+              <div key={sem} className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <CalendarCheck2 className="w-4 h-4 text-emerald-400" />
-                    <h3 className="text-sm font-semibold text-white">
+                    <CalendarCheck2 className="w-4 h-4 text-[#14532D]" />
+                    <h3 className="text-sm font-semibold text-[#141413]">
                       {sem === 'sem6' ? 'Semester 6 — Foundation & Prototype' : 'Semester 7 — Future Work & Hardware Integration'}
                     </h3>
                   </div>
-                  <span className="text-xs font-mono tabular-nums text-slate-400">
+                  <span className="text-xs font-mono tabular-nums text-[#575652]">
                     {done} / {items.length}
                   </span>
                 </div>
 
-                <div className="w-full h-1.5 bg-[#0B0F17] rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-[#F5F5F0] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-emerald-500 transition-all duration-200"
+                    className="h-full bg-[#15803D] transition-all duration-200"
                     style={{ width: `${items.length ? (done / items.length) * 100 : 0}%` }}
                   />
                 </div>
@@ -810,19 +875,19 @@ export const AcademicHub: React.FC = () => {
                   {items.map((item) => (
                     <label
                       key={item.id}
-                      className="flex items-start gap-3 p-3 rounded-lg bg-[#0B0F17] border border-[#283548] hover:border-[#334155] cursor-pointer"
+                      className="flex items-start gap-3 p-3 rounded-lg bg-[#F5F5F0] border border-[#E2E1DB] hover:border-[#CECCC4] cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={item.done}
                         onChange={() => toggleMilestone(item.id)}
-                        className="mt-0.5 accent-emerald-500 cursor-pointer"
+                        className="mt-0.5 accent-[#14532D] cursor-pointer"
                       />
                       <div className="space-y-0.5 text-xs">
-                        <p className={item.done ? 'text-slate-400 line-through' : 'text-white font-medium'}>
+                        <p className={item.done ? 'text-[#575652] line-through' : 'text-[#141413] font-medium'}>
                           {item.title}
                         </p>
-                        <p className="text-slate-400">{item.phase}</p>
+                        <p className="text-[#575652]">{item.phase}</p>
                       </div>
                     </label>
                   ))}
@@ -831,30 +896,51 @@ export const AcademicHub: React.FC = () => {
             );
           })}
 
-          <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-3">
-            <h3 className="text-sm font-semibold text-white">Presentation 2 — Mid-Term Review Checklist</h3>
-            <p className="text-xs text-slate-400">After faculty guide allocation (Section 6)</p>
-            <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-5">
+          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
+            <h3 className="text-sm font-semibold text-[#141413]">Sem 6 Presentation 2 — Mid-Term Review Checklist</h3>
+            <p className="text-xs text-[#575652]">After faculty guide allocation (Section 6)</p>
+            <ul className="space-y-1.5 text-xs text-[#575652] list-disc pl-5">
               <li>Work completed so far &amp; technical research summary</li>
               <li>System architecture and project design (see Blueprint tab)</li>
               <li>Technologies and tools implemented</li>
               <li>Live demonstration of initial prototype modules</li>
               <li>Technical challenges faced and solutions adopted</li>
-              <li>Individual contributions of each team member</li>
+              <li>Individual contributions (Divyan Jain, Soham, Kalpesh, Vedika)</li>
             </ul>
           </div>
 
-          <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-3">
-            <h3 className="text-sm font-semibold text-white">Presentation 3 — End-Term Review Checklist</h3>
-            <p className="text-xs text-slate-400">Final review per semester (Section 6)</p>
-            <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-5">
+          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
+            <h3 className="text-sm font-semibold text-[#141413]">Sem 6 Presentation 3 — End-Term Review Checklist</h3>
+            <p className="text-xs text-[#575652]">Final review of Semester 6 (Section 6)</p>
+            <ul className="space-y-1.5 text-xs text-[#575652] list-disc pl-5">
               <li>Overall project implementation &amp; working model demo</li>
               <li>Completed modules and functionalities</li>
               <li>Results and observations (export CSV from AI Lab &amp; IoT Hub)</li>
               <li>Technical achievements and honest current limitations</li>
               <li>Individual contributions of each team member</li>
-              <li>Pending work and Semester 7 Future Work Plan</li>
+              <li>Pending work and Semester 7 Future Work Plan (Section 7)</li>
             </ul>
+          </div>
+
+          <div className="lg:col-span-2 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
+            <h3 className="text-sm font-semibold text-[#141413]">Semester 7 — Continuation Review Schedule (3 Presentations)</h3>
+            <p className="text-xs text-[#575652]">
+              Section 6 requires the same three-presentation structure during Semester 7, focused on substantial development, hardware integration, and final completion.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="p-3 rounded-lg bg-[#F5F5F0] border border-[#E2E1DB] space-y-1">
+                <p className="font-semibold text-[#141413]">Sem 7 Presentation 1</p>
+                <p className="text-[#575652]">Express API, MongoDB Atlas database (Mongoose), real user Auth/RBAC, and revised Sem 7 timeline.</p>
+              </div>
+              <div className="p-3 rounded-lg bg-[#F5F5F0] border border-[#E2E1DB] space-y-1">
+                <p className="font-semibold text-[#141413]">Sem 7 Presentation 2</p>
+                <p className="text-[#575652]">Physical ESP32 sensor integration (MAX30102, DHT22, RC522, AS3935) and ML dataset cross-validation.</p>
+              </div>
+              <div className="p-3 rounded-lg bg-[#F5F5F0] border border-[#E2E1DB] space-y-1">
+                <p className="font-semibold text-[#141413]">Sem 7 Presentation 3</p>
+                <p className="text-[#575652]">Full system testing, security hardening, IEEE project report, and final viva demonstration.</p>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -862,21 +948,21 @@ export const AcademicHub: React.FC = () => {
       {/* Faculty Guide Meeting Log (Geotagged Photos) */}
       {section === 'meetings' && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          <form onSubmit={addMeeting} className="xl:col-span-5 bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-4">
-            <h3 className="text-sm font-semibold text-white">Log Faculty Guide Meeting (Section 9.1)</h3>
+          <form onSubmit={addMeeting} className="xl:col-span-5 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
+            <h3 className="text-sm font-semibold text-[#141413]">Log Faculty Guide Meeting (Section 9.1)</h3>
             <div className="space-y-1">
-              <label htmlFor="mtg-date" className="text-xs text-slate-400 block">Meeting date</label>
+              <label htmlFor="mtg-date" className="text-xs text-[#575652] block">Meeting date</label>
               <input
                 id="mtg-date"
                 type="date"
                 value={meetingDate}
                 onChange={(e) => setMeetingDate(e.target.value)}
-                className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="mtg-topic" className="text-xs text-slate-400 block">Discussion topic</label>
+              <label htmlFor="mtg-topic" className="text-xs text-[#575652] block">Discussion topic</label>
               <input
                 id="mtg-topic"
                 type="text"
@@ -884,24 +970,24 @@ export const AcademicHub: React.FC = () => {
                 value={meetingTopic}
                 onChange={(e) => setMeetingTopic(e.target.value)}
                 placeholder="e.g. Reviewed ACWR model and ESP32 sensor plan"
-                className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="mtg-actions" className="text-xs text-slate-400 block">Action items</label>
+              <label htmlFor="mtg-actions" className="text-xs text-[#575652] block">Action items</label>
               <textarea
                 id="mtg-actions"
                 rows={2}
                 value={meetingActions}
                 onChange={(e) => setMeetingActions(e.target.value)}
                 placeholder="Next steps assigned by faculty guide"
-                className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="mtg-coords" className="text-xs text-slate-400 block">GPS coordinates (geotag proof)</label>
+              <label htmlFor="mtg-coords" className="text-xs text-[#575652] block">GPS coordinates (geotag proof)</label>
               <div className="flex gap-2">
                 <input
                   id="mtg-coords"
@@ -909,74 +995,74 @@ export const AcademicHub: React.FC = () => {
                   value={meetingCoords}
                   onChange={(e) => setMeetingCoords(e.target.value)}
                   placeholder="Lat, Lng"
-                  className="flex-1 min-w-0 bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
+                  className="flex-1 min-w-0 bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
                 />
                 <button
                   type="button"
                   onClick={captureLocation}
-                  className="px-3 py-2 bg-[#0B0F17] hover:bg-[#1E293B] border border-[#283548] rounded-lg text-xs text-emerald-400 flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+                  className="px-3 py-2 bg-[#F5F5F0] hover:bg-[#EFEFE9] border border-[#E2E1DB] rounded-lg text-xs text-[#14532D] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Capture GPS</span>
                 </button>
               </div>
-              {geoStatus && <p className="text-xs text-slate-400">{geoStatus}</p>}
+              {geoStatus && <p className="text-xs text-[#575652]">{geoStatus}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="mtg-photo" className="text-xs text-slate-400 block">Attach geotagged meeting photo</label>
+              <label htmlFor="mtg-photo" className="text-xs text-[#575652] block">Attach geotagged meeting photo</label>
               <input
                 id="mtg-photo"
                 type="file"
                 accept="image/*"
                 onChange={handlePhotoUpload}
-                className="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#1E293B] file:text-slate-200 hover:file:bg-[#283548] cursor-pointer"
+                className="block w-full text-xs text-[#575652] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#EFEFE9] file:text-[#141413] hover:file:bg-[#E2E1DB] cursor-pointer"
               />
-              {meetingPhotoName && <p className="text-xs text-emerald-400">Attached: {meetingPhotoName}</p>}
+              {meetingPhotoName && <p className="text-xs text-[#14532D]">Attached: {meetingPhotoName}</p>}
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold cursor-pointer"
+              className="w-full py-2.5 bg-[#14532D] hover:bg-[#166534] text-white rounded-lg text-xs font-semibold cursor-pointer"
             >
               Save meeting log
             </button>
           </form>
 
-          <div className="xl:col-span-7 bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-4">
-            <h3 className="text-sm font-semibold text-white">Recorded Guide Meetings</h3>
+          <div className="xl:col-span-7 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
+            <h3 className="text-sm font-semibold text-[#141413]">Recorded Guide Meetings</h3>
             {state.meetings.length === 0 ? (
-              <div className="py-12 text-center text-xs text-slate-400 space-y-1">
+              <div className="py-12 text-center text-xs text-[#575652] space-y-1">
                 <p>No guide meetings recorded yet.</p>
                 <p>Add your first meeting with GPS coordinates and a geotagged photo on the left.</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {state.meetings.map((m) => (
-                  <div key={m.id} className="p-4 bg-[#0B0F17] border border-[#283548] rounded-lg flex flex-col sm:flex-row gap-4">
+                  <div key={m.id} className="p-4 bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg flex flex-col sm:flex-row gap-4">
                     {m.photoDataUrl && (
                       <img
                         src={m.photoDataUrl}
                         alt={m.topic}
-                        className="w-full sm:w-28 h-24 object-cover rounded-md border border-[#283548] shrink-0"
+                        className="w-full sm:w-28 h-24 object-cover rounded-md border border-[#E2E1DB] shrink-0"
                       />
                     )}
                     <div className="flex-1 min-w-0 space-y-1 text-xs">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="font-semibold text-white">{m.topic}</p>
+                        <p className="font-semibold text-[#141413]">{m.topic}</p>
                         <button
                           type="button"
                           onClick={() => deleteMeeting(m.id)}
-                          className="text-slate-400 hover:text-red-400 cursor-pointer shrink-0"
+                          className="text-[#575652] hover:text-[#B91C1C] cursor-pointer shrink-0"
                           aria-label="Delete meeting log"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <p className="text-slate-400 font-mono">
+                      <p className="text-[#575652] font-mono">
                         {m.date} · {m.coordinates}
                       </p>
-                      <p className="text-slate-300 leading-relaxed">{m.actionItems}</p>
+                      <p className="text-[#575652] leading-relaxed">{m.actionItems}</p>
                     </div>
                   </div>
                 ))}
@@ -986,32 +1072,145 @@ export const AcademicHub: React.FC = () => {
         </div>
       )}
 
-      {/* Evaluation Criteria Rubric (Section 8) */}
+      {/* Guideline Compliance Audit (Sections 1–9) & Evaluation Criteria Rubric (Section 8) */}
       {section === 'rubric' && (
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl overflow-hidden">
-          <div className="p-5 border-b border-[#283548]">
-            <h3 className="text-sm font-semibold text-white">Evaluation Criteria Coverage (Section 8)</h3>
-            <p className="text-xs text-slate-400">How Apex Pitch Group maps to each departmental grading criterion.</p>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="bg-[#0B0F17] text-slate-400 border-b border-[#283548]">
-                  <th className="py-3 px-4 font-medium w-12">#</th>
-                  <th className="py-3 px-3 font-medium">College Criterion</th>
-                  <th className="py-3 px-4 font-medium">Evidence in Apex Pitch Group</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#283548]">
-                {RUBRIC_ITEMS.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#1E293B]/50">
-                    <td className="py-3 px-4 font-mono tabular-nums text-slate-400">{item.id}</td>
-                    <td className="py-3 px-3 font-medium text-white">{item.criterion}</td>
-                    <td className="py-3 px-4 text-slate-300">{item.mappedTo}</td>
+        <div className="space-y-6">
+          <div className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
+            <div className="p-5 border-b border-[#E2E1DB]">
+              <h3 className="text-sm font-semibold text-[#141413]">College Guideline Compliance Check (Sections 1–9)</h3>
+              <p className="text-xs text-[#575652]">Live audit against the One-Year Project Guidelines PDF (Sem 6 &amp; Sem 7, 2026–2027).</p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="bg-[#F5F5F0] text-[#575652] border-b border-[#E2E1DB]">
+                    <th className="py-3 px-4 font-medium w-20">Section</th>
+                    <th className="py-3 px-3 font-medium">Requirement</th>
+                    <th className="py-3 px-3 font-medium w-32">Status</th>
+                    <th className="py-3 px-4 font-medium">Notes</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#E2E1DB]">
+                  {[
+                    {
+                      sec: '1.1–1.3',
+                      req: 'Team of max 4 students & membership lock',
+                      status: state.members.length <= 4 && state.members.length > 0 ? (state.teamLocked ? 'Ready' : 'Action needed') : 'Action needed',
+                      tone: state.teamLocked ? 'ok' : 'warn',
+                      note: `${state.members.map((m) => m.name).join(', ')} (${state.members.length}/4)${state.teamLocked ? ' — locked.' : ' — lock team after final submission.'}`,
+                    },
+                    {
+                      sec: '1.4',
+                      req: 'Project title locked after approval',
+                      status: state.titleLocked ? 'Ready' : 'Action needed',
+                      tone: state.titleLocked ? 'ok' : 'warn',
+                      note: state.titleLocked ? 'Title locked per departmental rule.' : 'Lock title once Presentation 1 approves it.',
+                    },
+                    {
+                      sec: '2–3',
+                      req: 'Preferred domain (AI/ML, IoT, Multidisciplinary)',
+                      status: 'Ready',
+                      tone: 'ok',
+                      note: 'Includes ACWR/logistic injury ML, Elo forecasting, ESP32 telemetry & RFID validation.',
+                    },
+                    {
+                      sec: '4 & 5',
+                      req: 'Presentation 1 (10 items) & dept. approval',
+                      status: state.approvalStatus === 'approved' ? 'Ready' : 'Pending',
+                      tone: state.approvalStatus === 'approved' ? 'ok' : 'warn',
+                      note: 'All 10 proposal fields filled. Mark Approved once faculty signs off and assigns a guide.',
+                    },
+                    {
+                      sec: '6 & 7',
+                      req: '3 presentations/sem & Sem 7 Future Work Plan',
+                      status: 'Ready',
+                      tone: 'ok',
+                      note: 'All 6 presentation reviews and all 7 Section 7 future work fields documented.',
+                    },
+                    {
+                      sec: '9.1',
+                      req: 'Guide meetings with geotagged photo proof',
+                      status: state.meetings.some((m) => m.photoDataUrl && m.coordinates && !m.coordinates.startsWith('Pending'))
+                        ? 'Ready'
+                        : 'Action needed',
+                      tone: state.meetings.some((m) => m.photoDataUrl && m.coordinates && !m.coordinates.startsWith('Pending'))
+                        ? 'ok'
+                        : 'warn',
+                      note: `${state.meetings.length} meeting(s) logged. Upload real GPS-tagged photos after guide allocation.`,
+                    },
+                    {
+                      sec: '9.3',
+                      req: 'GitHub repository progress link',
+                      status: state.githubUrl && !state.githubUrl.includes('your-username') ? 'Ready' : 'Action needed',
+                      tone: state.githubUrl && !state.githubUrl.includes('your-username') ? 'ok' : 'warn',
+                      note: state.githubUrl.includes('your-username')
+                        ? 'Replace placeholder URL with your real GitHub repository link.'
+                        : state.githubUrl,
+                    },
+                    {
+                      sec: '9.5',
+                      req: 'References & acknowledgements',
+                      status: state.references.trim().length > 20 ? 'Ready' : 'Action needed',
+                      tone: state.references.trim().length > 20 ? 'ok' : 'warn',
+                      note: 'Gabbett (2016), Elo (1978), libraries, and sensor datasheets cited.',
+                    },
+                    {
+                      sec: '2.7',
+                      req: 'Sem 7 hardware, backend & real ML validation',
+                      status: 'Sem 7 target',
+                      tone: 'info',
+                      note: 'Currently browser-local & simulated; connect MongoDB Atlas, ESP32 sensors & real dataset in Sem 7.',
+                    },
+                  ].map((row) => (
+                    <tr key={row.sec} className="hover:bg-[#F5F5F0]">
+                      <td className="py-3 px-4 font-mono text-[#575652]">{row.sec}</td>
+                      <td className="py-3 px-3 font-medium text-[#141413]">{row.req}</td>
+                      <td className="py-3 px-3">
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap ${
+                            row.tone === 'ok'
+                              ? 'bg-[#DCFCE7] text-[#14532D]'
+                              : row.tone === 'info'
+                              ? 'bg-[#E0F2FE] text-[#1E3A4C]'
+                              : 'bg-[#FEF3C7] text-[#92400E]'
+                          }`}
+                        >
+                          {row.status}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 text-[#575652]">{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
+            <div className="p-5 border-b border-[#E2E1DB]">
+              <h3 className="text-sm font-semibold text-[#141413]">Evaluation Criteria Coverage (Section 8)</h3>
+              <p className="text-xs text-[#575652]">How Apex Pitch Group maps to each departmental grading criterion.</p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="bg-[#F5F5F0] text-[#575652] border-b border-[#E2E1DB]">
+                    <th className="py-3 px-4 font-medium w-12">#</th>
+                    <th className="py-3 px-3 font-medium">College Criterion</th>
+                    <th className="py-3 px-4 font-medium">Evidence in Apex Pitch Group</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E1DB]">
+                  {RUBRIC_ITEMS.map((item) => (
+                    <tr key={item.id} className="hover:bg-[#F5F5F0]">
+                      <td className="py-3 px-4 font-mono tabular-nums text-[#575652]">{item.id}</td>
+                      <td className="py-3 px-3 font-medium text-[#141413]">{item.criterion}</td>
+                      <td className="py-3 px-4 text-[#575652]">{item.mappedTo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

@@ -1,21 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  FinancialMetric, 
-  Match, 
-  MatchEvent, 
-  NewsItem, 
-  OrgTier, 
-  Player, 
-  SportType, 
+import {
+  FinancialMetric,
+  Match,
+  MatchEvent,
+  NewsItem,
+  OrgTier,
+  Player,
+  SportType,
   UserProfile,
-  UserRole 
+  UserRole,
 } from './types';
-import { 
-  INITIAL_FINANCIALS, 
-  INITIAL_MATCHES, 
-  INITIAL_NEWS, 
-  INITIAL_PLAYERS, 
-  INITIAL_TEAMS 
+import {
+  INITIAL_FINANCIALS,
+  INITIAL_MATCHES,
+  INITIAL_NEWS,
+  INITIAL_PLAYERS,
+  INITIAL_TEAMS,
 } from './data/mockData';
 import { MOCK_USER_PROFILES } from './data/mockUsers';
 import { Header } from './components/Header';
@@ -37,7 +37,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { AiAnalyticsLab } from './components/AiAnalyticsLab';
 import { IotTelemetryHub } from './components/IotTelemetryHub';
 import { AcademicHub } from './components/AcademicHub';
-import { WifiOff, Download } from 'lucide-react';
+import { WifiOff } from 'lucide-react';
 
 export default function App() {
   const [currentSport, setCurrentSport] = useState<SportType>('soccer');
@@ -45,18 +45,15 @@ export default function App() {
   const [currentRole, setCurrentRole] = useState<UserRole>('admin');
   const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
 
-  // User Identity & Auth State
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(MOCK_USER_PROFILES.admin);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup'>('login');
   const [isIdentityPassModalOpen, setIsIdentityPassModalOpen] = useState(false);
 
-  // App & PWA Install State
   const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isOnline, setIsOnline] = useState<boolean>(true);
 
-  // Application Data States (persisted locally for offline VS Code use)
   const [matches, setMatches] = useState<Match[]>(() => {
     try {
       const saved = window.localStorage.getItem('apg_matches_v1');
@@ -65,7 +62,7 @@ export default function App() {
       return INITIAL_MATCHES;
     }
   });
-  const [teams, setTeams] = useState(INITIAL_TEAMS);
+  const [teams] = useState(INITIAL_TEAMS);
   const [players, setPlayers] = useState<Player[]>(() => {
     try {
       const saved = window.localStorage.getItem('apg_players_v1');
@@ -102,19 +99,14 @@ export default function App() {
     }
   }, [matches, players, financials, news]);
 
-  // Interaction Modals & Navigation state
   const [selectedMatchId, setSelectedMatchId] = useState<string>(INITIAL_MATCHES[0].id);
   const [isStripeModalOpen, setIsStripeModalOpen] = useState(false);
   const [isWithdrawalModalOpen, setIsWithdrawalModalOpen] = useState(false);
   const [stripeCheckoutType, setStripeCheckoutType] = useState<'registration' | 'tuition' | 'ticket'>('registration');
-  const [activePushAlert, setActivePushAlert] = useState<{ title: string; message: string } | null>({
-    title: 'Apex Pitch Group App Active',
-    message: 'App shell initialized. Offline pitch mode and real-time referee WebSockets ready.',
-  });
+  const [activePushAlert, setActivePushAlert] = useState<{ title: string; message: string } | null>(null);
 
   const liveMatchesCount = matches.filter((m) => m.status === 'live').length;
 
-  // PWA Install Event Listener & Online/Offline status
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
@@ -123,12 +115,12 @@ export default function App() {
 
     const handleOnline = () => {
       setIsOnline(true);
-      handleTriggerPushAlert('Connection Restored', 'Back online! Syncing match telemetry with Apex Pitch Group servers.');
+      handleTriggerPushAlert('Connection Restored', 'Back online. Match data is synced locally.');
     };
 
     const handleOffline = () => {
       setIsOnline(false);
-      handleTriggerPushAlert('Pitch Offline Mode Active', 'You are currently offline. Match scoring & rosters cached locally.');
+      handleTriggerPushAlert('Offline Mode Active', 'Match scoring and rosters remain cached on this device.');
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
@@ -142,7 +134,6 @@ export default function App() {
     };
   }, []);
 
-  // Handlers
   const handleUpdateMatch = (updatedMatch: Match) => {
     setMatches((prev) => prev.map((m) => (m.id === updatedMatch.id ? updatedMatch : m)));
   };
@@ -155,13 +146,7 @@ export default function App() {
     };
 
     setMatches((prev) =>
-      prev.map((m) => {
-        if (m.id !== matchId) return m;
-        return {
-          ...m,
-          events: [newEvt, ...m.events],
-        };
-      })
+      prev.map((m) => (m.id !== matchId ? m : { ...m, events: [newEvt, ...m.events] }))
     );
   };
 
@@ -193,7 +178,7 @@ export default function App() {
       category,
       date: new Date().toISOString().replace('T', ' ').substring(0, 16),
       status: 'succeeded' as const,
-      customer: 'Stripe Authenticated User',
+      customer: 'Authenticated Account',
       sport: currentSport,
       tier: currentTier,
     };
@@ -211,8 +196,8 @@ export default function App() {
     }));
 
     handleTriggerPushAlert(
-      'Payment Received (Stripe)',
-      `Successfully processed payment of $${amount}.00 for ${description}.`
+      'Payment Recorded',
+      `Processed $${amount}.00 for ${description}.`
     );
   };
 
@@ -224,7 +209,7 @@ export default function App() {
   ) => {
     const newTx = {
       id: `tx-po-${Date.now()}`,
-      description: `Bank Withdrawal / Payout (${speed === 'instant' ? 'Instant RTP' : 'ACH Standard'}) - ${memo}`,
+      description: `Payout (${speed === 'instant' ? 'Instant' : 'ACH Standard'}) — ${memo}`,
       amount,
       category: 'payout' as const,
       date: new Date().toISOString().replace('T', ' ').substring(0, 16),
@@ -242,8 +227,8 @@ export default function App() {
     }));
 
     handleTriggerPushAlert(
-      'Stripe Bank Withdrawal Dispatched',
-      `Successfully initiated ${speed === 'instant' ? 'instant' : 'standard'} withdrawal of $${amount.toLocaleString()} to ${destination}.`
+      'Payout Dispatched',
+      `Initiated ${speed} withdrawal of $${amount.toLocaleString()} to ${destination}.`
     );
   };
 
@@ -252,8 +237,8 @@ export default function App() {
     if (MOCK_USER_PROFILES[newRole]) {
       setCurrentUser(MOCK_USER_PROFILES[newRole]);
       handleTriggerPushAlert(
-        'Identity Role Switched',
-        `Active identity updated to ${MOCK_USER_PROFILES[newRole].name} (${newRole.toUpperCase()} - ${MOCK_USER_PROFILES[newRole].sportsIdNumber}).`
+        'Role Switched',
+        `Viewing as ${MOCK_USER_PROFILES[newRole].name} (${MOCK_USER_PROFILES[newRole].sportsIdNumber}).`
       );
     }
   };
@@ -263,10 +248,7 @@ export default function App() {
     setCurrentRole(user.role);
     setCurrentSport(user.sport);
     setCurrentTier(user.tier);
-    handleTriggerPushAlert(
-      'Signed In Successfully',
-      `Welcome back, ${user.name}! Verified Pass: ${user.sportsIdNumber} (${user.role.toUpperCase()}).`
-    );
+    handleTriggerPushAlert('Signed In', `Welcome back, ${user.name}. Pass ${user.sportsIdNumber}.`);
   };
 
   const handleSignUpSuccess = (newUser: UserProfile) => {
@@ -274,24 +256,16 @@ export default function App() {
     setCurrentRole(newUser.role);
     setCurrentSport(newUser.sport);
     setCurrentTier(newUser.tier);
-    handleTriggerPushAlert(
-      'Digital Sports ID Issued',
-      `Accreditation granted to ${newUser.name}. Sports Pass #${newUser.sportsIdNumber} is active.`
-    );
+    handleTriggerPushAlert('Sports ID Issued', `Pass ${newUser.sportsIdNumber} is active for ${newUser.name}.`);
   };
 
   const handleSignOut = () => {
     setCurrentUser(null);
-    handleTriggerPushAlert(
-      'Signed Out',
-      'You have been logged out of the Apex Pitch Group platform. Guest browsing mode active.'
-    );
+    handleTriggerPushAlert('Signed Out', 'You are now browsing as a guest.');
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-black">
-      
-      {/* Top Application Header */}
+    <div className="min-h-screen bg-[#F5F5F0] text-[#141413] flex flex-col font-sans selection:bg-[#14532D] selection:text-white">
       <Header
         currentSport={currentSport}
         onSportChange={setCurrentSport}
@@ -300,34 +274,24 @@ export default function App() {
         currentRole={currentRole}
         onRoleChange={handleRoleChange}
         liveMatchesCount={liveMatchesCount}
-        onOpenLiveScores={() => {
-          setActiveTab('live-scores');
-        }}
-        onOpenBlueprint={() => {
-          setActiveTab('blueprint');
-        }}
+        onOpenLiveScores={() => setActiveTab('live-scores')}
+        onOpenBlueprint={() => setActiveTab('blueprint')}
         currentUser={currentUser}
         onOpenAuth={(mode) => {
           setAuthModalMode(mode);
           setIsAuthModalOpen(true);
         }}
-        onOpenIdentityPass={() => {
-          setIsIdentityPassModalOpen(true);
-        }}
-        onOpenInstallApp={() => {
-          setIsInstallModalOpen(true);
-        }}
+        onOpenIdentityPass={() => setIsIdentityPassModalOpen(true)}
+        onOpenInstallApp={() => setIsInstallModalOpen(true)}
       />
 
-      {/* Offline Status Alert Bar */}
       {!isOnline && (
-        <div className="bg-amber-600/90 text-black px-4 py-1.5 text-xs font-bold flex items-center justify-center gap-2 border-b border-amber-500 shadow-md">
-          <WifiOff className="w-4 h-4" />
-          <span>Pitch Offline Mode Active — match scoring cached locally on device</span>
+        <div className="bg-[#FFFBEB] text-[#92400E] px-4 py-1.5 text-xs font-medium flex items-center justify-center gap-2 border-b border-[#FDE68A]">
+          <WifiOff className="w-3.5 h-3.5" />
+          <span>Offline mode — match scoring and rosters are saved locally on this device</span>
         </div>
       )}
 
-      {/* Real-time Push Notification Simulation Banner */}
       {activePushAlert && (
         <PushNotificationBanner
           title={activePushAlert.title}
@@ -336,10 +300,7 @@ export default function App() {
         />
       )}
 
-      {/* Main Workspace Body: Sidebar + Dynamic Content Container */}
-      <div className="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto pb-20 md:pb-6">
-        
-        {/* Navigation Sidebar */}
+      <div className="flex-1 flex flex-col md:flex-row max-w-[1380px] w-full mx-auto pb-20 md:pb-8">
         <Sidebar
           activeTab={activeTab}
           onTabChange={setActiveTab}
@@ -351,16 +312,11 @@ export default function App() {
             setAuthModalMode(mode);
             setIsAuthModalOpen(true);
           }}
-          onOpenIdentityPass={() => {
-            setIsIdentityPassModalOpen(true);
-          }}
-          onOpenInstallApp={() => {
-            setIsInstallModalOpen(true);
-          }}
+          onOpenIdentityPass={() => setIsIdentityPassModalOpen(true)}
+          onOpenInstallApp={() => setIsInstallModalOpen(true)}
         />
 
-        {/* Tab Content Panels */}
-        <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
+        <main className="flex-1 min-w-0 p-4 md:p-7 lg:p-9 overflow-y-auto">
           {activeTab === 'overview' && (
             <OverviewDashboard
               currentSport={currentSport}
@@ -386,8 +342,8 @@ export default function App() {
               onOpenWithdrawal={() => setIsWithdrawalModalOpen(true)}
               onSendInstantAlert={() => {
                 handleTriggerPushAlert(
-                  'Lightning Safety Alarm',
-                  'Fields 3 & 4 outdoor fixtures paused immediately due to detected lightning within 8 miles.'
+                  'Lightning Safety Alert',
+                  'Fields 3 & 4 outdoor fixtures paused due to lightning within 8 km.'
                 );
               }}
             />
@@ -465,7 +421,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* Stripe Connect Checkout Simulator */}
       <StripeCheckoutModal
         isOpen={isStripeModalOpen}
         onClose={() => setIsStripeModalOpen(false)}
@@ -475,7 +430,6 @@ export default function App() {
         onPaymentSuccess={handlePaymentSuccess}
       />
 
-      {/* Stripe Connect Instant Bank Withdrawal Modal */}
       <WithdrawalModal
         isOpen={isWithdrawalModalOpen}
         onClose={() => setIsWithdrawalModalOpen(false)}
@@ -485,7 +439,6 @@ export default function App() {
         onConfirmWithdrawal={handleWithdrawalSuccess}
       />
 
-      {/* User Sign Up & Login Authentication Modal */}
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
@@ -495,7 +448,6 @@ export default function App() {
         onSignUpSuccess={handleSignUpSuccess}
       />
 
-      {/* Digital Sports ID Card & Accreditation Modal */}
       {currentUser && (
         <IdentityCardModal
           isOpen={isIdentityPassModalOpen}
@@ -510,7 +462,6 @@ export default function App() {
         />
       )}
 
-      {/* PWA / Native App Install Modal */}
       <InstallAppModal
         isOpen={isInstallModalOpen}
         onClose={() => setIsInstallModalOpen(false)}
@@ -518,13 +469,12 @@ export default function App() {
         deferredPrompt={deferredPrompt}
         onInstallSuccess={() => {
           handleTriggerPushAlert(
-            'App Ready on Home Screen',
-            'Apex Pitch Group has been added to your device. You can now launch it directly as a standalone app.'
+            'App Installed',
+            'Apex Pitch Group is ready to launch from your home screen.'
           );
         }}
       />
 
-      {/* Mobile Bottom Navigation Dock */}
       <MobileBottomNav
         activeTab={activeTab}
         onTabChange={setActiveTab}

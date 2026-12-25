@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, AlertTriangle, X } from 'lucide-react';
+import { Bell, X } from 'lucide-react';
 
 interface PushNotificationBannerProps {
   title: string;
@@ -13,27 +13,20 @@ export const PushNotificationBanner: React.FC<PushNotificationBannerProps> = ({
   onDismiss,
 }) => {
   return (
-    <div className="fixed top-16 right-4 z-50 max-w-sm w-full bg-[#151C28]/95 backdrop-blur-md border border-amber-500/50 rounded-2xl p-4 shadow-2xl animate-in slide-in-from-top-4 duration-300">
+    <div className="fixed top-16 right-4 z-50 max-w-sm w-[calc(100%-2rem)] bg-white border border-[#CECCC4] rounded-lg p-3.5 shadow-[0_8px_24px_rgba(20,20,19,0.08)]">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0">
-            <Bell className="w-5 h-5 animate-bounce" />
-          </div>
+        <div className="flex items-start gap-2.5">
+          <Bell className="w-4 h-4 text-[#14532D] shrink-0 mt-0.5" />
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">
-                LEAGUE BROADCAST
-              </span>
-              <span className="text-[10px] text-slate-500">• Just now</span>
-            </div>
-            <h4 className="text-xs font-bold text-white mt-0.5">{title}</h4>
-            <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">{message}</p>
+            <h4 className="text-xs font-semibold text-[#141413]">{title}</h4>
+            <p className="text-xs text-[#575652] mt-0.5 leading-relaxed">{message}</p>
           </div>
         </div>
-
         <button
+          type="button"
           onClick={onDismiss}
-          className="text-slate-400 hover:text-white p-1"
+          aria-label="Dismiss notification"
+          className="text-[#787771] hover:text-[#141413] p-0.5"
         >
           <X className="w-4 h-4" />
         </button>

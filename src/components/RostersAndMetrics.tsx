@@ -1,20 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  UserPlus, 
-  ShieldCheck, 
-  GraduationCap, 
-  Activity, 
-  Search, 
-  Filter, 
-  SlidersHorizontal,
-  Edit2,
-  Trash2,
-  HeartPulse,
-  Award
-} from 'lucide-react';
+import { UserPlus, Search, Edit2, X } from 'lucide-react';
 import { OrgTier, Player, SportType, Team } from '../types';
 import { SPORT_CONFIGS } from '../data/sportConfigs';
+import { Avatar } from './Avatar';
 
 interface RostersAndMetricsProps {
   players: Player[];
@@ -41,16 +29,15 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
   const sportConfig = SPORT_CONFIGS[currentSport];
   const sportTeams = teams.filter((t) => t.sport === currentSport);
 
-  // Filter players by sport, team, search
   const filteredPlayers = players.filter((p) => {
     const matchesSport = p.sport === currentSport;
     const matchesTeam = selectedTeamFilter === 'all' || p.teamId === selectedTeamFilter;
-    const matchesSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          p.position.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch =
+      p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.position.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesSport && matchesTeam && matchesSearch;
   });
 
-  // State for new player form
   const [newName, setNewName] = useState('');
   const [newJersey, setNewJersey] = useState(10);
   const [newPosition, setNewPosition] = useState('Midfielder');
@@ -61,9 +48,8 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
 
   const handleSavePlayer = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newName) return;
+    if (!newName.trim()) return;
 
-    // Build initial dynamic metrics JSONB based on sport config
     const initialMetrics: Record<string, number> = {};
     sportConfig.statsKeys.forEach((k) => {
       initialMetrics[k.key] = Math.floor(Math.random() * 20) + 1;
@@ -71,15 +57,15 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
 
     const playerToSave: Player = {
       id: editingPlayer ? editingPlayer.id : `ply-${Date.now()}`,
-      name: newName,
+      name: newName.trim(),
       jerseyNumber: Number(newJersey),
       position: newPosition,
       sport: currentSport,
       teamId: newTeamId || sportTeams[0]?.id,
-      avatarUrl: editingPlayer?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+      avatarUrl: '',
       age: Number(newAge),
       status: 'active',
-      metrics: initialMetrics,
+      metrics: editingPlayer?.metrics || initialMetrics,
       tierData: {
         parentName: newParentName,
         parentEmail: 'guardian@athlete.org',
@@ -96,11 +82,8 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
       },
     };
 
-    if (editingPlayer) {
-      onUpdatePlayer(playerToSave);
-    } else {
-      onAddPlayer(playerToSave);
-    }
+    if (editingPlayer) onUpdatePlayer(playerToSave);
+    else onAddPlayer(playerToSave);
 
     setIsAddModalOpen(false);
     setEditingPlayer(null);
@@ -108,181 +91,147 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
   };
 
   return (
-    <div className="space-y-6 pb-12">
-      
-      {/* Header with Search and Add Player CTA */}
-      <div className="bg-[#151C28] rounded-2xl border border-[#283548] p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <Users className="w-5 h-5" style={{ color: sportConfig.accentColor }} />
-            <h2 className="text-lg font-black text-white capitalize">
-              {sportConfig.name} Athlete Roster & Metrics Hub
-            </h2>
-          </div>
-          <p className="text-xs text-slate-400">
-            Polymorphic PostgreSQL JSONB performance stats & multi-tenant tier records
+    <div className="space-y-6 pb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
+        <div className="space-y-1">
+          <p className="text-xs text-[#787771] font-medium">
+            {sportConfig.name} · <span className="capitalize">{currentTier} tier</span>
           </p>
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#141413]">
+            Rosters &amp; Metrics
+          </h1>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap">
-          {/* Search bar */}
+        <div className="flex items-center gap-2 flex-wrap">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#787771]" />
             <input
               type="text"
-              placeholder="Search athlete or position..."
+              placeholder="Search athlete..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-[#101622] border border-[#283548] text-xs text-slate-200 pl-8 pr-3 py-2 rounded-xl focus:outline-none focus:border-blue-500 w-52"
+              className="bg-white border border-[#E2E1DB] rounded-md pl-8 pr-3 py-1.5 text-xs text-[#141413] placeholder-[#787771] focus:outline-none focus:border-[#14532D] w-44"
             />
           </div>
-
-          {/* Team Filter */}
           <select
             value={selectedTeamFilter}
             onChange={(e) => setSelectedTeamFilter(e.target.value)}
-            className="bg-[#101622] border border-[#283548] text-xs text-slate-200 px-3 py-2 rounded-xl focus:outline-none"
+            className="bg-white border border-[#E2E1DB] rounded-md px-2.5 py-1.5 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
           >
-            <option value="all">All Teams ({sportTeams.length})</option>
+            <option value="all">All teams ({sportTeams.length})</option>
             {sportTeams.map((t) => (
-              <option key={t.id} value={t.id}>{t.name}</option>
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
             ))}
           </select>
-
-          {/* Add Athlete Button */}
           <button
+            type="button"
             onClick={() => {
               setEditingPlayer(null);
               setIsAddModalOpen(true);
             }}
-            className="px-3.5 py-2 rounded-xl text-xs font-bold text-[#0B0F17] flex items-center gap-1.5 shadow-md transition-transform hover:scale-102"
-            style={{ backgroundColor: sportConfig.accentColor }}
+            className="px-3.5 py-1.5 rounded-md bg-[#14532D] hover:bg-[#166534] text-white text-xs font-medium flex items-center gap-1.5 whitespace-nowrap"
           >
-            <UserPlus className="w-4 h-4" />
-            <span>Add Athlete</span>
+            <UserPlus className="w-3.5 h-3.5" />
+            <span>Add athlete</span>
           </button>
         </div>
       </div>
 
-      {/* Athletes Dynamic Table */}
-      <div className="bg-[#151C28] rounded-2xl border border-[#283548] shadow-lg overflow-hidden">
+      <section className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#101622] border-b border-[#283548] text-xs text-slate-400 font-bold uppercase tracking-wider">
-                <th className="py-3.5 px-4">Athlete / Team</th>
-                <th className="py-3.5 px-3">Position & #</th>
-                <th className="py-3.5 px-3">Status</th>
-                
-                {/* Dynamic Sport Metrics Headers */}
+              <tr className="bg-[#F5F5F0] border-b border-[#E2E1DB] text-[#575652]">
+                <th className="py-3 px-4 font-semibold">Athlete</th>
+                <th className="py-3 px-3 font-semibold">No. &amp; Role</th>
+                <th className="py-3 px-3 font-semibold">Status</th>
                 {sportConfig.statsKeys.slice(0, 4).map((k) => (
-                  <th key={k.key} className="py-3.5 px-3 font-mono text-slate-300">
+                  <th key={k.key} className="py-3 px-3 font-semibold text-right">
                     {k.label}
                   </th>
                 ))}
-
-                {/* Tier Specific Header */}
-                <th className="py-3.5 px-4 text-right">
-                  {currentTier === 'youth' && '🛡️ Guardian & COPPA'}
-                  {currentTier === 'school' && '🎓 GPA & Eligibility'}
-                  {currentTier === 'pro' && '👑 Biometrics & Contract'}
+                <th className="py-3 px-4 font-semibold text-right">
+                  {currentTier === 'youth' && 'Guardian'}
+                  {currentTier === 'school' && 'Eligibility'}
+                  {currentTier === 'pro' && 'Load / Risk'}
                 </th>
-                <th className="py-3.5 px-4 text-right">Actions</th>
+                <th className="py-3 px-4 font-semibold text-right w-14">Edit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#283548] text-xs text-slate-300">
+            <tbody className="divide-y divide-[#E2E1DB]">
               {filteredPlayers.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-8 text-center text-slate-500">
-                    No athletes found matching your filters.
+                  <td colSpan={9} className="py-10 text-center text-[#787771]">
+                    No athletes match your filters.
                   </td>
                 </tr>
               ) : (
                 filteredPlayers.map((player) => {
                   const playerTeam = teams.find((t) => t.id === player.teamId);
-
                   return (
-                    <tr key={player.id} className="hover:bg-[#1E293B]/60 transition-colors">
-                      {/* Name & Avatar */}
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-3">
-                          <img
-                            src={player.avatarUrl}
-                            alt={player.name}
-                            className="w-9 h-9 rounded-xl object-cover border border-[#283548]"
-                          />
+                    <tr key={player.id} className="hover:bg-[#F5F5F0]/60 transition-colors">
+                      <td className="py-3 px-4">
+                        <div className="flex items-center gap-2.5">
+                          <Avatar name={player.name} size="sm" />
                           <div>
-                            <p className="font-bold text-sm text-white">{player.name}</p>
-                            <p className="text-slate-400 text-[11px]">
-                              {playerTeam?.name || 'Unassigned'} • Age {player.age}
+                            <p className="font-semibold text-[#141413]">{player.name}</p>
+                            <p className="text-[11px] text-[#787771]">
+                              {playerTeam?.name || 'Unassigned'} · Age {player.age}
                             </p>
                           </div>
                         </div>
                       </td>
-
-                      {/* Position & Jersey */}
-                      <td className="py-3.5 px-3">
-                        <span className="font-bold text-slate-200">#{player.jerseyNumber}</span>
-                        <span className="text-slate-400 block text-[11px]">{player.position}</span>
+                      <td className="py-3 px-3">
+                        <span className="font-mono font-medium text-[#141413]">#{player.jerseyNumber}</span>
+                        <span className="block text-[11px] text-[#787771]">{player.position}</span>
                       </td>
-
-                      {/* Status */}
-                      <td className="py-3.5 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 uppercase">
-                          {player.status}
-                        </span>
+                      <td className="py-3 px-3">
+                        <span className="capitalize font-medium text-[#15803D]">{player.status}</span>
                       </td>
-
-                      {/* Dynamic Sport Metrics (from JSONB) */}
                       {sportConfig.statsKeys.slice(0, 4).map((k) => {
-                        const val = player.metrics[k.key] ?? '-';
+                        const val = player.metrics[k.key] ?? '–';
                         return (
-                          <td key={k.key} className="py-3.5 px-3 font-mono font-bold text-slate-200">
+                          <td key={k.key} className="py-3 px-3 text-right font-mono tabular-nums text-[#141413]">
                             {val}
                             {k.type === 'percentage' && typeof val === 'number' ? '%' : ''}
                           </td>
                         );
                       })}
-
-                      {/* Tier Specific Column */}
-                      <td className="py-3.5 px-4 text-right">
+                      <td className="py-3 px-4 text-right">
                         {currentTier === 'youth' && (
                           <div>
-                            <span className="font-bold text-slate-200 block text-xs">
-                              {player.tierData.parentName || 'Parent On File'}
+                            <span className="font-medium text-[#141413] block">
+                              {player.tierData.parentName || 'On file'}
                             </span>
-                            <span className="text-emerald-400 text-[10px] font-semibold flex items-center justify-end gap-1">
-                              <ShieldCheck className="w-3 h-3" /> COPPA Verified
-                            </span>
+                            <span className="text-[11px] text-[#15803D]">COPPA verified</span>
                           </div>
                         )}
-
                         {currentTier === 'school' && (
                           <div>
-                            <span className="font-mono font-black text-amber-400 text-xs block">
-                              {player.tierData.gpa?.toFixed(2) || '3.50'} GPA
+                            <span className="font-mono font-semibold tabular-nums text-[#141413] block">
+                              {(player.tierData.gpa ?? 3.5).toFixed(2)} GPA
                             </span>
-                            <span className="text-emerald-400 text-[10px] font-bold uppercase">
+                            <span className="text-[11px] capitalize text-[#15803D]">
                               {player.tierData.academicEligibility || 'Eligible'}
                             </span>
                           </div>
                         )}
-
                         {currentTier === 'pro' && (
-                          <div>
-                            <span className="font-mono text-xs font-bold text-blue-400 block">
-                              Load: {player.tierData.trainingLoadIndex || 85} / 100
+                          <div className="font-mono tabular-nums">
+                            <span className="text-[#141413] font-medium block">
+                              Load {player.tierData.trainingLoadIndex ?? 85}
                             </span>
-                            <span className="text-slate-400 text-[10px]">
-                              Risk: {player.tierData.injuryRiskScore || 15}%
+                            <span className="text-[11px] text-[#787771]">
+                              Risk {player.tierData.injuryRiskScore ?? 15}%
                             </span>
                           </div>
                         )}
                       </td>
-
-                      {/* Actions */}
-                      <td className="py-3.5 px-4 text-right">
+                      <td className="py-3 px-4 text-right">
                         <button
+                          type="button"
                           onClick={() => {
                             setEditingPlayer(player);
                             setNewName(player.name);
@@ -292,7 +241,8 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                             setNewAge(player.age);
                             setIsAddModalOpen(true);
                           }}
-                          className="p-1.5 hover:bg-[#283548] rounded-lg text-slate-400 hover:text-white transition-colors"
+                          className="p-1.5 rounded hover:bg-[#EFEFE9] text-[#575652] hover:text-[#141413]"
+                          aria-label={`Edit ${player.name}`}
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
@@ -304,90 +254,89 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      {/* Add / Edit Athlete Modal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151C28] border border-[#283548] rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#283548] pb-3">
-              <h3 className="text-base font-bold text-white">
-                {editingPlayer ? 'Edit Athlete Profile' : `Add New ${sportConfig.name} Athlete`}
+        <div className="fixed inset-0 z-50 bg-[#141413]/45 flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E2E1DB] rounded-lg w-full max-w-lg p-6 space-y-4 shadow-[0_16px_48px_rgba(20,20,19,0.16)]">
+            <div className="flex items-center justify-between border-b border-[#E2E1DB] pb-3">
+              <h3 className="text-sm font-semibold text-[#141413]">
+                {editingPlayer ? 'Edit athlete profile' : `Add ${sportConfig.name} athlete`}
               </h3>
               <button
+                type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-slate-400 hover:text-white text-lg font-bold"
+                className="text-[#787771] hover:text-[#141413] p-1"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleSavePlayer} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Full Athlete Name</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Full name</label>
                   <input
                     type="text"
                     required
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="e.g. Leo Hernandez"
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none focus:border-blue-500"
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                   />
                 </div>
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Jersey Number</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Jersey number</label>
                   <input
                     type="number"
                     value={newJersey}
                     onChange={(e) => setNewJersey(Number(e.target.value))}
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Position</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Position</label>
                   <input
                     type="text"
                     value={newPosition}
                     onChange={(e) => setNewPosition(e.target.value)}
-                    placeholder="e.g. Point Guard / Striker"
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                   />
                 </div>
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Assign Team</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Team</label>
                   <select
                     value={newTeamId}
                     onChange={(e) => setNewTeamId(e.target.value)}
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                   >
                     {sportTeams.map((t) => (
-                      <option key={t.id} value={t.id}>{t.name}</option>
+                      <option key={t.id} value={t.id}>
+                        {t.name}
+                      </option>
                     ))}
                   </select>
                 </div>
               </div>
 
-              {/* Tier Specific Fields */}
               {currentTier === 'youth' && (
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Parent / Guardian Full Name</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Guardian name</label>
                   <input
                     type="text"
                     value={newParentName}
                     onChange={(e) => setNewParentName(e.target.value)}
-                    placeholder="Parent Name for COPPA authorization"
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                   />
                 </div>
               )}
 
               {currentTier === 'school' && (
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Academic Grade Point Average (GPA)</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Academic GPA</label>
                   <input
                     type="number"
                     step="0.01"
@@ -395,31 +344,30 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                     max="4.0"
                     value={newGpa}
                     onChange={(e) => setNewGpa(Number(e.target.value))}
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
                   />
                 </div>
               )}
 
-              <div className="pt-3 border-t border-[#283548] flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-[#E2E1DB] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-[#1E293B] text-slate-300 font-semibold"
+                  className="px-3.5 py-2 rounded-md border border-[#E2E1DB] text-[#575652] hover:text-[#141413] font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold"
+                  className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#166534] text-white font-medium"
                 >
-                  Save Athlete Profile
+                  Save athlete
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
-
     </div>
   );
 };

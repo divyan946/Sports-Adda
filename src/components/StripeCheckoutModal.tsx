@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CreditCard, Lock, CheckCircle2, DollarSign, ShieldCheck } from 'lucide-react';
+import { Lock, CheckCircle2, X } from 'lucide-react';
 import { OrgTier, SportType } from '../types';
 import { SPORT_CONFIGS } from '../data/sportConfigs';
 
@@ -9,7 +9,11 @@ interface StripeCheckoutModalProps {
   checkoutType: 'registration' | 'tuition' | 'ticket';
   currentSport: SportType;
   currentTier: OrgTier;
-  onPaymentSuccess: (amount: number, description: string, category: 'registration' | 'tuition' | 'tickets') => void;
+  onPaymentSuccess: (
+    amount: number,
+    description: string,
+    category: 'registration' | 'tuition' | 'tickets'
+  ) => void;
 }
 
 export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
@@ -17,166 +21,124 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
   onClose,
   checkoutType,
   currentSport,
-  currentTier,
   onPaymentSuccess,
 }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [cardHolder, setCardHolder] = useState('Elena Rossi (Parent Guardian)');
-  const [cardNumber, setCardNumber] = useState('•••• •••• •••• 4242');
+  const [cardHolder, setCardHolder] = useState('Elena Rossi');
+  const [cardNumber] = useState('•••• •••• •••• 4242');
 
   if (!isOpen) return null;
 
   const sportConfig = SPORT_CONFIGS[currentSport];
-
-  const getDetails = () => {
-    switch (checkoutType) {
-      case 'registration':
-        return {
-          title: `${sportConfig.name} Season Registration Fee`,
+  const details =
+    checkoutType === 'registration'
+      ? {
+          title: `${sportConfig.name} Season Registration`,
           amount: 450,
-          desc: 'Includes league insurance, official tournament bracket entry, and SafeSport clearance.',
+          desc: 'Includes league insurance, bracket entry, and SafeSport clearance.',
           category: 'registration' as const,
-        };
-      case 'tuition':
-        return {
-          title: `Elite Academy Monthly Autopay (${sportConfig.name})`,
+        }
+      : checkoutType === 'tuition'
+      ? {
+          title: `Academy Monthly Tuition (${sportConfig.name})`,
           amount: 280,
-          desc: 'Recurring monthly subscription. Billed on the 1st of every month via Stripe Billing.',
+          desc: 'Recurring monthly billing on the 1st of each month.',
           category: 'tuition' as const,
-        };
-      case 'ticket':
-        return {
-          title: `Championship Matchday Admission x2 Pass`,
+        }
+      : {
+          title: 'Matchday Admission (2 Passes)',
           amount: 32,
-          desc: 'General admission with digital QR turnstile scan token.',
+          desc: 'General admission with QR turnstile check-in.',
           category: 'tickets' as const,
         };
-    }
-  };
-
-  const details = getDetails();
 
   const handlePay = (e: React.FormEvent) => {
     e.preventDefault();
     setIsProcessing(true);
-
     setTimeout(() => {
       setIsProcessing(false);
       setIsSuccess(true);
       onPaymentSuccess(details.amount, details.title, details.category);
-
       setTimeout(() => {
         setIsSuccess(false);
         onClose();
-      }, 1800);
-    }, 1200);
+      }, 1400);
+    }, 800);
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#151C28] border border-[#283548] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-        
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#283548] pb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#1E293B] border border-[#283548] flex items-center justify-center font-bold text-white text-xs">
-              stripe
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-white">Stripe Connect Checkout</h3>
-              <p className="text-[10px] text-slate-400">256-bit SSL Encrypted Payment</p>
-            </div>
+    <div className="fixed inset-0 z-50 bg-[#141413]/45 flex items-center justify-center p-4">
+      <div className="bg-white border border-[#E2E1DB] rounded-lg w-full max-w-md p-6 shadow-[0_16px_48px_rgba(20,20,19,0.18)] space-y-4">
+        <div className="flex items-center justify-between border-b border-[#E2E1DB] pb-3">
+          <div>
+            <h3 className="text-sm font-semibold text-[#141413]">Payment Checkout (Sandbox)</h3>
+            <p className="text-[11px] text-[#787771]">Simulated transaction recorded to local ledger</p>
           </div>
-          <button
-            onClick={onClose}
-            className="text-slate-400 hover:text-white font-bold"
-          >
-            ✕
+          <button type="button" onClick={onClose} className="p-1 text-[#787771] hover:text-[#141413]">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {isSuccess ? (
-          <div className="py-8 text-center space-y-3">
-            <div className="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/40">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
-            <h4 className="text-base font-bold text-white">Payment Succeeded!</h4>
-            <p className="text-xs text-slate-400">
-              Webhook received and ledger updated in PostgreSQL database.
-            </p>
+          <div className="py-8 text-center space-y-2">
+            <CheckCircle2 className="w-9 h-9 text-[#15803D] mx-auto" />
+            <h4 className="text-sm font-semibold text-[#141413]">Payment recorded</h4>
+            <p className="text-xs text-[#575652]">The financial ledger has been updated.</p>
           </div>
         ) : (
           <form onSubmit={handlePay} className="space-y-4 text-xs">
-            {/* Amount Summary */}
-            <div className="bg-[#101622] rounded-xl p-4 border border-[#283548]">
-              <span className="text-[11px] text-slate-400 block mb-1">Invoice Item</span>
-              <p className="font-bold text-sm text-white">{details.title}</p>
-              <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{details.desc}</p>
-              <div className="mt-3 pt-2 border-t border-[#283548] flex items-center justify-between">
-                <span className="font-bold text-slate-300">Total Due Today:</span>
-                <span className="font-mono font-black text-lg text-emerald-400">${details.amount}.00</span>
+            <div className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-md p-4 space-y-1.5">
+              <p className="font-semibold text-sm text-[#141413]">{details.title}</p>
+              <p className="text-[#575652] leading-relaxed">{details.desc}</p>
+              <div className="pt-2.5 mt-2 border-t border-[#E2E1DB] flex items-center justify-between">
+                <span className="text-[#575652]">Total due</span>
+                <span className="font-mono text-lg font-semibold tabular-nums text-[#141413]">
+                  ${details.amount}.00
+                </span>
               </div>
             </div>
 
-            {/* Simulated Card input */}
-            <div className="space-y-2">
-              <div>
-                <label className="text-slate-400 block font-semibold mb-1">Cardholder Name</label>
-                <input
-                  type="text"
-                  required
-                  value={cardHolder}
-                  onChange={(e) => setCardHolder(e.target.value)}
-                  className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="text-slate-400 block font-semibold mb-1">Credit / Debit Card</label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    disabled
-                    value={cardNumber}
-                    className="w-full bg-[#101622] border border-[#283548] text-slate-300 p-2.5 rounded-xl font-mono"
-                  />
-                  <CreditCard className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-500" />
-                </div>
-              </div>
+            <div className="space-y-1">
+              <label className="text-[#575652] font-medium block">Cardholder name</label>
+              <input
+                type="text"
+                required
+                value={cardHolder}
+                onChange={(e) => setCardHolder(e.target.value)}
+                className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+              />
             </div>
 
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>PCI-DSS Level 1 Certified • Zero card data stored locally</span>
+            <div className="space-y-1">
+              <label className="text-[#575652] font-medium block">Test card</label>
+              <input
+                type="text"
+                disabled
+                value={cardNumber}
+                className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#575652]"
+              />
             </div>
 
             <div className="pt-2 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl bg-[#1E293B] text-slate-300 font-semibold"
+                className="px-3.5 py-2 rounded-md border border-[#E2E1DB] text-[#575652] hover:text-[#141413] font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1.5"
+                className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#166534] text-white font-medium flex items-center gap-1.5 disabled:opacity-60"
               >
-                {isProcessing ? (
-                  <span>Processing...</span>
-                ) : (
-                  <>
-                    <Lock className="w-3.5 h-3.5" />
-                    <span>Pay ${details.amount}.00</span>
-                  </>
-                )}
+                <Lock className="w-3.5 h-3.5" />
+                <span>{isProcessing ? 'Processing...' : `Pay $${details.amount}.00`}</span>
               </button>
             </div>
           </form>
         )}
-
       </div>
     </div>
   );

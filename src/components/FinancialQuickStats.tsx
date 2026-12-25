@@ -1,7 +1,6 @@
 import React from 'react';
-import { DollarSign, TrendingUp, Users, Ticket, ArrowUpRight, CheckCircle2, CreditCard, ArrowDownLeft } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { FinancialMetric, OrgTier, SportType } from '../types';
-import { SPORT_CONFIGS } from '../data/sportConfigs';
 
 interface FinancialQuickStatsProps {
   financials: FinancialMetric;
@@ -14,113 +13,88 @@ interface FinancialQuickStatsProps {
 
 export const FinancialQuickStats: React.FC<FinancialQuickStatsProps> = ({
   financials,
-  currentSport,
-  currentTier,
   onOpenFintech,
   onOpenStripeCheckout,
   onOpenWithdrawal,
 }) => {
-  const sportConfig = SPORT_CONFIGS[currentSport];
-
-  const formatCurrency = (val: number) => {
-    return new Intl.NumberFormat('en-US', {
+  const formatCurrency = (val: number) =>
+    new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       maximumFractionDigits: 0,
     }).format(val);
-  };
+
+  const metrics = [
+    {
+      label: 'Total Gross YTD',
+      value: formatCurrency(financials.totalRevenue),
+      note: '+18.4% vs last season',
+      noteClass: 'text-[#15803D]',
+    },
+    {
+      label: 'Monthly Tuition (MRR)',
+      value: formatCurrency(financials.monthlyRecurringTuition),
+      note: '128 athletes on autopay',
+      noteClass: 'text-[#787771]',
+    },
+    {
+      label: 'Registration Collected',
+      value: formatCurrency(financials.registrationFeesCollected),
+      note: '94% roster compliance',
+      noteClass: 'text-[#787771]',
+    },
+    {
+      label: 'Ticket Sales',
+      value: formatCurrency(financials.ticketSalesRevenue),
+      note: 'QR turnstile enabled',
+      noteClass: 'text-[#787771]',
+    },
+  ];
 
   return (
-    <div className="bg-[#151C28] rounded-2xl border border-[#283548] p-5 shadow-lg space-y-4">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <section className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#E2E1DB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-base font-bold text-white tracking-tight">Fintech & Revenue Engine</h3>
-            <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-              <CheckCircle2 className="w-3 h-3" /> Stripe Connected
-            </span>
-          </div>
-          <p className="text-xs text-slate-400">Automated tuition subscriptions, match tickets, & instant bank payouts</p>
+          <h2 className="text-sm font-semibold text-[#141413]">Financial Summary</h2>
+          <p className="text-xs text-[#575652]">Tuition billing, registration fees, ticket revenue, and payouts</p>
         </div>
-
         <div className="flex items-center gap-2 flex-wrap">
           <button
+            type="button"
             onClick={onOpenWithdrawal}
-            className="px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-bold flex items-center gap-1 transition-all shadow-sm cursor-pointer"
+            className="px-3 py-1.5 rounded-md bg-[#14532D] hover:bg-[#166534] text-white text-xs font-medium whitespace-nowrap transition-colors"
           >
-            <ArrowDownLeft className="w-3.5 h-3.5" />
-            <span>Withdraw Funds</span>
+            Withdraw funds
           </button>
           <button
+            type="button"
             onClick={() => onOpenStripeCheckout('registration')}
-            className="px-3 py-1.5 bg-[#1E293B] hover:bg-[#283548] border border-[#3B82F6]/40 text-blue-400 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-[#141413] text-xs font-medium whitespace-nowrap transition-colors"
           >
-            <CreditCard className="w-3.5 h-3.5" />
-            <span>Pay Fee Demo</span>
+            Test fee checkout
           </button>
           <button
+            type="button"
             onClick={onOpenFintech}
-            className="px-3 py-1.5 bg-[#101622] hover:bg-[#1E293B] border border-[#283548] text-slate-200 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors shadow-sm"
+            className="px-2 py-1.5 text-xs font-medium text-[#575652] hover:text-[#141413] flex items-center gap-0.5 whitespace-nowrap"
           >
-            <span>Full Ledger</span>
+            <span>Ledger</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Grid Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {/* Total Gross Revenue */}
-        <div className="bg-[#101622] rounded-xl p-3.5 border border-[#283548]">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-            <span>Total Gross YTD</span>
-            <DollarSign className="w-4 h-4 text-emerald-400" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-[#E2E1DB]">
+        {metrics.map((m) => (
+          <div key={m.label} className="p-5 space-y-1">
+            <p className="text-xs text-[#787771]">{m.label}</p>
+            <p className="font-mono text-2xl font-semibold tabular-nums tracking-tight text-[#141413]">
+              {m.value}
+            </p>
+            <p className={`text-xs ${m.noteClass}`}>{m.note}</p>
           </div>
-          <p className="text-2xl font-extrabold text-white font-mono">
-            {formatCurrency(financials.totalRevenue)}
-          </p>
-          <div className="flex items-center gap-1 text-[11px] text-emerald-400 mt-1 font-semibold">
-            <TrendingUp className="w-3 h-3" /> +18.4% vs last season
-          </div>
-        </div>
-
-        {/* Monthly Recurring Tuition */}
-        <div className="bg-[#101622] rounded-xl p-3.5 border border-[#283548]">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-            <span>Monthly Auto-Tuition (MRR)</span>
-            <span className="text-xs font-mono text-blue-400">AUTO</span>
-          </div>
-          <p className="text-2xl font-extrabold text-white font-mono">
-            {formatCurrency(financials.monthlyRecurringTuition)}
-          </p>
-          <p className="text-[11px] text-slate-400 mt-1">128 Athletes on Autopay</p>
-        </div>
-
-        {/* Registration Fees */}
-        <div className="bg-[#101622] rounded-xl p-3.5 border border-[#283548]">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-            <span>Registration Collected</span>
-            <Users className="w-4 h-4 text-amber-400" />
-          </div>
-          <p className="text-2xl font-extrabold text-white font-mono">
-            {formatCurrency(financials.registrationFeesCollected)}
-          </p>
-          <p className="text-[11px] text-slate-400 mt-1">94% Roster compliance</p>
-        </div>
-
-        {/* Matchday Ticket Sales */}
-        <div className="bg-[#101622] rounded-xl p-3.5 border border-[#283548]">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-            <span>Digital Ticket Sales</span>
-            <Ticket className="w-4 h-4 text-purple-400" />
-          </div>
-          <p className="text-2xl font-extrabold text-white font-mono">
-            {formatCurrency(financials.ticketSalesRevenue)}
-          </p>
-          <p className="text-[11px] text-slate-400 mt-1">QR gate check-in enabled</p>
-        </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };

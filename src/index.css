@@ -1,16 +1,49 @@
 @import "tailwindcss";
 
-/* Standalone App & PWA safe area utilities */
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F5F5F0;
+  --color-surface: #FFFFFF;
+  --color-subtle: #EFEFE9;
+  --color-line: #E2E1DB;
+  --color-line-strong: #CECCC4;
+  --color-ink: #141413;
+  --color-ink-secondary: #575652;
+  --color-ink-muted: #787771;
+  --color-pitch: #14532D;
+  --color-pitch-hover: #166534;
+  --color-pitch-tint: #EEF5F0;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
 .safe-area-bottom {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
 }
 
 .safe-area-top {
   padding-top: max(0.5rem, env(safe-area-inset-top, 0.5rem));
-}
-
-/* App touch & selection optimization */
-html, body {
-  -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none;
 }

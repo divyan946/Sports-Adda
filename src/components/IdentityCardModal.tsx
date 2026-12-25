@@ -1,27 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  X, 
-  ShieldCheck, 
-  QrCode, 
-  Download, 
-  Share2, 
-  CheckCircle2, 
-  Award, 
-  Building2, 
-  Calendar, 
-  Zap, 
-  Sparkles, 
-  UserCheck, 
-  Smartphone, 
-  Layers, 
-  Copy, 
-  Check, 
-  Edit3, 
-  RefreshCw,
-  LogOut
-} from 'lucide-react';
-import { UserProfile, UserRole } from '../types';
+import { X, QrCode, Download, Copy, Check, RefreshCw, LogOut } from 'lucide-react';
+import { UserProfile } from '../types';
 import { SPORT_CONFIGS } from '../data/sportConfigs';
+import { Avatar } from './Avatar';
 
 interface IdentityCardModalProps {
   isOpen: boolean;
@@ -30,6 +11,12 @@ interface IdentityCardModalProps {
   onSwitchUser: () => void;
   onSignOut: () => void;
 }
+
+const TIER_TEXT: Record<UserProfile['tier'], string> = {
+  youth: 'Youth League',
+  school: 'School Dept',
+  pro: 'Pro Club',
+};
 
 export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
   isOpen,
@@ -40,7 +27,6 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
 }) => {
   const [copiedVpa, setCopiedVpa] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
-  const [activeCardTab, setActiveCardTab] = useState<'card' | 'security'>('card');
   const [isDownloading, setIsDownloading] = useState(false);
 
   if (!isOpen) return null;
@@ -50,226 +36,135 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
   const handleCopyId = () => {
     navigator.clipboard?.writeText(user.sportsIdNumber);
     setCopiedId(true);
-    setTimeout(() => setCopiedId(false), 2000);
+    setTimeout(() => setCopiedId(false), 1800);
   };
 
   const handleCopyVpa = () => {
-    if (user.upiVpa) {
-      navigator.clipboard?.writeText(user.upiVpa);
-      setCopiedVpa(true);
-      setTimeout(() => setCopiedVpa(false), 2000);
-    }
+    if (!user.upiVpa) return;
+    navigator.clipboard?.writeText(user.upiVpa);
+    setCopiedVpa(true);
+    setTimeout(() => setCopiedVpa(false), 1800);
   };
 
   const handleDownloadPass = () => {
     setIsDownloading(true);
-    setTimeout(() => {
-      setIsDownloading(false);
-    }, 1000);
+    setTimeout(() => setIsDownloading(false), 900);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-[#151C28] border border-[#283548] w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden text-slate-100 flex flex-col max-h-[92vh]">
-        
-        {/* Header */}
-        <div className="p-4 border-b border-[#283548] flex items-center justify-between bg-[#101622]">
-          <div className="flex items-center gap-2.5">
-            <div 
-              className="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-black shadow-md"
-              style={{ backgroundColor: sportConfig.accentColor, color: '#0B0F17' }}
-            >
-              {sportConfig.icon}
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <h2 className="text-sm font-black text-white">Digital Sports Accreditation & ID Pass</h2>
-                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  Verified
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-400">Official tournament credential for stadium, pitch & sideline access</p>
-            </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141413]/45">
+      <div className="bg-white border border-[#E2E1DB] w-full max-w-md rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="px-5 py-3.5 border-b border-[#E2E1DB] flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-semibold text-[#141413]">Digital Sports ID</h2>
+            <p className="text-[11px] text-[#787771]">Venue accreditation and gate pass</p>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E293B] transition-colors cursor-pointer"
+            aria-label="Close modal"
+            className="p-1 text-[#787771] hover:text-[#141413]"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-5 overflow-y-auto space-y-4 flex-1">
-          
-          {/* Holographic ID Pass Card */}
-          <div className="relative rounded-2xl border-2 border-[#384964] p-5 overflow-hidden shadow-2xl bg-gradient-to-br from-[#182333] via-[#101724] to-[#0A0E17]">
-            
-            {/* Hologram Accent Glow */}
-            <div 
-              className="absolute -right-16 -top-16 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none"
-              style={{ backgroundColor: sportConfig.accentColor }}
-            />
-
-            {/* Card Top Row: Brand & ID Number */}
-            <div className="flex items-center justify-between border-b border-slate-700/60 pb-3">
-              <div className="flex items-center gap-2">
-                <span className="text-lg">⚡</span>
-                <div>
-                  <span className="text-xs font-black tracking-wider text-white uppercase block">
-                    Apex Pitch Group Federation
-                  </span>
-                  <span className="text-[10px] text-slate-400 font-medium">
-                    Global Athletics & Tournament Passport
-                  </span>
-                </div>
-              </div>
-
-              <div className="text-right">
-                <button
-                  onClick={handleCopyId}
-                  className="flex items-center gap-1 text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-500/40 hover:bg-cyan-900/60 transition-colors cursor-pointer"
-                >
-                  <span>{user.sportsIdNumber}</span>
-                  {copiedId ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-cyan-400" />}
-                </button>
-                <span className="text-[9px] text-emerald-400 font-semibold block mt-0.5">● KYC VERIFIED</span>
-              </div>
-            </div>
-
-            {/* Card Middle Row: Avatar, Identity Info & Dynamic QR */}
-            <div className="py-4 flex flex-col sm:flex-row items-center sm:items-start gap-4">
-              
-              {/* Photo */}
-              <div className="relative shrink-0">
-                <img
-                  src={user.avatarUrl}
-                  alt={user.name}
-                  className="w-20 h-20 rounded-2xl object-cover border-2 border-white/20 shadow-lg"
-                />
-                <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-black p-1 rounded-full shadow-md">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                </div>
-              </div>
-
-              {/* Identity Details */}
-              <div className="flex-1 min-w-0 text-center sm:text-left">
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
-                  <h3 className="text-base font-black text-white">{user.name}</h3>
-                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    {user.role}
-                  </span>
-                </div>
-
-                <p className="text-xs text-slate-300 font-medium mt-0.5 flex items-center justify-center sm:justify-start gap-1">
-                  <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span className="truncate">{user.organizationName}</span>
+        <div className="p-5 overflow-y-auto space-y-4">
+          {/* Clean printed-pass card */}
+          <div className="rounded-lg border border-[#141413] bg-[#141413] text-white p-5 space-y-4">
+            <div className="flex items-start justify-between border-b border-[#2E2D2B] pb-3">
+              <div>
+                <p className="font-display text-lg font-bold tracking-wider uppercase leading-none">
+                  Apex Pitch Group
                 </p>
+                <p className="text-[11px] text-[#A8A7A0] mt-1">Official Credential</p>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyId}
+                className="flex items-center gap-1.5 text-[11px] font-mono text-[#E7E5DF] hover:text-white"
+              >
+                <span>{user.sportsIdNumber}</span>
+                {copiedId ? <Check className="w-3 h-3 text-[#86EFAC]" /> : <Copy className="w-3 h-3 text-[#A8A7A0]" />}
+              </button>
+            </div>
 
-                <div className="flex items-center justify-center sm:justify-start gap-2 mt-2 flex-wrap text-[11px]">
-                  <span className="bg-[#151C28] px-2 py-0.5 rounded border border-[#283548] text-slate-300 font-semibold capitalize flex items-center gap-1">
-                    {sportConfig.icon} {user.sport}
-                  </span>
-                  <span className="bg-[#151C28] px-2 py-0.5 rounded border border-[#283548] text-slate-300 font-semibold capitalize">
-                    {user.tier === 'youth' ? '🛡️ Youth' : user.tier === 'school' ? '🎓 School' : '👑 Pro League'}
-                  </span>
-                  <span className="text-slate-400 font-mono text-[10px]">
-                    Member since {user.memberSince}
-                  </span>
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <Avatar name={user.name} size="lg" tone="pitch" className="border-white/20" />
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold text-white truncate">{user.name}</h3>
+                  <p className="text-xs text-[#A8A7A0] capitalize">
+                    {user.role} · {TIER_TEXT[user.tier]}
+                  </p>
+                  <p className="text-[11px] text-[#A8A7A0] truncate mt-0.5">{sportConfig.name}</p>
                 </div>
               </div>
-
-              {/* Live Matchday Access QR Code */}
-              <div className="shrink-0 bg-white p-2 rounded-xl text-center shadow-lg border border-slate-300">
-                <div className="w-16 h-16 bg-slate-900 rounded-lg flex items-center justify-center text-cyan-400 font-mono text-[8px] p-1 text-center font-bold">
-                  <QrCode className="w-12 h-12 text-white" />
-                </div>
-                <span className="text-[9px] font-bold text-slate-900 font-mono block mt-1">
-                  PITCH PASS
-                </span>
+              <div className="bg-white p-1.5 rounded shrink-0">
+                <QrCode className="w-11 h-11 text-[#141413]" />
               </div>
             </div>
 
-            {/* Card Bottom Row: Accreditation & Instant UPI Payout Handle */}
-            <div className="pt-3 border-t border-slate-700/60 text-xs space-y-1.5 font-mono">
-              <div className="flex justify-between items-center text-slate-300 text-[11px]">
-                <span className="text-slate-400">License / Credential:</span>
-                <span className="text-emerald-300 truncate max-w-[240px] text-right font-medium">
-                  {user.licenseOrCertificate || 'Apex Pitch Group Global Verified'}
-                </span>
+            <div className="pt-3 border-t border-[#2E2D2B] space-y-1.5 text-[11px]">
+              <div className="flex justify-between gap-3">
+                <span className="text-[#A8A7A0]">Organization</span>
+                <span className="text-white text-right truncate">{user.organizationName}</span>
               </div>
-
               {user.upiVpa && (
-                <div className="flex justify-between items-center text-slate-300 text-[11px]">
-                  <span className="text-slate-400">Instant UPI VPA:</span>
+                <div className="flex justify-between gap-3">
+                  <span className="text-[#A8A7A0]">UPI handle</span>
                   <button
+                    type="button"
                     onClick={handleCopyVpa}
-                    className="text-cyan-300 flex items-center gap-1 hover:underline cursor-pointer"
+                    className="font-mono text-[#E7E5DF] hover:text-white flex items-center gap-1"
                   >
-                    <Zap className="w-3 h-3 fill-cyan-400 text-cyan-400" />
                     <span>{user.upiVpa}</span>
-                    {copiedVpa && <Check className="w-3 h-3 text-emerald-400" />}
+                    {copiedVpa && <Check className="w-3 h-3 text-[#86EFAC]" />}
                   </button>
                 </div>
               )}
-
-              {user.emergencyContact && (
-                <div className="flex justify-between items-center text-slate-400 text-[10px]">
-                  <span>Emergency Clearance:</span>
-                  <span className="text-slate-300">{user.emergencyContact}</span>
-                </div>
-              )}
-            </div>
-
-            {/* Barcode Strip */}
-            <div className="mt-3 pt-2 border-t border-dashed border-slate-700/60 flex items-center justify-between text-slate-400 text-[10px] font-mono">
-              <div className="tracking-widest opacity-60 font-bold">
-                ||| | |||| | ||| ||||| || | |||| ||
+              <div className="flex justify-between gap-3">
+                <span className="text-[#A8A7A0]">Member since</span>
+                <span className="font-mono text-[#E7E5DF]">{user.memberSince}</span>
               </div>
-              <span className="text-[9px]">GATE RFID / NFC ACTIVE</span>
             </div>
           </div>
 
-          {/* Quick Actions */}
           <div className="grid grid-cols-2 gap-2">
             <button
+              type="button"
               onClick={handleDownloadPass}
-              className="py-2.5 px-3 bg-[#101622] hover:bg-[#1E293B] border border-[#283548] rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="py-2 px-3 rounded-md bg-white hover:bg-[#F5F5F0] border border-[#E2E1DB] text-xs font-medium text-[#141413] flex items-center justify-center gap-1.5"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{isDownloading ? 'Exporting Pass...' : 'Save to Apple/Google Wallet'}</span>
+              <Download className="w-3.5 h-3.5 text-[#575652]" />
+              <span>{isDownloading ? 'Exporting...' : 'Save pass'}</span>
             </button>
-
             <button
+              type="button"
               onClick={onSwitchUser}
-              className="py-2.5 px-3 bg-[#101622] hover:bg-[#1E293B] border border-[#283548] rounded-xl text-xs font-bold text-cyan-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="py-2 px-3 rounded-md bg-white hover:bg-[#F5F5F0] border border-[#E2E1DB] text-xs font-medium text-[#141413] flex items-center justify-center gap-1.5"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Switch Identity / Role</span>
+              <RefreshCw className="w-3.5 h-3.5 text-[#575652]" />
+              <span>Switch account</span>
             </button>
           </div>
 
-          {/* Bio & Role Privileges */}
-          <div className="p-3 bg-[#101622] rounded-xl border border-[#283548] text-xs space-y-1.5">
-            <span className="font-bold text-slate-300 flex items-center gap-1">
-              <Award className="w-3.5 h-3.5 text-amber-400" />
-              Identity Summary & Permissions:
-            </span>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
-              {user.bio || 'Authorized member of Apex Pitch Group athletic network. Verified for match day rosters, digital scorekeeping, and instant financial transactions.'}
+          {user.bio && (
+            <p className="text-xs text-[#575652] leading-relaxed border-t border-[#E2E1DB] pt-3">
+              {user.bio}
             </p>
-          </div>
+          )}
 
-          {/* Sign Out Button */}
           <button
+            type="button"
             onClick={() => {
               onSignOut();
               onClose();
             }}
-            className="w-full py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="w-full py-2 rounded-md border border-[#E2E1DB] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-medium text-[#B91C1C] flex items-center justify-center gap-1.5 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out of this Session</span>
+            <span>Sign out</span>
           </button>
         </div>
       </div>

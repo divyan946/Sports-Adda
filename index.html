@@ -3,76 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <title>Apex Pitch Group - Multi-Sport OS</title>
-    <meta name="description" content="Apex Pitch Group - Enterprise Multi-Sport Management Platform for live scoring, rosters, tournament brackets, UPI payouts & digital accreditation." />
-    
-    <!-- PWA & Mobile Web App Capabilities -->
-    <meta name="theme-color" content="#0B0F17" />
+    <meta name="description" content="Apex Pitch Group - Multi-sport operations platform for live scoring, rosters, tournament brackets, financial ledgers, injury-risk analytics, and digital accreditation." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta name="theme-color" content="#F5F5F0" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Apex Pitch Group" />
     <meta name="application-name" content="Apex Pitch Group" />
-    <meta name="msapplication-TileColor" content="#0B0F17" />
+    <meta name="msapplication-TileColor" content="#14532D" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 
-    <!-- Web App Manifest & Favicons -->
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./icon-192.svg" />
-    <link rel="mask-icon" href="./favicon.svg" color="#10B981" />
+    <link rel="mask-icon" href="./favicon.svg" color="#14532D" />
 
-    <!-- Open Graph & Social -->
     <meta property="og:title" content="Apex Pitch Group - Multi-Sport OS" />
-    <meta property="og:description" content="Enterprise Multi-Sport Management Platform for live scoring, rosters, tournament brackets, UPI payouts & digital accreditation." />
+    <meta property="og:description" content="Multi-sport operations platform for live scoring, rosters, tournament brackets, financial ledgers, injury-risk analytics, and digital accreditation." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="./icon-512.svg" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body style="margin: 0; background-color: #0B0F17; color: #F8F8F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <body style="margin: 0; background-color: #F5F5F0; color: #141413; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;">
     <div id="root">
-      <!-- Live Server Fallback Notice: If React mounts via Vite, this gets replaced immediately. If opened via VS Code 'Go Live' (Live Server), this explains how to run the app. -->
-      <div id="live-server-notice" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: radial-gradient(circle at top, #111C24 0%, #0B0F17 100%);">
-        <div style="max-width: 580px; width: 100%; background: #151C28; border: 1px solid #283548; border-radius: 16px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
-          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
-            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(239, 159, 39, 0.15); border: 1px solid #EF9F27; display: flex; align-items: center; justify-content: center; font-size: 22px;">
-              ⚠️
-            </div>
-            <div>
-              <h1 style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF;">Why is a blank screen shown in "Go Live"?</h1>
-              <p style="margin: 4px 0 0; font-size: 13px; color: #888780;">VS Code Live Server does not compile TypeScript or React</p>
-            </div>
-          </div>
+      <div id="live-server-notice" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background-color: #F5F5F0;">
+        <div style="max-width: 560px; width: 100%; background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 10px; padding: 28px;">
+          <h1 style="margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #141413;">Why is a blank screen shown in "Go Live"?</h1>
+          <p style="margin: 0 0 18px; font-size: 13px; color: #575652;">VS Code Live Server does not compile TypeScript or React.</p>
 
-          <div style="background: #101622; border: 1px solid #283548; border-radius: 12px; padding: 16px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; color: #D3D1C7;">
-            <p style="margin: 0 0 10px;">
-              You launched this with the VS Code <strong>"Go Live" (Live Server)</strong> extension. Live Server is a simple static server that sends raw <code style="background: #1E293B; padding: 2px 6px; border-radius: 4px; color: #34D399;">.tsx</code> files to your browser without compiling them.
+          <div style="background: #F5F5F0; border: 1px solid #E2E1DB; border-radius: 8px; padding: 14px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: #141413;">
+            <p style="margin: 0 0 8px;">
+              You opened the raw source folder with VS Code <strong>Go Live</strong>. Run Vite instead so TypeScript and JSX compile cleanly.
             </p>
             <p style="margin: 0;">
-              Modern React apps must be started using <strong>Vite</strong> so TypeScript &amp; JSX can be transpiled in real time.
+              Run these commands in the VS Code terminal:
             </p>
           </div>
 
-          <h2 style="font-size: 14px; font-weight: 600; color: #34D399; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">
-            ✅ How to run the app properly:
-          </h2>
-
-          <div style="background: #0B0F17; border: 1px solid #1E293B; border-radius: 10px; padding: 16px; margin-bottom: 20px; font-family: monospace; font-size: 13px;">
-            <div style="color: #888780; margin-bottom: 8px;"># 1. Open Terminal in VS Code (<span style="color: #EF9F27;">Ctrl + `</span> or <span style="color: #EF9F27;">Cmd + `</span>)</div>
-            <div style="color: #34D399; margin-bottom: 12px; font-weight: bold;">npm install</div>
-            <div style="color: #888780; margin-bottom: 8px;"># 2. Start the Vite development server</div>
-            <div style="color: #34D399; margin-bottom: 12px; font-weight: bold;">npm run dev</div>
-            <div style="color: #888780; margin-bottom: 8px;"># 3. Open this URL in your browser:</div>
-            <div style="color: #38BDF8; font-weight: bold;">http://localhost:3000</div>
+          <div style="background: #141413; border-radius: 8px; padding: 14px; margin-bottom: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F5F5F0;">
+            <div style="color: #A8A7A0; margin-bottom: 6px;"># 1. Install packages</div>
+            <div style="margin-bottom: 10px;">npm install</div>
+            <div style="color: #A8A7A0; margin-bottom: 6px;"># 2. Start Vite dev server</div>
+            <div style="margin-bottom: 10px;">npm run dev</div>
+            <div style="color: #A8A7A0; margin-bottom: 6px;"># 3. Open in your browser</div>
+            <div style="color: #86EFAC;">http://localhost:3000</div>
           </div>
 
-          <div style="font-size: 13px; color: #888780; line-height: 1.5; border-top: 1px solid #283548; padding-top: 16px;">
-            <strong>Want to use "Go Live" anyway?</strong><br/>
-            Run <code style="color: #34D399; background: #101622; padding: 2px 4px; border-radius: 4px;">npm run build</code> once in your terminal. This workspace is configured to serve <code style="color: #34D399; background: #101622; padding: 2px 4px; border-radius: 4px;">dist/</code> automatically when you click <strong>Go Live</strong> (or right-click <code style="color: #34D399; background: #101622; padding: 2px 4px; border-radius: 4px;">dist/index.html</code> &rarr; <strong>Open with Live Server</strong>).
-          </div>
+          <p style="margin: 0; font-size: 12px; color: #575652; line-height: 1.5; border-top: 1px solid #E2E1DB; padding-top: 14px;">
+            To use <strong>Go Live</strong> directly, run <code style="background: #EFEFE9; padding: 1px 5px; border-radius: 4px; color: #141413;">npm run build</code> once — this project is configured to serve <code style="background: #EFEFE9; padding: 1px 5px; border-radius: 4px; color: #141413;">dist/</code> automatically.
+          </p>
         </div>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -44,7 +44,10 @@ interface GateScanLog {
 }
 
 const KNOWN_PASSES: Record<string, string> = {
-  'APG-DIR-2026-001': 'Divyan Jain (Director)',
+  'APG-DIR-2026-001': 'Divyan Jain (Team Lead / Director)',
+  'APG-TEAM-2026-002': 'Soham (AI/ML Lead)',
+  'APG-TEAM-2026-003': 'Kalpesh (IoT Lead)',
+  'APG-TEAM-2026-004': 'Vedika (Security & QA Lead)',
   'APG-COACH-8841': 'Marcus Vance (Head Coach)',
   'APG-OFFICIAL-3392': 'Elena Rostova (Match Official)',
   'APG-GUARD-7712': 'Sarah Chen (Guardian)',
@@ -316,19 +319,19 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#283548] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+          <div className="flex items-center gap-2 text-xs text-[#575652]">
             <span>IoT &amp; Hardware Integration</span>
             <span aria-hidden="true">·</span>
             <span>Simulated ESP32 Feed</span>
             <span aria-hidden="true">·</span>
             <span>Z-Score Anomaly Engine</span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-[#141413] tracking-tight">
             IoT Telemetry &amp; Smart Pitch Hub
           </h2>
-          <p className="text-sm text-slate-400 max-w-2xl">
+          <p className="text-sm text-[#575652] max-w-2xl">
             Demonstrates hardware-to-software ingestion across wearable biometric vests, weather and lightning safety nodes, and RFID stadium gate validation.
           </p>
         </div>
@@ -339,8 +342,8 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
             onClick={() => setIsStreaming((v) => !v)}
             className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               isStreaming
-                ? 'bg-amber-600 hover:bg-amber-500 text-black'
-                : 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                ? 'bg-[#D97706] hover:bg-[#B45309] text-white'
+                : 'bg-[#14532D] hover:bg-[#166534] text-white'
             }`}
           >
             {isStreaming ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -349,21 +352,21 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
           <button
             type="button"
             onClick={() => injectAnomaly('lightning')}
-            className="px-3 py-2 rounded-lg bg-[#151C28] hover:bg-[#1E293B] border border-[#283548] text-xs font-medium text-amber-300 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3 py-2 rounded-lg bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-xs font-medium text-[#B45309] cursor-pointer whitespace-nowrap shrink-0"
           >
             Test lightning alert
           </button>
           <button
             type="button"
             onClick={() => injectAnomaly('heartrate')}
-            className="px-3 py-2 rounded-lg bg-[#151C28] hover:bg-[#1E293B] border border-[#283548] text-xs font-medium text-red-300 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3 py-2 rounded-lg bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-xs font-medium text-[#B91C1C] cursor-pointer whitespace-nowrap shrink-0"
           >
             Test HR spike
           </button>
           <button
             type="button"
             onClick={handleExportTelemetryCsv}
-            className="px-3 py-2 rounded-lg bg-[#151C28] hover:bg-[#1E293B] border border-[#283548] text-xs font-medium text-emerald-400 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3 py-2 rounded-lg bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-xs font-medium text-[#14532D] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -373,54 +376,54 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
 
       {/* Hardware Node Summary Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#575652]">
             <span className="flex items-center gap-1.5">
-              <HeartPulse className="w-4 h-4 text-emerald-400" />
+              <HeartPulse className="w-4 h-4 text-[#14532D]" />
               ESP32 Wearable Vest
             </span>
             <span className="font-mono">Bat {latest.batteryPct}%</span>
           </div>
-          <p className="text-3xl font-bold font-mono tabular-nums text-white">
-            {latest.heartRateBpm} <span className="text-sm font-normal text-slate-400">bpm</span>
+          <p className="text-3xl font-bold font-mono tabular-nums text-[#141413]">
+            {latest.heartRateBpm} <span className="text-sm font-normal text-[#575652]">bpm</span>
           </p>
-          <p className={`text-xs ${hrAnomaly.isAnomaly ? 'text-red-400 font-medium' : 'text-slate-400'}`}>
+          <p className={`text-xs ${hrAnomaly.isAnomaly ? 'text-[#B91C1C] font-medium' : 'text-[#575652]'}`}>
             {hrAnomaly.isAnomaly
               ? `Anomaly detected (z = ${hrAnomaly.zScore} vs mean ${hrAnomaly.mean} bpm)`
               : `Normal band (z = ${hrAnomaly.zScore}) · Core ${latest.coreTempC} °C · ${latest.sprintKmh} km/h`}
           </p>
         </div>
 
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#575652]">
             <span className="flex items-center gap-1.5">
-              <CloudLightning className={`w-4 h-4 ${lightningHazard ? 'text-amber-400' : 'text-emerald-400'}`} />
+              <CloudLightning className={`w-4 h-4 ${lightningHazard ? 'text-[#B45309]' : 'text-[#14532D]'}`} />
               Lightning &amp; Weather Node
             </span>
             <span className="font-mono">Threshold 8.0 km</span>
           </div>
-          <p className={`text-3xl font-bold font-mono tabular-nums ${lightningHazard ? 'text-amber-400' : 'text-white'}`}>
-            {latest.lightningKm.toFixed(1)} <span className="text-sm font-normal text-slate-400">km</span>
+          <p className={`text-3xl font-bold font-mono tabular-nums ${lightningHazard ? 'text-[#B45309]' : 'text-[#141413]'}`}>
+            {latest.lightningKm.toFixed(1)} <span className="text-sm font-normal text-[#575652]">km</span>
           </p>
-          <p className={`text-xs ${lightningHazard ? 'text-amber-300 font-medium' : 'text-slate-400'}`}>
+          <p className={`text-xs ${lightningHazard ? 'text-[#B45309] font-medium' : 'text-[#575652]'}`}>
             {lightningHazard
               ? 'Hazard active — automated pause protocol triggered'
               : `Clear perimeter · ${latest.ambientTempC} °C · ${latest.humidityPct}% RH`}
           </p>
         </div>
 
-        <div className="bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#575652]">
             <span className="flex items-center gap-1.5">
-              <Thermometer className="w-4 h-4 text-sky-400" />
+              <Thermometer className="w-4 h-4 text-[#1E3A4C]" />
               Heat Stress Index
             </span>
             <span className="font-mono">Packets #{latest.seq}</span>
           </div>
-          <p className="text-3xl font-bold font-mono tabular-nums text-white">
-            {heatIndexC.toFixed(1)} <span className="text-sm font-normal text-slate-400">°C</span>
+          <p className="text-3xl font-bold font-mono tabular-nums text-[#141413]">
+            {heatIndexC.toFixed(1)} <span className="text-sm font-normal text-[#575652]">°C</span>
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#575652]">
             {heatIndexC >= 32
               ? 'Schedule mandatory hydration break every 20 minutes'
               : 'Safe thermal band for continuous play'}
@@ -430,11 +433,11 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
 
       {/* Active Safety Warning Banner when triggered */}
       {(lightningHazard || hrAnomaly.isAnomaly) && (
-        <div className="bg-[#1E1B16] border border-amber-500/50 rounded-xl p-4 flex items-start gap-3 text-sm text-amber-200">
-          <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+        <div className="bg-[#FFFBEB] border border-amber-500/50 rounded-lg p-4 flex items-start gap-3 text-sm text-[#92400E]">
+          <ShieldAlert className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
           <div className="space-y-0.5">
-            <p className="font-semibold text-white">Automated safety rule triggered</p>
-            <p className="text-xs text-amber-200/90">
+            <p className="font-semibold text-[#141413]">Automated safety rule triggered</p>
+            <p className="text-xs text-[#92400E]">
               {lightningHazard && `Lightning strike distance (${latest.lightningKm} km) fell below the 8.0 km safety limit. `}
               {hrAnomaly.isAnomaly && `Wearable heart rate (${latest.heartRateBpm} bpm) exceeded 2 standard deviations from rolling baseline (${hrAnomaly.mean} bpm).`}
             </p>
@@ -444,13 +447,13 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
 
       {/* Waveform + RFID Gate Simulator */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <section className="xl:col-span-7 bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-3">
+        <section className="xl:col-span-7 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Radio className="w-4 h-4 text-emerald-400" />
-              <h3 className="text-sm font-semibold text-white">Rolling Heart-Rate Telemetry Window</h3>
+              <Radio className="w-4 h-4 text-[#14532D]" />
+              <h3 className="text-sm font-semibold text-[#141413]">Rolling Heart-Rate Telemetry Window</h3>
             </div>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-[#575652]">
               {isStreaming ? 'Streaming (1.5 s)' : 'Paused'} · {samples.length} samples
             </span>
           </div>
@@ -464,11 +467,11 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
                     x2={w - padR}
                     y1={yPos(tick)}
                     y2={yPos(tick)}
-                    stroke={tick === 180 ? '#EF4444' : '#283548'}
+                    stroke={tick === 180 ? '#B91C1C' : '#E2E1DB'}
                     strokeDasharray={tick === 180 ? '4 4' : undefined}
                     strokeOpacity={0.7}
                   />
-                  <text x={padL - 8} y={yPos(tick) + 4} textAnchor="end" fill="#94A3B8" fontSize="10" fontFamily="monospace">
+                  <text x={padL - 8} y={yPos(tick) + 4} textAnchor="end" fill="#787771" fontSize="10" fontFamily="monospace">
                     {tick}
                   </text>
                 </g>
@@ -476,7 +479,7 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
               <polyline
                 points={hrPoints}
                 fill="none"
-                stroke="#34D399"
+                stroke="#14532D"
                 strokeWidth="2.5"
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -492,16 +495,16 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
               ))}
             </svg>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#575652]">
             Dashed line marks the 180 bpm high-strain alert threshold. Z-score detector compares incoming packets against the sliding history.
           </p>
         </section>
 
         {/* RFID / NFC Gate Validation Simulator */}
-        <section className="xl:col-span-5 bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-4">
+        <section className="xl:col-span-5 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
           <div className="flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-emerald-400" />
-            <h3 className="text-sm font-semibold text-white">RFID / NFC Gate Access Validator</h3>
+            <QrCode className="w-4 h-4 text-[#14532D]" />
+            <h3 className="text-sm font-semibold text-[#141413]">RFID / NFC Gate Access Validator</h3>
           </div>
 
           <form onSubmit={handleGateScan} className="flex gap-2">
@@ -510,34 +513,34 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
               value={scanInput}
               onChange={(e) => setScanInput(e.target.value)}
               placeholder="Enter ID (e.g. APG-ATHLETE-1049)"
-              className="flex-1 min-w-0 bg-[#0B0F17] border border-[#283548] rounded-lg px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              className="flex-1 min-w-0 bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-xs font-mono text-[#141413] placeholder-[#787771] focus:outline-none focus:border-[#14532D]"
             />
             <button
               type="submit"
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2 bg-[#14532D] hover:bg-[#166534] text-white rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
               Verify pass
             </button>
           </form>
 
-          <p className="text-xs text-slate-400">
-            Valid IDs include APG-DIR-2026-001, APG-COACH-8841, APG-OFFICIAL-3392, APG-GUARD-7712, and APG-ATHLETE-1049.
+          <p className="text-xs text-[#575652]">
+            Valid IDs include APG-DIR-2026-001 (Divyan), APG-TEAM-2026-002 (Soham), APG-TEAM-2026-003 (Kalpesh), APG-TEAM-2026-004 (Vedika), and APG-ATHLETE-1049.
           </p>
 
-          <div className="divide-y divide-[#283548] border-t border-[#283548]">
+          <div className="divide-y divide-[#E2E1DB] border-t border-[#E2E1DB]">
             {gateScans.map((scan) => (
               <div key={scan.id} className="py-2.5 flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
-                  <p className="font-medium text-white truncate">{scan.holderName}</p>
-                  <p className="text-slate-400 font-mono truncate">
+                  <p className="font-medium text-[#141413] truncate">{scan.holderName}</p>
+                  <p className="text-[#575652] font-mono truncate">
                     {scan.sportsId} · {scan.gate}
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className={scan.status === 'granted' ? 'text-emerald-400 font-semibold' : 'text-red-400 font-semibold'}>
+                  <p className={scan.status === 'granted' ? 'text-[#14532D] font-semibold' : 'text-[#B91C1C] font-semibold'}>
                     {scan.status === 'granted' ? 'Granted' : 'Flagged'}
                   </p>
-                  <p className="text-slate-400 font-mono">{scan.timestamp}</p>
+                  <p className="text-[#575652] font-mono">{scan.timestamp}</p>
                 </div>
               </div>
             ))}
@@ -547,12 +550,12 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
 
       {/* JSON Payload Ingestion & ESP32 Reference Sketch */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <section className="xl:col-span-6 bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-3">
+        <section className="xl:col-span-6 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-emerald-400" />
-            <h3 className="text-sm font-semibold text-white">Manual Sensor Packet Ingestion (JSON)</h3>
+            <Cpu className="w-4 h-4 text-[#14532D]" />
+            <h3 className="text-sm font-semibold text-[#141413]">Manual Sensor Packet Ingestion (JSON)</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#575652]">
             Test the telemetry parser with custom sensor values directly before wiring a live MQTT or HTTP broker.
           </p>
           <form onSubmit={handleIngestPacket} className="space-y-3">
@@ -560,21 +563,21 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
               rows={4}
               value={packetDraft}
               onChange={(e) => setPacketDraft(e.target.value)}
-              className="w-full bg-[#0B0F17] border border-[#283548] rounded-lg p-3 text-xs font-mono text-emerald-300 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg p-3 text-xs font-mono text-[#14532D] focus:outline-none focus:border-[#14532D]"
             />
             <div className="flex items-center justify-between gap-3">
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#1E293B] hover:bg-[#283548] border border-[#334155] text-white rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 bg-[#EFEFE9] hover:bg-[#E2E1DB] border border-[#CECCC4] text-[#141413] rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
               >
                 Ingest packet
               </button>
               {packetStatus && (
-                <span className="text-xs text-slate-300 flex items-center gap-1.5">
+                <span className="text-xs text-[#575652] flex items-center gap-1.5">
                   {packetStatus.startsWith('Ingested') ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-[#14532D] shrink-0" />
                   ) : (
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <AlertTriangle className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
                   )}
                   {packetStatus}
                 </span>
@@ -583,49 +586,49 @@ export const IotTelemetryHub: React.FC<IotTelemetryHubProps> = ({
           </form>
         </section>
 
-        <section className="xl:col-span-6 bg-[#151C28] border border-[#283548] rounded-xl p-5 space-y-3">
+        <section className="xl:col-span-6 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-white">ESP32 Firmware Sender Reference</h3>
+            <h3 className="text-sm font-semibold text-[#141413]">ESP32 Firmware Sender Reference</h3>
             <button
               type="button"
               onClick={handleCopySketch}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B0F17] hover:bg-[#1E293B] border border-[#283548] text-xs text-slate-300 cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F5F5F0] hover:bg-[#EFEFE9] border border-[#E2E1DB] text-xs text-[#575652] cursor-pointer whitespace-nowrap shrink-0"
             >
-              {copiedSketch ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedSketch ? <Check className="w-3.5 h-3.5 text-[#14532D]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedSketch ? 'Copied' : 'Copy sketch'}</span>
             </button>
           </div>
-          <pre className="bg-[#0B0F17] border border-[#283548] rounded-lg p-3 text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">
+          <pre className="bg-[#141413] border border-[#141413] rounded-lg p-4 text-xs font-mono text-[#E7E5DF] overflow-x-auto leading-relaxed">
             <code>{ESP32_SKETCH}</code>
           </pre>
         </section>
       </div>
 
       {/* Hardware Bill of Materials & Pinout Reference (Sem 7 Integration) */}
-      <section className="bg-[#151C28] border border-[#283548] rounded-xl overflow-hidden">
-        <div className="p-5 border-b border-[#283548]">
-          <h3 className="text-sm font-semibold text-white">Hardware Bill of Materials &amp; ESP32 Pinout Spec (Sem 7 Prototype)</h3>
-          <p className="text-xs text-slate-400">
+      <section className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
+        <div className="p-5 border-b border-[#E2E1DB]">
+          <h3 className="text-sm font-semibold text-[#141413]">Hardware Bill of Materials &amp; ESP32 Pinout Spec (Sem 7 Prototype)</h3>
+          <p className="text-xs text-[#575652]">
             Reference wiring map for transitioning this simulated ingestion pipeline to physical sensors during Semester 7.
           </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#0B0F17] text-slate-400 border-b border-[#283548]">
+              <tr className="bg-[#F5F5F0] text-[#575652] border-b border-[#E2E1DB]">
                 <th className="py-3 px-4 font-medium">Hardware Module</th>
                 <th className="py-3 px-3 font-medium">Protocol</th>
                 <th className="py-3 px-3 font-medium">ESP32 Pin Mapping</th>
                 <th className="py-3 px-4 font-medium">Role in System</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#283548]">
+            <tbody className="divide-y divide-[#E2E1DB]">
               {HARDWARE_BOM.map((row) => (
-                <tr key={row.component} className="hover:bg-[#1E293B]/50">
-                  <td className="py-3 px-4 font-medium text-white whitespace-nowrap">{row.component}</td>
-                  <td className="py-3 px-3 text-cyan-300 font-mono whitespace-nowrap">{row.interface}</td>
-                  <td className="py-3 px-3 text-slate-300 font-mono whitespace-nowrap">{row.pins}</td>
-                  <td className="py-3 px-4 text-slate-400">{row.purpose}</td>
+                <tr key={row.component} className="hover:bg-[#F5F5F0]">
+                  <td className="py-3 px-4 font-medium text-[#141413] whitespace-nowrap">{row.component}</td>
+                  <td className="py-3 px-3 text-[#1E3A4C] font-mono whitespace-nowrap">{row.interface}</td>
+                  <td className="py-3 px-3 text-[#575652] font-mono whitespace-nowrap">{row.pins}</td>
+                  <td className="py-3 px-4 text-[#575652]">{row.purpose}</td>
                 </tr>
               ))}
             </tbody>

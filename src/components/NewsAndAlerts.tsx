@@ -1,20 +1,6 @@
 import React, { useState } from 'react';
-import { 
-  Megaphone, 
-  Bell, 
-  Send, 
-  AlertTriangle, 
-  Eye, 
-  Heart, 
-  Share2, 
-  Plus, 
-  CheckCircle2, 
-  Radio,
-  Clock,
-  User
-} from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { NewsItem, OrgTier, SportType } from '../types';
-import { SPORT_CONFIGS } from '../data/sportConfigs';
 
 interface NewsAndAlertsProps {
   news: NewsItem[];
@@ -38,31 +24,29 @@ export const NewsAndAlerts: React.FC<NewsAndAlertsProps> = ({
   const [newCategory, setNewCategory] = useState<NewsItem['category']>('league_alert');
   const [sendPushWithPost, setSendPushWithPost] = useState(true);
 
-  const sportConfig = SPORT_CONFIGS[currentSport];
-
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newTitle || !newSummary) return;
+    if (!newTitle.trim() || !newSummary.trim()) return;
 
     const newItem: NewsItem = {
       id: `news-${Date.now()}`,
-      title: newTitle,
-      summary: newSummary,
+      title: newTitle.trim(),
+      summary: newSummary.trim(),
       category: newCategory,
       priority: newPriority,
       sport: currentSport,
       tier: currentTier,
-      author: 'League Operations Hub',
+      author: 'League Operations Desk',
       publishedAt: 'Just now',
       readTime: '1 min read',
-      coverImage: 'https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&auto=format&fit=crop&q=80',
+      coverImage: '',
       hasPushSent: sendPushWithPost,
       engagement: { views: 1, likes: 0 },
     };
 
     onPublishNews(newItem);
     if (sendPushWithPost) {
-      onSendInstantAlert(newTitle, newSummary);
+      onSendInstantAlert(newItem.title, newItem.summary);
     }
 
     setIsPublishModalOpen(false);
@@ -71,213 +55,160 @@ export const NewsAndAlerts: React.FC<NewsAndAlertsProps> = ({
   };
 
   return (
-    <div className="space-y-6 pb-12">
-      
-      {/* Top Controls */}
-      <div className="bg-[#151C28] rounded-2xl border border-[#283548] p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <Megaphone className="w-5 h-5 text-amber-400" />
-            <h2 className="text-lg font-black text-white">
-              League Newsroom, Announcements & Real-Time Push Engine
-            </h2>
-          </div>
-          <p className="text-xs text-slate-400">
-            Real-time subscriber broadcast feeds, urgent field safety sirens & club newsletters
-          </p>
+    <div className="space-y-6 pb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
+        <div className="space-y-1">
+          <p className="text-xs text-[#787771] font-medium">Communications</p>
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#141413]">
+            Newsroom &amp; Alerts
+          </h1>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setIsPublishModalOpen(true)}
-            className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all"
+        <button
+          type="button"
+          onClick={() => setIsPublishModalOpen(true)}
+          className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#166534] text-white text-xs font-medium flex items-center gap-1.5 w-fit"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>New announcement</span>
+        </button>
+      </div>
+
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {news.map((item) => (
+          <article
+            key={item.id}
+            className="bg-white border border-[#E2E1DB] rounded-lg p-5 flex flex-col justify-between gap-4"
           >
-            <Plus className="w-4 h-4" />
-            <span>Create Announcement</span>
-          </button>
-        </div>
-      </div>
-
-      {/* News Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {news.map((item) => {
-          const isUrgent = item.priority === 'urgent';
-          const isHigh = item.priority === 'high';
-
-          return (
-            <div
-              key={item.id}
-              className="bg-[#151C28] rounded-2xl border border-[#283548] overflow-hidden shadow-lg flex flex-col justify-between hover:border-slate-600 transition-colors"
-            >
-              <div>
-                <img
-                  src={item.coverImage}
-                  alt={item.title}
-                  className="w-full h-44 object-cover border-b border-[#283548]"
-                />
-                
-                <div className="p-5 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      {isUrgent && (
-                        <span className="bg-red-500/20 text-red-400 border border-red-500/40 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <AlertTriangle className="w-3 h-3" /> URGENT ALERT
-                        </span>
-                      )}
-                      {isHigh && (
-                        <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                          HIGH PRIORITY
-                        </span>
-                      )}
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                        {item.category.replace('_', ' ')}
-                      </span>
-                    </div>
-
-                    <span className="text-xs text-slate-500 flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> {item.publishedAt}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-extrabold text-white leading-snug">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    {item.summary}
-                  </p>
-                </div>
-              </div>
-
-              {/* Footer */}
-              <div className="p-5 pt-3 border-t border-[#283548] flex items-center justify-between text-xs text-slate-400">
-                <span className="flex items-center gap-1.5 font-medium text-slate-300">
-                  <User className="w-3.5 h-3.5 text-slate-400" />
-                  {item.author}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs gap-2">
+                <span
+                  className={
+                    item.priority === 'urgent'
+                      ? 'text-[#B91C1C] font-semibold uppercase tracking-wide text-[11px]'
+                      : item.priority === 'high'
+                      ? 'text-[#B45309] font-semibold uppercase tracking-wide text-[11px]'
+                      : 'text-[#787771] capitalize'
+                  }
+                >
+                  {item.priority === 'urgent'
+                    ? 'Urgent notice'
+                    : item.priority === 'high'
+                    ? 'Priority'
+                    : item.category.replace('_', ' ')}
                 </span>
-
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1 text-slate-400">
-                    <Eye className="w-3.5 h-3.5" /> {item.engagement.views}
-                  </span>
-                  {item.hasPushSent && (
-                    <span className="text-emerald-400 font-bold flex items-center gap-1 text-[11px]">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Push Broadcasted
-                    </span>
-                  )}
-                </div>
+                <span className="font-mono text-[11px] text-[#787771]">{item.publishedAt}</span>
               </div>
+              <h2 className="text-base font-semibold text-[#141413] leading-snug">{item.title}</h2>
+              <p className="text-xs text-[#575652] leading-relaxed">{item.summary}</p>
             </div>
-          );
-        })}
-      </div>
 
-      {/* Publish Announcement Modal */}
+            <div className="pt-3 border-t border-[#E2E1DB] flex items-center justify-between text-xs text-[#787771]">
+              <span>{item.author}</span>
+              <span className="font-mono tabular-nums">
+                {item.engagement.views.toLocaleString()} views
+                {item.hasPushSent ? ' · Alert sent' : ''}
+              </span>
+            </div>
+          </article>
+        ))}
+      </section>
+
       {isPublishModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#151C28] border border-[#283548] rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#283548] pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Megaphone className="w-4 h-4 text-amber-400" />
-                <span>Create League Announcement</span>
-              </h3>
+        <div className="fixed inset-0 z-50 bg-[#141413]/45 flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E2E1DB] rounded-lg w-full max-w-lg p-6 space-y-4 shadow-[0_16px_48px_rgba(20,20,19,0.16)]">
+            <div className="flex items-center justify-between border-b border-[#E2E1DB] pb-3">
+              <h3 className="text-sm font-semibold text-[#141413]">Publish announcement</h3>
               <button
+                type="button"
                 onClick={() => setIsPublishModalOpen(false)}
-                className="text-slate-400 hover:text-white font-bold"
+                className="text-[#787771] hover:text-[#141413] p-1"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handlePublish} className="space-y-3.5 text-xs">
-              <div>
-                <label className="text-slate-400 block font-semibold mb-1">Headline / Title</label>
+              <div className="space-y-1">
+                <label className="text-[#575652] font-medium block">Headline</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="e.g. Schedule Update or Weather Protocol..."
-                  className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none focus:border-blue-500"
+                  className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Category</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Category</label>
                   <select
                     value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value as any)}
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                    onChange={(e) => setNewCategory(e.target.value as NewsItem['category'])}
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                   >
-                    <option value="league_alert">League Alert</option>
-                    <option value="tournament">Tournament & Playoffs</option>
-                    <option value="academic">Academic / School</option>
-                    <option value="pro_scouting">Pro Performance</option>
-                    <option value="general">General News</option>
+                    <option value="league_alert">League alert</option>
+                    <option value="tournament">Tournament</option>
+                    <option value="academic">Academic</option>
+                    <option value="pro_scouting">Performance</option>
+                    <option value="general">General</option>
                   </select>
                 </div>
-
-                <div>
-                  <label className="text-slate-400 block font-semibold mb-1">Priority Level</label>
+                <div className="space-y-1">
+                  <label className="text-[#575652] font-medium block">Priority</label>
                   <select
                     value={newPriority}
-                    onChange={(e) => setNewPriority(e.target.value as any)}
-                    className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                    onChange={(e) => setNewPriority(e.target.value as 'normal' | 'high' | 'urgent')}
+                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                   >
                     <option value="normal">Normal</option>
-                    <option value="high">High Priority</option>
-                    <option value="urgent">Urgent Safety Siren</option>
+                    <option value="high">Priority</option>
+                    <option value="urgent">Urgent safety</option>
                   </select>
                 </div>
               </div>
 
-              <div>
-                <label className="text-slate-400 block font-semibold mb-1">Full Summary & Instructions</label>
+              <div className="space-y-1">
+                <label className="text-[#575652] font-medium block">Details</label>
                 <textarea
                   rows={4}
                   required
                   value={newSummary}
                   onChange={(e) => setNewSummary(e.target.value)}
-                  placeholder="Provide detailed instructions for coaches, parents, and players..."
-                  className="w-full bg-[#101622] border border-[#283548] text-white p-2.5 rounded-xl focus:outline-none"
+                  className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
                 />
               </div>
 
-              <div className="flex items-center gap-2 pt-1">
+              <label className="flex items-center gap-2 text-[#575652]">
                 <input
                   type="checkbox"
-                  id="push-check"
                   checked={sendPushWithPost}
                   onChange={(e) => setSendPushWithPost(e.target.checked)}
-                  className="rounded text-emerald-500 bg-[#101622] border-[#283548]"
+                  className="accent-[#14532D]"
                 />
-                <label htmlFor="push-check" className="text-xs text-slate-300 font-medium">
-                  Dispatch instant Web Push notification to all active mobile devices
-                </label>
-              </div>
+                <span>Show banner alert immediately after publishing</span>
+              </label>
 
-              <div className="pt-3 border-t border-[#283548] flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-[#E2E1DB] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsPublishModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-[#1E293B] text-slate-300 font-semibold"
+                  className="px-3.5 py-2 rounded-md border border-[#E2E1DB] text-[#575652] hover:text-[#141413] font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#166534] text-white font-medium"
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Publish & Broadcast</span>
+                  Publish
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
-
     </div>
   );
 };
