@@ -34,7 +34,7 @@
         stroke-linejoin="round"
         filter="url(#glow)" />
 
-  <!-- Lightning Bolt (Sports Adda Core) -->
+  <!-- Lightning Bolt (Apex Pitch Group Core) -->
   <path d="M 276 136 L 180 268 H 260 L 236 384 L 332 248 H 252 Z" 
         fill="url(#boltGrad)" 
         stroke="#A7F3D0" 

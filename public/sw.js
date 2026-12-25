@@ -1,5 +1,5 @@
-// Sports Adda Progressive Web App Service Worker
-const CACHE_NAME = 'sports-adda-v2';
+// Apex Pitch Group Progressive Web App Service Worker
+const CACHE_NAME = 'apex-pitch-group-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

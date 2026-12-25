@@ -15,12 +15,25 @@ import {
   LogIn,
   UserCheck,
   CheckCircle2,
-  Download
+  Download,
+  Brain,
+  Cpu,
+  GraduationCap
 } from 'lucide-react';
 import { OrgTier, SportType, UserProfile } from '../types';
 import { SPORT_CONFIGS } from '../data/sportConfigs';
 
-export type ActiveTab = 'overview' | 'live-scores' | 'rosters' | 'tournaments' | 'fintech' | 'news' | 'blueprint';
+export type ActiveTab =
+  | 'overview'
+  | 'live-scores'
+  | 'rosters'
+  | 'tournaments'
+  | 'fintech'
+  | 'news'
+  | 'ai-lab'
+  | 'iot-hub'
+  | 'academic-hub'
+  | 'blueprint';
 
 interface SidebarProps {
   activeTab: ActiveTab;
@@ -79,6 +92,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'News & League Alerts', 
       icon: <Megaphone className="w-4 h-4" />,
       badge: 'Push'
+    },
+    { 
+      id: 'ai-lab', 
+      label: 'AI / ML Performance Lab', 
+      icon: <Brain className="w-4 h-4" />,
+      badge: 'ML'
+    },
+    { 
+      id: 'iot-hub', 
+      label: 'IoT & Smart Pitch', 
+      icon: <Cpu className="w-4 h-4" />,
+      badge: 'IoT'
+    },
+    { 
+      id: 'academic-hub', 
+      label: 'College Project Hub', 
+      icon: <GraduationCap className="w-4 h-4" />,
+      badge: 'Sem 6–7'
     },
     { 
       id: 'blueprint', 
@@ -191,7 +222,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         ) : (
           <div className="bg-[#151C28] rounded-xl p-3 border border-[#283548] text-center space-y-2">
-            <p className="text-xs text-slate-400">Join Sports Adda Network</p>
+            <p className="text-xs text-slate-400">Join Apex Pitch Group Network</p>
             <div className="grid grid-cols-2 gap-1.5">
               <button
                 onClick={() => onOpenAuth && onOpenAuth('login')}

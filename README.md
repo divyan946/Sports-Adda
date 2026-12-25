@@ -1,4 +1,4 @@
-# Sports Adda - Multi-Sport OS
+# Apex Pitch Group - Multi-Sport OS
 
 Enterprise Athletic Management Platform for live scoring, team rosters, tournament brackets, UPI payouts, and digital accreditation passes.
 

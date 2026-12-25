@@ -148,7 +148,7 @@ export const FinancialHub: React.FC<FinancialHubProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Primary VPA: <span className="text-cyan-300 font-mono">sportsadda.payout@okhdfcbank</span> • Bank ACH: <span className="text-slate-300 font-mono">Chase •••• 9104</span>
+              Primary VPA: <span className="text-cyan-300 font-mono">apexpitch.payout@okhdfcbank</span> • Bank ACH: <span className="text-slate-300 font-mono">Chase •••• 9104</span>
             </p>
           </div>
         </div>

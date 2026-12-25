@@ -34,6 +34,9 @@ import { IdentityCardModal } from './components/IdentityCardModal';
 import { PushNotificationBanner } from './components/PushNotificationBanner';
 import { InstallAppModal } from './components/InstallAppModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { AiAnalyticsLab } from './components/AiAnalyticsLab';
+import { IotTelemetryHub } from './components/IotTelemetryHub';
+import { AcademicHub } from './components/AcademicHub';
 import { WifiOff, Download } from 'lucide-react';
 
 export default function App() {
@@ -53,12 +56,51 @@ export default function App() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isOnline, setIsOnline] = useState<boolean>(true);
 
-  // Application Data States
-  const [matches, setMatches] = useState<Match[]>(INITIAL_MATCHES);
+  // Application Data States (persisted locally for offline VS Code use)
+  const [matches, setMatches] = useState<Match[]>(() => {
+    try {
+      const saved = window.localStorage.getItem('apg_matches_v1');
+      return saved ? JSON.parse(saved) : INITIAL_MATCHES;
+    } catch {
+      return INITIAL_MATCHES;
+    }
+  });
   const [teams, setTeams] = useState(INITIAL_TEAMS);
-  const [players, setPlayers] = useState<Player[]>(INITIAL_PLAYERS);
-  const [financials, setFinancials] = useState<FinancialMetric>(INITIAL_FINANCIALS);
-  const [news, setNews] = useState<NewsItem[]>(INITIAL_NEWS);
+  const [players, setPlayers] = useState<Player[]>(() => {
+    try {
+      const saved = window.localStorage.getItem('apg_players_v1');
+      return saved ? JSON.parse(saved) : INITIAL_PLAYERS;
+    } catch {
+      return INITIAL_PLAYERS;
+    }
+  });
+  const [financials, setFinancials] = useState<FinancialMetric>(() => {
+    try {
+      const saved = window.localStorage.getItem('apg_financials_v1');
+      return saved ? JSON.parse(saved) : INITIAL_FINANCIALS;
+    } catch {
+      return INITIAL_FINANCIALS;
+    }
+  });
+  const [news, setNews] = useState<NewsItem[]>(() => {
+    try {
+      const saved = window.localStorage.getItem('apg_news_v1');
+      return saved ? JSON.parse(saved) : INITIAL_NEWS;
+    } catch {
+      return INITIAL_NEWS;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('apg_matches_v1', JSON.stringify(matches));
+      window.localStorage.setItem('apg_players_v1', JSON.stringify(players));
+      window.localStorage.setItem('apg_financials_v1', JSON.stringify(financials));
+      window.localStorage.setItem('apg_news_v1', JSON.stringify(news));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [matches, players, financials, news]);
 
   // Interaction Modals & Navigation state
   const [selectedMatchId, setSelectedMatchId] = useState<string>(INITIAL_MATCHES[0].id);
@@ -66,7 +108,7 @@ export default function App() {
   const [isWithdrawalModalOpen, setIsWithdrawalModalOpen] = useState(false);
   const [stripeCheckoutType, setStripeCheckoutType] = useState<'registration' | 'tuition' | 'ticket'>('registration');
   const [activePushAlert, setActivePushAlert] = useState<{ title: string; message: string } | null>({
-    title: 'Sports Adda App Active',
+    title: 'Apex Pitch Group App Active',
     message: 'App shell initialized. Offline pitch mode and real-time referee WebSockets ready.',
   });
 
@@ -81,7 +123,7 @@ export default function App() {
 
     const handleOnline = () => {
       setIsOnline(true);
-      handleTriggerPushAlert('Connection Restored', 'Back online! Syncing match telemetry with Sports Adda servers.');
+      handleTriggerPushAlert('Connection Restored', 'Back online! Syncing match telemetry with Apex Pitch Group servers.');
     };
 
     const handleOffline = () => {
@@ -242,7 +284,7 @@ export default function App() {
     setCurrentUser(null);
     handleTriggerPushAlert(
       'Signed Out',
-      'You have been logged out of the Sports Adda platform. Guest browsing mode active.'
+      'You have been logged out of the Apex Pitch Group platform. Guest browsing mode active.'
     );
   };
 
@@ -402,6 +444,23 @@ export default function App() {
             />
           )}
 
+          {activeTab === 'ai-lab' && (
+            <AiAnalyticsLab
+              players={players}
+              teams={teams}
+              currentSport={currentSport}
+            />
+          )}
+
+          {activeTab === 'iot-hub' && (
+            <IotTelemetryHub
+              onTriggerSafetyAlert={handleTriggerPushAlert}
+              currentUser={currentUser}
+            />
+          )}
+
+          {activeTab === 'academic-hub' && <AcademicHub />}
+
           {activeTab === 'blueprint' && <BlueprintView />}
         </main>
       </div>
@@ -460,7 +519,7 @@ export default function App() {
         onInstallSuccess={() => {
           handleTriggerPushAlert(
             'App Ready on Home Screen',
-            'Sports Adda has been added to your device. You can now launch it directly as a standalone app.'
+            'Apex Pitch Group has been added to your device. You can now launch it directly as a standalone app.'
           );
         }}
       />

@@ -1,9 +1,9 @@
 {
-  "name": "Sports Adda - Multi-Sport OS",
-  "short_name": "Sports Adda",
+  "name": "Apex Pitch Group - Multi-Sport OS",
+  "short_name": "Apex Pitch Group",
   "description": "Enterprise Athletic Operating System for Live Scoring, Rosters, Brackets, UPI Payouts & Digital Accreditation Passports.",
   "start_url": "./",
-  "id": "sports-adda-pwa",
+  "id": "apex-pitch-group-pwa",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0B0F17",

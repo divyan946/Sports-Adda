@@ -111,15 +111,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
       const resolvedUser: UserProfile = matched || {
         id: `usr-${Date.now()}`,
-        name: loginIdentifier.includes('@') ? loginIdentifier.split('@')[0] : 'Sports Adda Member',
-        email: loginIdentifier.includes('@') ? loginIdentifier : `${loginIdentifier}@sportsadda.io`,
+        name: loginIdentifier.includes('@') ? loginIdentifier.split('@')[0] : 'Apex Pitch Group Member',
+        email: loginIdentifier.includes('@') ? loginIdentifier : `${loginIdentifier}@apexpitchgroup.io`,
         role: 'admin',
         sport: 'cricket',
         tier: 'pro',
-        organizationName: 'Sports Adda Global Federation',
+        organizationName: 'Apex Pitch Group Global Federation',
         avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
         verified: true,
-        sportsIdNumber: `SA-USR-${Math.floor(1000 + Math.random() * 9000)}`,
+        sportsIdNumber: `APG-USR-${Math.floor(1000 + Math.random() * 9000)}`,
         kycStatus: 'verified',
         twoFactorEnabled: true,
         memberSince: 'Today',
@@ -144,7 +144,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
     setTimeout(() => {
       setIsSubmitting(false);
-      const newSportsId = `SA-${signupRole.toUpperCase().substring(0, 3)}-${Math.floor(10000 + Math.random() * 90000)}`;
+      const newSportsId = `APG-${signupRole.toUpperCase().substring(0, 3)}-${Math.floor(10000 + Math.random() * 90000)}`;
       const newUser: UserProfile = {
         id: `usr-${Date.now()}`,
         name: signupName.trim(),
@@ -153,12 +153,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         role: signupRole,
         sport: signupSport,
         tier: signupTier,
-        organizationName: signupOrg.trim() || 'Sports Adda Premier Athletics',
+        organizationName: signupOrg.trim() || 'Apex Pitch Group Premier Athletics',
         avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
         verified: true,
         sportsIdNumber: newSportsId,
         kycStatus: 'verified',
-        licenseOrCertificate: signupLicense.trim() || 'Official Sports Adda Digital Accreditation',
+        licenseOrCertificate: signupLicense.trim() || 'Official Apex Pitch Group Digital Accreditation',
         twoFactorEnabled: true,
         memberSince: 'Aug 2026',
         bio: `Registered ${signupRole} for ${signupOrg || 'Athletics Club'}. Verified digital identity pass.`,
@@ -221,7 +221,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-black text-white tracking-tight">
-                  {authMode === 'login' ? 'Sports Adda Identity Sign In' : 'Create Sports Adda Digital Identity'}
+                  {authMode === 'login' ? 'Apex Pitch Group Identity Sign In' : 'Create Apex Pitch Group Digital Identity'}
                 </h2>
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   Verified Pass
@@ -386,7 +386,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-300 flex items-center justify-between">
                     <span>Email Address, Phone, or Sports ID Number</span>
-                    <span className="text-[11px] text-slate-400 font-mono">e.g. SA-DIR-2026-001</span>
+                    <span className="text-[11px] text-slate-400 font-mono">e.g. APG-DIR-2026-001</span>
                   </label>
                   <div className="relative">
                     <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -394,7 +394,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       type="text"
                       value={loginIdentifier}
                       onChange={(e) => setLoginIdentifier(e.target.value)}
-                      placeholder="jaindivyan68@gmail.com or SA-DIR-001"
+                      placeholder="jaindivyan68@gmail.com or APG-DIR-001"
                       className="w-full bg-[#101622] border border-[#283548] rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors font-mono"
                     />
                   </div>
@@ -492,7 +492,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   {isSubmitting ? (
                     <>
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Verifying Sports Adda Accreditation...</span>
+                      <span>Verifying Apex Pitch Group Accreditation...</span>
                     </>
                   ) : (
                     <>
@@ -512,7 +512,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {/* Step 1: Role Archetype Selection */}
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-300 flex items-center justify-between">
-                  <span>Step 1: Select Your Sports Adda Identity Role</span>
+                  <span>Step 1: Select Your Apex Pitch Group Identity Role</span>
                   <span className="text-[11px] text-emerald-400 font-medium">Determines Workspace & Privileges</span>
                 </label>
 
@@ -692,7 +692,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </button>
 
               <p className="text-center text-[11px] text-slate-400">
-                By creating an identity, you agree to Sports Adda's Fair Play, COPPA Youth Privacy, and Tournament Governance policies.
+                By creating an identity, you agree to Apex Pitch Group's Fair Play, COPPA Youth Privacy, and Tournament Governance policies.
               </p>
             </form>
           )}
@@ -702,7 +702,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <div className="p-3.5 bg-[#101622] border-t border-[#283548] flex items-center justify-between text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Sports Adda Digital ID Protocol v3.2</span>
+            <span>Apex Pitch Group Digital ID Protocol v3.2</span>
           </div>
 
           <div className="flex items-center gap-3">

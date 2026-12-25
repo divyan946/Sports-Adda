@@ -80,7 +80,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-black text-white">Install Sports Adda App</h2>
+                <h2 className="text-base font-black text-white">Install Apex Pitch Group App</h2>
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   PWA Standalone
                 </span>
@@ -108,7 +108,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
               </div>
               <div>
                 <h3 className="text-sm font-black text-white flex items-center gap-1.5">
-                  Sports Adda OS
+                  Apex Pitch Group OS
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 </h3>
                 <div className="flex items-center gap-2 text-xs text-slate-300 mt-0.5">
@@ -211,7 +211,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
                     1
                   </span>
                   <p className="text-xs text-slate-300">
-                    Click the <strong className="text-white">"Install Sports Adda App"</strong> button below or tap the <strong className="text-white">3 dots (⋮)</strong> menu in Chrome.
+                    Click the <strong className="text-white">"Install Apex Pitch Group App"</strong> button below or tap the <strong className="text-white">3 dots (⋮)</strong> menu in Chrome.
                   </p>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -256,7 +256,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
                     3
                   </span>
                   <p className="text-xs text-slate-300">
-                    Tap <strong className="text-white">"Add"</strong> in the top right corner. Sports Adda is now installed like a native iOS App!
+                    Tap <strong className="text-white">"Add"</strong> in the top right corner. Apex Pitch Group is now installed like a native iOS App!
                   </p>
                 </div>
               </div>
@@ -277,7 +277,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
                     2
                   </span>
                   <p className="text-xs text-slate-300">
-                    Click <strong className="text-emerald-400">"Install Sports Adda"</strong> to run it in its own high-performance window on your Mac / PC dock.
+                    Click <strong className="text-emerald-400">"Install Apex Pitch Group"</strong> to run it in its own high-performance window on your Mac / PC dock.
                   </p>
                 </div>
               </div>
@@ -288,7 +288,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
           {installCompleted ? (
             <div className="p-3 bg-emerald-500/20 border border-emerald-500/40 rounded-xl text-center flex items-center justify-center gap-2 text-emerald-300 text-xs font-bold">
               <Check className="w-4 h-4" />
-              <span>App Installed! Launching standalone Sports Adda...</span>
+              <span>App Installed! Launching standalone Apex Pitch Group...</span>
             </div>
           ) : (
             <button
@@ -297,7 +297,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
               className="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-sm rounded-xl shadow-lg shadow-emerald-950/60 flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.01]"
             >
               <Download className="w-4 h-4" />
-              <span>{isInstalling ? 'Configuring PWA Package...' : 'Install Sports Adda App Now'}</span>
+              <span>{isInstalling ? 'Configuring PWA Package...' : 'Install Apex Pitch Group App Now'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           )}

@@ -49,11 +49,11 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
   );
 
   // UPI State
-  const [selectedUpiPreset, setSelectedUpiPreset] = useState<string>('sportsadda.payout@okhdfcbank');
+  const [selectedUpiPreset, setSelectedUpiPreset] = useState<string>('apexpitch.payout@okhdfcbank');
   const [customUpiId, setCustomUpiId] = useState<string>('');
   const [isCustomUpi, setIsCustomUpi] = useState<boolean>(false);
   const [isUpiVerified, setIsUpiVerified] = useState<boolean>(true);
-  const [upiAccountHolder, setUpiAccountHolder] = useState<string>('Sports Adda Official Treasury');
+  const [upiAccountHolder, setUpiAccountHolder] = useState<string>('Apex Pitch Group Official Treasury');
 
   // Bank & Card state
   const [selectedDestination, setSelectedDestination] = useState<string>('bank_chase');
@@ -77,8 +77,8 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
 
   const upiPresets = [
     {
-      vpa: 'sportsadda.payout@okhdfcbank',
-      name: 'Sports Adda Official Treasury',
+      vpa: 'apexpitch.payout@okhdfcbank',
+      name: 'Apex Pitch Group Official Treasury',
       app: 'HDFC Instant UPI',
       badge: 'Primary Business VPA',
     },
@@ -95,8 +95,8 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
       badge: 'Director Account',
     },
     {
-      vpa: 'sportsadda@paytm',
-      name: 'Sports Adda Merchant Wallet',
+      vpa: 'apexpitch@paytm',
+      name: 'Apex Pitch Group Merchant Wallet',
       app: 'Paytm Business',
       badge: 'Fast Settlement',
     },
@@ -185,7 +185,7 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
   const handleVerifyCustomUpi = (vpa: string) => {
     if (vpa.includes('@') && vpa.length > 5) {
       setIsUpiVerified(true);
-      setUpiAccountHolder('Verified Sports Adda Account (' + vpa.split('@')[0] + ')');
+      setUpiAccountHolder('Verified Apex Pitch Group Account (' + vpa.split('@')[0] + ')');
     } else {
       setIsUpiVerified(false);
     }
@@ -333,7 +333,7 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                 <p>
                   {transferReceipt.method === 'UPI' 
                     ? 'Funds have been credited instantly via the Unified Payments Interface (NPCI 24x7 Switch). The ledger balance has been adjusted in real time.'
-                    : 'Funds have been deducted from your Sports Adda balance. You will receive an automated email confirmation with the settlement receipt.'}
+                    : 'Funds have been deducted from your Apex Pitch Group balance. You will receive an automated email confirmation with the settlement receipt.'}
                 </p>
               </div>
 
@@ -357,7 +357,7 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                     {formatCurrency(availableBalance)}
                   </div>
                   <span className="text-[11px] text-slate-400 block mt-0.5">
-                    Instant 24/7 liquidity enabled for Sports Adda
+                    Instant 24/7 liquidity enabled for Apex Pitch Group
                   </span>
                 </div>
 

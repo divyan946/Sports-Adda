@@ -11,8 +11,12 @@ import {
   TrendingUp,
   MapPin,
   CheckCircle,
-  Clock
+  Clock,
+  Brain,
+  Cpu,
+  GraduationCap
 } from 'lucide-react';
+import { deriveDefaultInputsForPlayer, predictInjuryRisk } from '../utils/mlEngine';
 import { FinancialMetric, Match, NewsItem, OrgTier, Player, SportType, Team } from '../types';
 import { SPORT_CONFIGS } from '../data/sportConfigs';
 import { LiveScoresTicker } from './LiveScoresTicker';
@@ -56,6 +60,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
   const filteredPlayers = players.filter((p) => p.sport === currentSport);
   const liveMatches = matches.filter((m) => m.status === 'live');
   const upcomingMatches = matches.filter((m) => m.status === 'scheduled');
+  const elevatedRiskCount = players.filter((p) => {
+    const res = predictInjuryRisk(p, deriveDefaultInputsForPlayer(p));
+    return res.riskPercent >= 50;
+  }).length;
 
   return (
     <div className="space-y-6 pb-12">
@@ -109,6 +117,98 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Innovation & Academic Project Modules */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button
+          type="button"
+          onClick={() => onOpenTab('ai-lab')}
+          className="text-left bg-[#151C28] hover:bg-[#1A2434] border border-[#283548] hover:border-emerald-500/50 rounded-2xl p-4 transition-all group cursor-pointer flex flex-col justify-between gap-3"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Brain className="w-4 h-4" />
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+                AI / ML Core
+              </span>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                AI Injury-Risk &amp; Match Lab
+              </h3>
+              <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                Explainable ACWR + logistic regression risk scoring and Elo match win forecaster.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-[#283548]/80">
+            <span className={elevatedRiskCount > 0 ? 'text-amber-300 font-medium' : 'text-emerald-400 font-medium'}>
+              {elevatedRiskCount} / {players.length} athletes ≥ 50% risk
+            </span>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400 transition-colors" />
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenTab('iot-hub')}
+          className="text-left bg-[#151C28] hover:bg-[#1A2434] border border-[#283548] hover:border-cyan-500/50 rounded-2xl p-4 transition-all group cursor-pointer flex flex-col justify-between gap-3"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <Cpu className="w-4 h-4" />
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400">
+                IoT &amp; Sensors
+              </span>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
+                IoT Telemetry &amp; Smart Pitch
+              </h3>
+              <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                ESP32 biometric stream, z-score anomaly detection, lightning pause rules, and RFID gate check.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-[#283548]/80">
+            <span className="text-slate-300 font-medium">ESP32 BOM &amp; JSON Parser</span>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 transition-colors" />
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenTab('academic-hub')}
+          className="text-left bg-[#151C28] hover:bg-[#1A2434] border border-[#283548] hover:border-amber-500/50 rounded-2xl p-4 transition-all group cursor-pointer flex flex-col justify-between gap-3"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <GraduationCap className="w-4 h-4" />
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400">
+                Sem 6 &amp; Sem 7
+              </span>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-white group-hover:text-amber-300 transition-colors">
+                College Project Review Hub
+              </h3>
+              <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                Presentation 1–3 docs, Sem 7 Future Work plan, max-4 team tracker, and geotagged guide logs.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-xs pt-2 border-t border-[#283548]/80">
+            <span className="text-slate-300 font-medium">CSE Guidelines 2026–2027</span>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-400 transition-colors" />
+          </div>
+        </button>
       </div>
 
       {/* 1. Real-Time Live Scores Ticker Widget */}

@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-lg tracking-tight text-white">Sports Adda</span>
+                <span className="font-extrabold text-lg tracking-tight text-white">Apex Pitch Group</span>
                 <span 
                   className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border"
                   style={{ 
@@ -225,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="install-app-header-btn"
             onClick={onOpenInstallApp}
             className="flex items-center gap-1.5 bg-[#151C28] hover:bg-[#1E293B] border border-emerald-500/40 text-emerald-300 font-bold text-xs px-3 py-1.5 rounded-xl shadow-md transition-all hover:border-emerald-400 cursor-pointer"
-            title="Install Sports Adda as Native / PWA App"
+            title="Install Apex Pitch Group as Native / PWA App"
           >
             <Download className="w-3.5 h-3.5 text-emerald-400" />
             <span className="hidden sm:inline">Install App</span>

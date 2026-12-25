@@ -117,7 +117,7 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
                 <span className="text-lg">⚡</span>
                 <div>
                   <span className="text-xs font-black tracking-wider text-white uppercase block">
-                    Sports Adda Federation
+                    Apex Pitch Group Federation
                   </span>
                   <span className="text-[10px] text-slate-400 font-medium">
                     Global Athletics & Tournament Passport
@@ -195,7 +195,7 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
               <div className="flex justify-between items-center text-slate-300 text-[11px]">
                 <span className="text-slate-400">License / Credential:</span>
                 <span className="text-emerald-300 truncate max-w-[240px] text-right font-medium">
-                  {user.licenseOrCertificate || 'Sports Adda Global Verified'}
+                  {user.licenseOrCertificate || 'Apex Pitch Group Global Verified'}
                 </span>
               </div>
 
@@ -256,7 +256,7 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
               Identity Summary & Permissions:
             </span>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              {user.bio || 'Authorized member of Sports Adda athletic network. Verified for match day rosters, digital scorekeeping, and instant financial transactions.'}
+              {user.bio || 'Authorized member of Apex Pitch Group athletic network. Verified for match day rosters, digital scorekeeping, and instant financial transactions.'}
             </p>
           </div>
 
