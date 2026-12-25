@@ -52,9 +52,10 @@ Open **[http://localhost:3000](http://localhost:3000)** in Chrome, Edge, Safari,
 
 ## ⚠️ Common Reasons It Wasn't Working in VS Code & Fixes
 
-### 1. "I clicked 'Open with Live Server' / double-clicked `index.html` and got a blank page"
-- **Why**: This is a modern React + TypeScript (Vite) application. Browsers cannot run `.tsx` files directly without transpilation.
-- **Fix**: You must run `npm run dev` in the terminal and open `http://localhost:3000`. Do **not** use the VS Code Live Server extension.
+### 1. "I clicked 'Go Live' / 'Open with Live Server' and got a blank page or warning card"
+- **Why**: Browsers cannot execute raw `.tsx` files directly. Live Server only serves static compiled files.
+- **Recommended Fix**: Run `npm run dev` in the terminal and open `http://localhost:3000` (or press **F5** in VS Code).
+- **To use "Go Live" (Live Server)**: Run `npm run build` once in your terminal (or press `Ctrl+Shift+B` / `Cmd+Shift+B` to run **Build for Go Live**). This workspace sets `"liveServer.settings.root": "/dist"` and uses relative `./` asset paths, so clicking **Go Live** will serve the compiled app cleanly (re-run `npm run build` after making code changes).
 
 ### 2. "Cannot find module 'react' or TypeScript red squiggles in VS Code"
 - **Why**: Dependencies had not been installed yet, or `@types/react` was missing.
