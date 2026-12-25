@@ -73,11 +73,20 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
           {/* Clean printed-pass card */}
           <div className="rounded-lg border border-[#3E4039] bg-[#0B0C0A] text-white p-5 space-y-4">
             <div className="flex items-start justify-between border-b border-[#2C2D28] pb-3">
-              <div>
-                <p className="font-display text-lg font-bold tracking-wider uppercase leading-none">
-                  Apex Pitch Group
-                </p>
-                <p className="text-[11px] text-[#A8A7A0] mt-1">Official Credential</p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-md bg-white border border-[#2C2D28] overflow-hidden shrink-0 flex items-center justify-center">
+                  <img
+                    src="./assets/aistudio/image_7d2d49aa_af348960.jpg"
+                    alt="Apex Pitch Group logo"
+                    className="w-full h-full object-contain scale-[1.7]"
+                  />
+                </div>
+                <div>
+                  <p className="font-display text-lg font-bold tracking-wider uppercase leading-none">
+                    Apex Pitch Group
+                  </p>
+                  <p className="text-[11px] text-[#A8A7A0] mt-1">Official Credential</p>
+                </div>
               </div>
               <button
                 type="button"

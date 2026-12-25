@@ -53,8 +53,12 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-[1380px] mx-auto px-4 lg:px-7 h-14 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6 min-w-0">
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-7 h-7 rounded bg-[#2F855A] text-white font-display font-bold text-sm flex items-center justify-center tracking-wide">
-              AP
+            <div className="w-9 h-9 rounded-md bg-white border border-[#2C2D28] overflow-hidden shrink-0 flex items-center justify-center">
+              <img
+                src="./assets/aistudio/image_7d2d49aa_af348960.jpg"
+                alt="Apex Pitch Group logo"
+                className="w-full h-full object-contain scale-[1.7]"
+              />
             </div>
             <span className="font-semibold text-[15px] tracking-tight text-[#F2F1EC] whitespace-nowrap">
               Apex Pitch Group

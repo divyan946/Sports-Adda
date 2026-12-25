@@ -1,9 +1,10 @@
 // Apex Pitch Group Progressive Web App Service Worker
-const CACHE_NAME = 'apex-pitch-group-v2';
+const CACHE_NAME = 'apex-pitch-group-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './assets/aistudio/image_7d2d49aa_af348960.jpg',
   './favicon.svg',
   './icon-192.svg',
   './icon-512.svg'

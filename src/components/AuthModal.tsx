@@ -130,11 +130,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
       <div className="bg-[#171815] border border-[#2C2D28] w-full max-w-xl rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
         <div className="px-5 py-4 border-b border-[#2C2D28] flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-semibold text-[#F2F1EC]">
-              {authMode === 'login' ? 'Sign in to Apex Pitch Group' : 'Create Digital Sports ID'}
-            </h2>
-            <p className="text-xs text-[#8A8982]">Local session switcher for demonstration</p>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-md bg-white border border-[#2C2D28] overflow-hidden shrink-0 flex items-center justify-center">
+              <img
+                src="./assets/aistudio/image_7d2d49aa_af348960.jpg"
+                alt="Apex Pitch Group logo"
+                className="w-full h-full object-contain scale-[1.7]"
+              />
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold text-[#F2F1EC]">
+                {authMode === 'login' ? 'Sign in to Apex Pitch Group' : 'Create Digital Sports ID'}
+              </h2>
+              <p className="text-xs text-[#8A8982]">Local session switcher for demonstration</p>
+            </div>
           </div>
           <button type="button" onClick={onClose} className="p-1 text-[#8A8982] hover:text-[#F2F1EC]">
             <X className="w-4 h-4" />
