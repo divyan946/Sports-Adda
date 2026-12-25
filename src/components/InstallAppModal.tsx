@@ -45,25 +45,25 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141413]/45">
-      <div className="bg-white border border-[#E2E1DB] w-full max-w-md rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E2E1DB] flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+      <div className="bg-[#171815] border border-[#2C2D28] w-full max-w-md rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#2C2D28] flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-[#141413]">Install Apex Pitch Group</h2>
-            <p className="text-[11px] text-[#787771]">Add to your home screen for offline pitch use</p>
+            <h2 className="text-sm font-semibold text-[#F2F1EC]">Install Apex Pitch Group</h2>
+            <p className="text-[11px] text-[#8A8982]">Add to your home screen for offline pitch use</p>
           </div>
-          <button type="button" onClick={onClose} className="p-1 text-[#787771] hover:text-[#141413]">
+          <button type="button" onClick={onClose} className="p-1 text-[#8A8982] hover:text-[#F2F1EC]">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-4 text-xs">
-          <div className="flex bg-[#EFEFE9] border border-[#E2E1DB] p-0.5 rounded-md">
+          <div className="flex bg-[#1F201C] border border-[#2C2D28] p-0.5 rounded-md">
             <button
               type="button"
               onClick={() => setActivePlatform('android')}
               className={`flex-1 py-1.5 rounded text-xs font-medium flex items-center justify-center gap-1.5 ${
-                activePlatform === 'android' ? 'bg-white text-[#141413] shadow-[0_1px_2px_rgba(0,0,0,0.06)]' : 'text-[#575652]'
+                activePlatform === 'android' ? 'bg-[#171815] text-[#F2F1EC] shadow-[0_1px_2px_rgba(0,0,0,0.06)]' : 'text-[#A8A79F]'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -73,7 +73,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
               type="button"
               onClick={() => setActivePlatform('ios')}
               className={`flex-1 py-1.5 rounded text-xs font-medium flex items-center justify-center gap-1.5 ${
-                activePlatform === 'ios' ? 'bg-white text-[#141413] shadow-[0_1px_2px_rgba(0,0,0,0.06)]' : 'text-[#575652]'
+                activePlatform === 'ios' ? 'bg-[#171815] text-[#F2F1EC] shadow-[0_1px_2px_rgba(0,0,0,0.06)]' : 'text-[#A8A79F]'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -83,7 +83,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
               type="button"
               onClick={() => setActivePlatform('desktop')}
               className={`flex-1 py-1.5 rounded text-xs font-medium flex items-center justify-center gap-1.5 ${
-                activePlatform === 'desktop' ? 'bg-white text-[#141413] shadow-[0_1px_2px_rgba(0,0,0,0.06)]' : 'text-[#575652]'
+                activePlatform === 'desktop' ? 'bg-[#171815] text-[#F2F1EC] shadow-[0_1px_2px_rgba(0,0,0,0.06)]' : 'text-[#A8A79F]'
               }`}
             >
               <Laptop className="w-3.5 h-3.5" />
@@ -91,31 +91,31 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
             </button>
           </div>
 
-          <div className="p-4 bg-[#F5F5F0] border border-[#E2E1DB] rounded-md space-y-2 text-[#575652] leading-relaxed">
+          <div className="p-4 bg-[#0F100E] border border-[#2C2D28] rounded-md space-y-2 text-[#A8A79F] leading-relaxed">
             {activePlatform === 'android' && (
               <ol className="list-decimal pl-4 space-y-1.5">
                 <li>Click the install button below or open the browser menu in Chrome.</li>
-                <li>Choose <strong className="text-[#141413]">Install app</strong> or <strong className="text-[#141413]">Add to Home screen</strong>.</li>
+                <li>Choose <strong className="text-[#F2F1EC]">Install app</strong> or <strong className="text-[#F2F1EC]">Add to Home screen</strong>.</li>
                 <li>Launch Apex Pitch Group directly from your device with offline scoring enabled.</li>
               </ol>
             )}
             {activePlatform === 'ios' && (
               <ol className="list-decimal pl-4 space-y-1.5">
-                <li>Open this page in <strong className="text-[#141413]">Safari</strong> and tap <strong className="text-[#141413]">Share</strong>.</li>
-                <li>Scroll down and select <strong className="text-[#141413]">Add to Home Screen</strong>.</li>
-                <li>Tap <strong className="text-[#141413]">Add</strong> in the top-right corner.</li>
+                <li>Open this page in <strong className="text-[#F2F1EC]">Safari</strong> and tap <strong className="text-[#F2F1EC]">Share</strong>.</li>
+                <li>Scroll down and select <strong className="text-[#F2F1EC]">Add to Home Screen</strong>.</li>
+                <li>Tap <strong className="text-[#F2F1EC]">Add</strong> in the top-right corner.</li>
               </ol>
             )}
             {activePlatform === 'desktop' && (
               <ol className="list-decimal pl-4 space-y-1.5">
-                <li>In Chrome or Edge, click the <strong className="text-[#141413]">Install</strong> icon in the address bar.</li>
+                <li>In Chrome or Edge, click the <strong className="text-[#F2F1EC]">Install</strong> icon in the address bar.</li>
                 <li>Confirm to run Apex Pitch Group in its own standalone window.</li>
               </ol>
             )}
           </div>
 
           {installCompleted ? (
-            <div className="py-2.5 px-3 bg-[#EEF5F0] border border-[#C9D8CE] rounded-md text-[#14532D] font-medium flex items-center justify-center gap-1.5">
+            <div className="py-2.5 px-3 bg-[#13251C] border border-[#C9D8CE] rounded-md text-[#6EE7B7] font-medium flex items-center justify-center gap-1.5">
               <Check className="w-4 h-4" />
               <span>App ready to launch from home screen.</span>
             </div>
@@ -124,7 +124,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
               type="button"
               onClick={handleNativeInstall}
               disabled={isInstalling}
-              className="w-full py-2.5 bg-[#14532D] hover:bg-[#166534] text-white rounded-md font-medium flex items-center justify-center gap-1.5 disabled:opacity-60"
+              className="w-full py-2.5 bg-[#2F855A] hover:bg-[#276E4B] text-white rounded-md font-medium flex items-center justify-center gap-1.5 disabled:opacity-60"
             >
               <Download className="w-4 h-4" />
               <span>{isInstalling ? 'Preparing...' : 'Install app'}</span>

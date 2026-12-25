@@ -32,13 +32,13 @@ export const FinancialHub: React.FC<FinancialHubProps> = ({
 
   return (
     <div className="space-y-6 pb-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#2C2D28] pb-5">
         <div className="space-y-1">
-          <p className="text-xs text-[#787771] font-medium">Treasury &amp; Billing</p>
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#141413]">
+          <p className="text-xs text-[#8A8982] font-medium">Treasury &amp; Billing</p>
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#F2F1EC]">
             Financial Ledger
           </h1>
-          <p className="text-sm text-[#575652]">
+          <p className="text-sm text-[#A8A79F]">
             Registration fees, recurring tuition, ticket sales, and payout history (simulated sandbox).
           </p>
         </div>
@@ -47,79 +47,79 @@ export const FinancialHub: React.FC<FinancialHubProps> = ({
           <button
             type="button"
             onClick={onOpenWithdrawal}
-            className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#166534] text-white text-xs font-medium whitespace-nowrap"
+            className="px-4 py-2 rounded-md bg-[#2F855A] hover:bg-[#276E4B] text-white text-xs font-medium whitespace-nowrap"
           >
             Withdraw funds
           </button>
           <button
             type="button"
             onClick={() => onOpenStripeCheckout('registration')}
-            className="px-3.5 py-2 rounded-md bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-[#141413] text-xs font-medium whitespace-nowrap"
+            className="px-3.5 py-2 rounded-md bg-[#171815] hover:bg-[#252621] border border-[#2C2D28] text-[#F2F1EC] text-xs font-medium whitespace-nowrap"
           >
             Test registration ($450)
           </button>
           <button
             type="button"
             onClick={() => onOpenStripeCheckout('tuition')}
-            className="px-3.5 py-2 rounded-md bg-white hover:bg-[#EFEFE9] border border-[#E2E1DB] text-[#141413] text-xs font-medium whitespace-nowrap"
+            className="px-3.5 py-2 rounded-md bg-[#171815] hover:bg-[#252621] border border-[#2C2D28] text-[#F2F1EC] text-xs font-medium whitespace-nowrap"
           >
             Test tuition ($280/mo)
           </button>
         </div>
       </div>
 
-      <section className="grid grid-cols-2 lg:grid-cols-4 bg-white border border-[#E2E1DB] rounded-lg divide-x divide-y lg:divide-y-0 divide-[#E2E1DB] overflow-hidden">
+      <section className="grid grid-cols-2 lg:grid-cols-4 bg-[#171815] border border-[#2C2D28] rounded-lg divide-x divide-y lg:divide-y-0 divide-[#2C2D28] overflow-hidden">
         <div className="p-5 space-y-1">
-          <p className="text-xs text-[#787771]">Available Balance</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-[#141413]">
+          <p className="text-xs text-[#8A8982]">Available Balance</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums text-[#F2F1EC]">
             {formatCurrency(financials.totalRevenue)}
           </p>
         </div>
         <div className="p-5 space-y-1">
-          <p className="text-xs text-[#787771]">Monthly Tuition (MRR)</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-[#141413]">
+          <p className="text-xs text-[#8A8982]">Monthly Tuition (MRR)</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums text-[#F2F1EC]">
             {formatCurrency(financials.monthlyRecurringTuition)}
           </p>
         </div>
         <div className="p-5 space-y-1">
-          <p className="text-xs text-[#787771]">Registration Fees</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-[#141413]">
+          <p className="text-xs text-[#8A8982]">Registration Fees</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums text-[#F2F1EC]">
             {formatCurrency(financials.registrationFeesCollected)}
           </p>
         </div>
         <div className="p-5 space-y-1">
-          <p className="text-xs text-[#787771]">Ticket Sales</p>
-          <p className="font-mono text-2xl font-semibold tabular-nums text-[#141413]">
+          <p className="text-xs text-[#8A8982]">Ticket Sales</p>
+          <p className="font-mono text-2xl font-semibold tabular-nums text-[#F2F1EC]">
             {formatCurrency(financials.ticketSalesRevenue)}
           </p>
         </div>
       </section>
 
-      <section className="bg-white border border-[#E2E1DB] rounded-lg px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section className="bg-[#171815] border border-[#2C2D28] rounded-lg px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5 text-xs">
-          <p className="font-semibold text-[#141413]">Connected Payout Destinations</p>
-          <p className="text-[#575652] font-mono">
+          <p className="font-semibold text-[#F2F1EC]">Connected Payout Destinations</p>
+          <p className="text-[#A8A79F] font-mono">
             UPI: apexpitch.payout@okhdfcbank · Bank ACH: Chase •••• 9104
           </p>
         </div>
         <button
           type="button"
           onClick={onOpenWithdrawal}
-          className="px-3.5 py-1.5 rounded-md border border-[#E2E1DB] bg-[#F5F5F0] hover:bg-[#EFEFE9] text-xs font-medium text-[#141413] whitespace-nowrap shrink-0"
+          className="px-3.5 py-1.5 rounded-md border border-[#2C2D28] bg-[#0F100E] hover:bg-[#252621] text-xs font-medium text-[#F2F1EC] whitespace-nowrap shrink-0"
         >
           Manage payout
         </button>
       </section>
 
-      <section className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E2E1DB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-[#141413]">Transactions</h2>
+      <section className="bg-[#171815] border border-[#2C2D28] rounded-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#2C2D28] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-[#F2F1EC]">Transactions</h2>
           <div className="flex items-center gap-2">
-            <Filter className="w-3.5 h-3.5 text-[#787771]" />
+            <Filter className="w-3.5 h-3.5 text-[#8A8982]" />
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="bg-white border border-[#E2E1DB] rounded-md px-2.5 py-1.5 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
+              className="bg-[#171815] border border-[#2C2D28] rounded-md px-2.5 py-1.5 text-xs text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
             >
               <option value="all">All categories</option>
               <option value="payout">Payouts &amp; withdrawals</option>
@@ -134,7 +134,7 @@ export const FinancialHub: React.FC<FinancialHubProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#F5F5F0] border-b border-[#E2E1DB] text-[#575652]">
+              <tr className="bg-[#0F100E] border-b border-[#2C2D28] text-[#A8A79F]">
                 <th className="py-3 px-4 font-semibold">Description</th>
                 <th className="py-3 px-3 font-semibold">Category</th>
                 <th className="py-3 px-3 font-semibold">Sport</th>
@@ -143,26 +143,26 @@ export const FinancialHub: React.FC<FinancialHubProps> = ({
                 <th className="py-3 px-4 font-semibold text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E1DB]">
+            <tbody className="divide-y divide-[#2C2D28]">
               {filteredTransactions.map((tx) => {
                 const isPayout = tx.category === 'payout' || tx.category === 'withdrawal';
                 return (
-                  <tr key={tx.id} className="hover:bg-[#F5F5F0]/60 transition-colors">
+                  <tr key={tx.id} className="hover:bg-[#1F201C]/70 transition-colors">
                     <td className="py-3 px-4">
-                      <p className="font-medium text-[#141413]">{tx.description}</p>
-                      <p className="text-[11px] text-[#787771]">{tx.customer}</p>
+                      <p className="font-medium text-[#F2F1EC]">{tx.description}</p>
+                      <p className="text-[11px] text-[#8A8982]">{tx.customer}</p>
                     </td>
-                    <td className="py-3 px-3 capitalize text-[#575652]">
+                    <td className="py-3 px-3 capitalize text-[#A8A79F]">
                       {isPayout ? 'Payout' : tx.category}
                     </td>
-                    <td className="py-3 px-3 capitalize text-[#575652]">{tx.sport}</td>
-                    <td className="py-3 px-3 font-mono tabular-nums text-[#787771] whitespace-nowrap">
+                    <td className="py-3 px-3 capitalize text-[#A8A79F]">{tx.sport}</td>
+                    <td className="py-3 px-3 font-mono tabular-nums text-[#8A8982] whitespace-nowrap">
                       {tx.date}
                     </td>
-                    <td className="py-3 px-3 capitalize text-[#15803D] font-medium">{tx.status}</td>
+                    <td className="py-3 px-3 capitalize text-[#6EE7B7] font-medium">{tx.status}</td>
                     <td
                       className={`py-3 px-4 text-right font-mono tabular-nums font-semibold whitespace-nowrap ${
-                        isPayout ? 'text-[#B45309]' : 'text-[#141413]'
+                        isPayout ? 'text-[#FBBF24]' : 'text-[#F2F1EC]'
                       }`}
                     >
                       {isPayout ? `−${formatCurrency(tx.amount)}` : `+${formatCurrency(tx.amount)}`}

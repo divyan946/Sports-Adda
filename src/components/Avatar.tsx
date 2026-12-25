@@ -16,11 +16,11 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 };
 
 const TONES = [
-  'bg-[#E7EDE9] text-[#14532D] border-[#C9D8CE]',
-  'bg-[#EBEAE4] text-[#292826] border-[#D6D4CC]',
-  'bg-[#E6ECEF] text-[#1E3A4C] border-[#C8D5DC]',
-  'bg-[#F2ECE2] text-[#6B4423] border-[#E0D4C0]',
-  'bg-[#ECE8EE] text-[#43334B] border-[#D5CDDA]',
+  'bg-[#18261F] text-[#86D3A8] border-[#294034]',
+  'bg-[#23231F] text-[#D8D6CE] border-[#383831]',
+  'bg-[#18242C] text-[#93C0D8] border-[#293B47]',
+  'bg-[#292118] text-[#DFB887] border-[#423526]',
+  'bg-[#241E29] text-[#C8AAD8] border-[#3A3042]',
 ];
 
 function getInitials(name: string): string {
@@ -51,11 +51,11 @@ export const Avatar: React.FC<AvatarProps> = ({
 }) => {
   const toneClass =
     tone === 'pitch'
-      ? 'bg-[#14532D] text-white border-[#14532D]'
+      ? 'bg-[#2F855A] text-white border-[#3EA170]'
       : tone === 'ink'
-      ? 'bg-[#141413] text-white border-[#141413]'
+      ? 'bg-[#F2F1EC] text-[#141413] border-[#F2F1EC]'
       : tone === 'neutral'
-      ? 'bg-[#EFEFE9] text-[#575652] border-[#E2E1DB]'
+      ? 'bg-[#1F201C] text-[#A8A79F] border-[#2C2D28]'
       : TONES[getToneIndex(name)];
 
   return (

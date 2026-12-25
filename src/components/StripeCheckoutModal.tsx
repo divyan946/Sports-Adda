@@ -68,55 +68,55 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#141413]/45 flex items-center justify-center p-4">
-      <div className="bg-white border border-[#E2E1DB] rounded-lg w-full max-w-md p-6 shadow-[0_16px_48px_rgba(20,20,19,0.18)] space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E2E1DB] pb-3">
+    <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+      <div className="bg-[#171815] border border-[#2C2D28] rounded-lg w-full max-w-md p-6 shadow-[0_16px_48px_rgba(20,20,19,0.18)] space-y-4">
+        <div className="flex items-center justify-between border-b border-[#2C2D28] pb-3">
           <div>
-            <h3 className="text-sm font-semibold text-[#141413]">Payment Checkout (Sandbox)</h3>
-            <p className="text-[11px] text-[#787771]">Simulated transaction recorded to local ledger</p>
+            <h3 className="text-sm font-semibold text-[#F2F1EC]">Payment Checkout (Sandbox)</h3>
+            <p className="text-[11px] text-[#8A8982]">Simulated transaction recorded to local ledger</p>
           </div>
-          <button type="button" onClick={onClose} className="p-1 text-[#787771] hover:text-[#141413]">
+          <button type="button" onClick={onClose} className="p-1 text-[#8A8982] hover:text-[#F2F1EC]">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {isSuccess ? (
           <div className="py-8 text-center space-y-2">
-            <CheckCircle2 className="w-9 h-9 text-[#15803D] mx-auto" />
-            <h4 className="text-sm font-semibold text-[#141413]">Payment recorded</h4>
-            <p className="text-xs text-[#575652]">The financial ledger has been updated.</p>
+            <CheckCircle2 className="w-9 h-9 text-[#6EE7B7] mx-auto" />
+            <h4 className="text-sm font-semibold text-[#F2F1EC]">Payment recorded</h4>
+            <p className="text-xs text-[#A8A79F]">The financial ledger has been updated.</p>
           </div>
         ) : (
           <form onSubmit={handlePay} className="space-y-4 text-xs">
-            <div className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-md p-4 space-y-1.5">
-              <p className="font-semibold text-sm text-[#141413]">{details.title}</p>
-              <p className="text-[#575652] leading-relaxed">{details.desc}</p>
-              <div className="pt-2.5 mt-2 border-t border-[#E2E1DB] flex items-center justify-between">
-                <span className="text-[#575652]">Total due</span>
-                <span className="font-mono text-lg font-semibold tabular-nums text-[#141413]">
+            <div className="bg-[#0F100E] border border-[#2C2D28] rounded-md p-4 space-y-1.5">
+              <p className="font-semibold text-sm text-[#F2F1EC]">{details.title}</p>
+              <p className="text-[#A8A79F] leading-relaxed">{details.desc}</p>
+              <div className="pt-2.5 mt-2 border-t border-[#2C2D28] flex items-center justify-between">
+                <span className="text-[#A8A79F]">Total due</span>
+                <span className="font-mono text-lg font-semibold tabular-nums text-[#F2F1EC]">
                   ${details.amount}.00
                 </span>
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-[#575652] font-medium block">Cardholder name</label>
+              <label className="text-[#A8A79F] font-medium block">Cardholder name</label>
               <input
                 type="text"
                 required
                 value={cardHolder}
                 onChange={(e) => setCardHolder(e.target.value)}
-                className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[#575652] font-medium block">Test card</label>
+              <label className="text-[#A8A79F] font-medium block">Test card</label>
               <input
                 type="text"
                 disabled
                 value={cardNumber}
-                className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#575652]"
+                className="w-full bg-[#0F100E] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#A8A79F]"
               />
             </div>
 
@@ -124,14 +124,14 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3.5 py-2 rounded-md border border-[#E2E1DB] text-[#575652] hover:text-[#141413] font-medium"
+                className="px-3.5 py-2 rounded-md border border-[#2C2D28] text-[#A8A79F] hover:text-[#F2F1EC] font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#166534] text-white font-medium flex items-center gap-1.5 disabled:opacity-60"
+                className="px-4 py-2 rounded-md bg-[#2F855A] hover:bg-[#276E4B] text-white font-medium flex items-center gap-1.5 disabled:opacity-60"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>{isProcessing ? 'Processing...' : `Pay $${details.amount}.00`}</span>

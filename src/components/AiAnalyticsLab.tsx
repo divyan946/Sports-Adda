@@ -31,14 +31,14 @@ const RISK_LABEL: Record<string, string> = {
 };
 
 const RISK_TEXT_COLOR: Record<string, string> = {
-  low: 'text-[#14532D]',
-  moderate: 'text-[#B45309]',
-  elevated: 'text-[#C2410C]',
-  critical: 'text-[#B91C1C]',
+  low: 'text-[#6EE7B7]',
+  moderate: 'text-[#FBBF24]',
+  elevated: 'text-[#FDBA74]',
+  critical: 'text-[#FCA5A5]',
 };
 
 const RISK_BAR_COLOR: Record<string, string> = {
-  low: 'bg-[#15803D]',
+  low: 'bg-[#2F855A]',
   moderate: 'bg-[#D97706]',
   elevated: 'bg-orange-500',
   critical: 'bg-[#B91C1C]',
@@ -172,7 +172,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
 
   if (!selectedPlayer || !prediction) {
     return (
-      <div className="bg-white border border-[#E2E1DB] rounded-lg p-8 text-center text-sm text-[#575652]">
+      <div className="bg-[#171815] border border-[#2C2D28] rounded-lg p-8 text-center text-sm text-[#A8A79F]">
         No athlete profiles are available yet. Add a player under Rosters &amp; Metrics to run workload predictions.
       </div>
     );
@@ -203,32 +203,32 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Header Summary */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#2C2D28] pb-5">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs text-[#575652]">
+          <div className="flex items-center gap-2 text-xs text-[#A8A79F]">
             <span>AI &amp; Machine Learning</span>
             <span aria-hidden="true">·</span>
             <span>Explainable Logistic Regression</span>
             <span aria-hidden="true">·</span>
             <span>Elo Outcome Forecaster</span>
           </div>
-          <h2 className="text-2xl font-bold text-[#141413] tracking-tight">
+          <h2 className="text-2xl font-bold text-[#F2F1EC] tracking-tight">
             Athlete Injury-Risk &amp; Match Prediction Lab
           </h2>
-          <p className="text-sm text-[#575652] max-w-2xl">
+          <p className="text-sm text-[#A8A79F] max-w-2xl">
             Computes Acute:Chronic Workload Ratio (ACWR) and feature-attributed logistic risk directly from athlete load profiles, plus Elo win-probability forecasts for upcoming matchups.
           </p>
         </div>
 
         <div className="flex items-center gap-6 text-right shrink-0">
           <div>
-            <p className="text-xs text-[#575652]">Average squad ACWR</p>
-            <p className="text-xl font-bold font-mono tabular-nums text-[#141413]">{avgAcwr}</p>
+            <p className="text-xs text-[#A8A79F]">Average squad ACWR</p>
+            <p className="text-xl font-bold font-mono tabular-nums text-[#F2F1EC]">{avgAcwr}</p>
           </div>
-          <div className="h-8 w-px bg-[#E2E1DB]" aria-hidden="true" />
+          <div className="h-8 w-px bg-[#2C2D28]" aria-hidden="true" />
           <div>
-            <p className="text-xs text-[#575652]">Athletes ≥ 50% risk</p>
-            <p className={`text-xl font-bold font-mono tabular-nums ${highRiskCount > 0 ? 'text-[#B45309]' : 'text-[#14532D]'}`}>
+            <p className="text-xs text-[#A8A79F]">Athletes ≥ 50% risk</p>
+            <p className={`text-xl font-bold font-mono tabular-nums ${highRiskCount > 0 ? 'text-[#FBBF24]' : 'text-[#6EE7B7]'}`}>
               {highRiskCount} / {squadTriage.length}
             </p>
           </div>
@@ -238,16 +238,16 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
       {/* Main Split: What-If ML Simulator + Chart & Explainability */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* Left Control Panel */}
-        <section className="xl:col-span-4 bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-5">
+        <section className="xl:col-span-4 bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-[#14532D]" />
-              <h3 className="text-sm font-semibold text-[#141413]">What-If Session Simulator</h3>
+              <SlidersHorizontal className="w-4 h-4 text-[#6EE7B7]" />
+              <h3 className="text-sm font-semibold text-[#F2F1EC]">What-If Session Simulator</h3>
             </div>
             <button
               type="button"
               onClick={resetPlayerModel}
-              className="flex items-center gap-1.5 text-xs text-[#575652] hover:text-[#141413] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 text-xs text-[#A8A79F] hover:text-[#F2F1EC] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -255,31 +255,31 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="ai-athlete-select" className="text-xs font-medium text-[#575652] block">
+            <label htmlFor="ai-athlete-select" className="text-xs font-medium text-[#A8A79F] block">
               Selected athlete
             </label>
             <select
               id="ai-athlete-select"
               value={selectedPlayer.id}
               onChange={(e) => setSelectedPlayerId(e.target.value)}
-              className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-sm text-[#141413] focus:outline-none focus:border-[#14532D] cursor-pointer"
+              className="w-full bg-[#0F100E] border border-[#2C2D28] rounded-lg px-3 py-2 text-sm text-[#F2F1EC] focus:outline-none focus:border-[#2F855A] cursor-pointer"
             >
               {players.map((p) => (
-                <option key={p.id} value={p.id} className="bg-white text-[#141413]">
+                <option key={p.id} value={p.id} className="bg-[#171815] text-[#F2F1EC]">
                   {p.name} — {p.sport} (#{p.jerseyNumber})
                 </option>
               ))}
             </select>
-            <p className="text-xs text-[#575652]">
+            <p className="text-xs text-[#A8A79F]">
               {selectedPlayer.position} · Age {selectedPlayer.age} · Status: {selectedPlayer.status}
             </p>
           </div>
 
-          <div className="space-y-4 pt-2 border-t border-[#E2E1DB]">
+          <div className="space-y-4 pt-2 border-t border-[#2C2D28]">
             <div>
               <div className="flex justify-between text-xs mb-1.5">
-                <label htmlFor="slider-rpe" className="text-[#575652]">Session exertion (RPE 1–10)</label>
-                <span className="font-mono tabular-nums text-[#141413] font-semibold">{activeInput.sessionRpe} / 10</span>
+                <label htmlFor="slider-rpe" className="text-[#A8A79F]">Session exertion (RPE 1–10)</label>
+                <span className="font-mono tabular-nums text-[#F2F1EC] font-semibold">{activeInput.sessionRpe} / 10</span>
               </div>
               <input
                 id="slider-rpe"
@@ -289,14 +289,14 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 step={1}
                 value={activeInput.sessionRpe}
                 onChange={(e) => updateSlider('sessionRpe', Number(e.target.value))}
-                className="w-full accent-[#14532D] cursor-pointer"
+                className="w-full accent-[#34D399] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1.5">
-                <label htmlFor="slider-minutes" className="text-[#575652]">Session duration</label>
-                <span className="font-mono tabular-nums text-[#141413] font-semibold">{activeInput.minutesPlayed} min</span>
+                <label htmlFor="slider-minutes" className="text-[#A8A79F]">Session duration</label>
+                <span className="font-mono tabular-nums text-[#F2F1EC] font-semibold">{activeInput.minutesPlayed} min</span>
               </div>
               <input
                 id="slider-minutes"
@@ -306,14 +306,14 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 step={5}
                 value={activeInput.minutesPlayed}
                 onChange={(e) => updateSlider('minutesPlayed', Number(e.target.value))}
-                className="w-full accent-[#14532D] cursor-pointer"
+                className="w-full accent-[#34D399] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1.5">
-                <label htmlFor="slider-sleep" className="text-[#575652]">Last night sleep</label>
-                <span className="font-mono tabular-nums text-[#141413] font-semibold">{activeInput.sleepHours.toFixed(1)} h</span>
+                <label htmlFor="slider-sleep" className="text-[#A8A79F]">Last night sleep</label>
+                <span className="font-mono tabular-nums text-[#F2F1EC] font-semibold">{activeInput.sleepHours.toFixed(1)} h</span>
               </div>
               <input
                 id="slider-sleep"
@@ -323,14 +323,14 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 step={0.5}
                 value={activeInput.sleepHours}
                 onChange={(e) => updateSlider('sleepHours', Number(e.target.value))}
-                className="w-full accent-[#14532D] cursor-pointer"
+                className="w-full accent-[#34D399] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1.5">
-                <label htmlFor="slider-hr-drift" className="text-[#575652]">Cardiac HR drift</label>
-                <span className="font-mono tabular-nums text-[#141413] font-semibold">+{activeInput.hrDriftBpm} bpm</span>
+                <label htmlFor="slider-hr-drift" className="text-[#A8A79F]">Cardiac HR drift</label>
+                <span className="font-mono tabular-nums text-[#F2F1EC] font-semibold">+{activeInput.hrDriftBpm} bpm</span>
               </div>
               <input
                 id="slider-hr-drift"
@@ -340,14 +340,14 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 step={1}
                 value={activeInput.hrDriftBpm}
                 onChange={(e) => updateSlider('hrDriftBpm', Number(e.target.value))}
-                className="w-full accent-[#14532D] cursor-pointer"
+                className="w-full accent-[#34D399] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1.5">
-                <label htmlFor="slider-temp" className="text-[#575652]">Ambient pitch temperature</label>
-                <span className="font-mono tabular-nums text-[#141413] font-semibold">{activeInput.ambientTempC} °C</span>
+                <label htmlFor="slider-temp" className="text-[#A8A79F]">Ambient pitch temperature</label>
+                <span className="font-mono tabular-nums text-[#F2F1EC] font-semibold">{activeInput.ambientTempC} °C</span>
               </div>
               <input
                 id="slider-temp"
@@ -357,14 +357,14 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 step={1}
                 value={activeInput.ambientTempC}
                 onChange={(e) => updateSlider('ambientTempC', Number(e.target.value))}
-                className="w-full accent-[#14532D] cursor-pointer"
+                className="w-full accent-[#34D399] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1.5">
-                <label htmlFor="slider-rest" className="text-[#575652]">Rest days in last 7 days</label>
-                <span className="font-mono tabular-nums text-[#141413] font-semibold">{activeInput.restDaysLastWeek} d</span>
+                <label htmlFor="slider-rest" className="text-[#A8A79F]">Rest days in last 7 days</label>
+                <span className="font-mono tabular-nums text-[#F2F1EC] font-semibold">{activeInput.restDaysLastWeek} d</span>
               </div>
               <input
                 id="slider-rest"
@@ -374,14 +374,14 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 step={1}
                 value={activeInput.restDaysLastWeek}
                 onChange={(e) => updateSlider('restDaysLastWeek', Number(e.target.value))}
-                className="w-full accent-[#14532D] cursor-pointer"
+                className="w-full accent-[#34D399] cursor-pointer"
               />
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#E2E1DB] flex items-center justify-between text-xs">
-            <span className="text-[#575652]">Projected session load (sRPE)</span>
-            <span className="font-mono tabular-nums text-[#141413] font-semibold">
+          <div className="pt-3 border-t border-[#2C2D28] flex items-center justify-between text-xs">
+            <span className="text-[#A8A79F]">Projected session load (sRPE)</span>
+            <span className="font-mono tabular-nums text-[#F2F1EC] font-semibold">
               {prediction.sessionLoad} AU
             </span>
           </div>
@@ -390,11 +390,11 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
         {/* Right Model Output, Trend Chart & Feature Attribution */}
         <section className="xl:col-span-8 space-y-6">
           {/* Primary Output Strip */}
-          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
+          <div className="bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs text-[#575652]">
-                  <Brain className="w-4 h-4 text-[#14532D]" />
+                <div className="flex items-center gap-2 text-xs text-[#A8A79F]">
+                  <Brain className="w-4 h-4 text-[#6EE7B7]" />
                   <span>Logistic injury-risk output for {selectedPlayer.name}</span>
                 </div>
                 <div className="flex items-baseline gap-3">
@@ -409,54 +409,54 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
 
               <div className="grid grid-cols-3 gap-5 text-left sm:text-right">
                 <div>
-                  <p className="text-xs text-[#575652]">ACWR</p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-[#141413]">
+                  <p className="text-xs text-[#A8A79F]">ACWR</p>
+                  <p className="text-lg font-bold font-mono tabular-nums text-[#F2F1EC]">
                     {prediction.acwr.toFixed(2)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#575652]">7-day load</p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-[#141413]">
+                  <p className="text-xs text-[#A8A79F]">7-day load</p>
+                  <p className="text-lg font-bold font-mono tabular-nums text-[#F2F1EC]">
                     {prediction.acuteLoad} AU
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#575652]">28-day base</p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-[#141413]">
+                  <p className="text-xs text-[#A8A79F]">28-day base</p>
+                  <p className="text-lg font-bold font-mono tabular-nums text-[#F2F1EC]">
                     {prediction.chronicLoad} AU
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="w-full h-2.5 bg-[#F5F5F0] rounded-full overflow-hidden">
+            <div className="w-full h-2.5 bg-[#0F100E] rounded-full overflow-hidden">
               <div
                 className={`h-full transition-all duration-200 ${RISK_BAR_COLOR[prediction.riskTier]}`}
                 style={{ width: `${prediction.riskPercent}%` }}
               />
             </div>
 
-            <div className="flex items-start gap-2.5 text-sm text-[#575652] pt-1">
+            <div className="flex items-start gap-2.5 text-sm text-[#A8A79F] pt-1">
               {prediction.riskPercent >= 50 ? (
-                <AlertTriangle className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 text-[#FBBF24] shrink-0 mt-0.5" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 text-[#14532D] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
               )}
               <p>
-                <span className="font-semibold text-[#141413]">Recommended action: </span>
+                <span className="font-semibold text-[#F2F1EC]">Recommended action: </span>
                 {prediction.recommendedAction}
               </p>
             </div>
           </div>
 
           {/* 14-Day ACWR Workload Chart */}
-          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-3">
+          <div className="bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#14532D]" />
-                <h3 className="text-sm font-semibold text-[#141413]">14-Day ACWR Trajectory</h3>
+                <Activity className="w-4 h-4 text-[#6EE7B7]" />
+                <h3 className="text-sm font-semibold text-[#F2F1EC]">14-Day ACWR Trajectory</h3>
               </div>
-              <div className="flex items-center gap-3 text-xs text-[#575652]">
+              <div className="flex items-center gap-3 text-xs text-[#A8A79F]">
                 <span>Optimal band: 0.80–1.25</span>
                 <span aria-hidden="true">·</span>
                 <span>Danger line: 1.50</span>
@@ -476,8 +476,8 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                   y={yScale(1.25)}
                   width={plotW}
                   height={yScale(0.8) - yScale(1.25)}
-                  fill="#15803D"
-                  fillOpacity="0.09"
+                  fill="#22C55E"
+                  fillOpacity="0.10"
                 />
                 {/* Danger zone */}
                 <rect
@@ -485,8 +485,8 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                   y={yScale(maxY)}
                   width={plotW}
                   height={yScale(1.5) - yScale(maxY)}
-                  fill="#B91C1C"
-                  fillOpacity="0.09"
+                  fill="#EF4444"
+                  fillOpacity="0.12"
                 />
 
                 {/* Gridlines */}
@@ -497,15 +497,15 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                       x2={chartW - padR}
                       y1={yScale(tick)}
                       y2={yScale(tick)}
-                      stroke={tick === 1.5 ? '#B91C1C' : '#E2E1DB'}
-                      strokeOpacity={tick === 1.5 ? 0.65 : 0.7}
+                      stroke={tick === 1.5 ? '#EF4444' : '#2C2D28'}
+                      strokeOpacity={tick === 1.5 ? 0.75 : 0.9}
                       strokeDasharray={tick === 1.5 || tick === 1.25 || tick === 0.8 ? '4 4' : undefined}
                     />
                     <text
                       x={padL - 8}
                       y={yScale(tick) + 4}
                       textAnchor="end"
-                      fill="#787771"
+                      fill="#8A8982"
                       fontSize="10"
                       fontFamily="monospace"
                     >
@@ -518,7 +518,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 <polyline
                   points={polylinePts}
                   fill="none"
-                  stroke="#14532D"
+                  stroke="#34D399"
                   strokeWidth="2.5"
                   strokeLinejoin="round"
                   strokeLinecap="round"
@@ -527,7 +527,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 {/* Data nodes */}
                 {prediction.trend.map((pt, i) => {
                   const isToday = i === prediction.trend.length - 1;
-                  const dotColor = pt.acwr >= 1.5 ? '#B91C1C' : pt.acwr >= 1.25 ? '#D97706' : '#15803D';
+                  const dotColor = pt.acwr >= 1.5 ? '#EF4444' : pt.acwr >= 1.25 ? '#F59E0B' : '#34D399';
                   return (
                     <g key={pt.dayLabel}>
                       <circle
@@ -535,7 +535,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                         cy={yScale(pt.acwr)}
                         r={isToday ? 5 : 3}
                         fill={dotColor}
-                        stroke="#FFFFFF"
+                        stroke="#171815"
                         strokeWidth="1.5"
                       />
                       {(i % 2 === 0 || isToday) && (
@@ -543,7 +543,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                           x={xScale(i)}
                           y={chartH - 10}
                           textAnchor="middle"
-                          fill={isToday ? '#141413' : '#787771'}
+                          fill={isToday ? '#F2F1EC' : '#8A8982'}
                           fontSize="10"
                           fontFamily="monospace"
                         >
@@ -558,10 +558,10 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
           </div>
 
           {/* Explainable Feature Contribution Breakdown */}
-          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
+          <div className="bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#141413]">Model Feature Contributions (Logit Space)</h3>
-              <span className="text-xs text-[#575652]">Positive increases risk · Negative protects</span>
+              <h3 className="text-sm font-semibold text-[#F2F1EC]">Model Feature Contributions (Logit Space)</h3>
+              <span className="text-xs text-[#A8A79F]">Positive increases risk · Negative protects</span>
             </div>
 
             <div className="space-y-3">
@@ -570,35 +570,35 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 return (
                   <div key={f.key} className="space-y-1">
                     <div className="flex items-center justify-between text-xs gap-2">
-                      <span className="text-[#141413] font-medium">{f.label}</span>
+                      <span className="text-[#F2F1EC] font-medium">{f.label}</span>
                       <div className="flex items-center gap-3 shrink-0 font-mono tabular-nums">
-                        <span className="text-[#575652]">{f.valueLabel}</span>
+                        <span className="text-[#A8A79F]">{f.valueLabel}</span>
                         <span
                           className={
                             f.direction === 'risk'
-                              ? 'text-[#B91C1C] font-semibold w-14 text-right'
+                              ? 'text-[#FCA5A5] font-semibold w-14 text-right'
                               : f.direction === 'protective'
-                              ? 'text-[#14532D] font-semibold w-14 text-right'
-                              : 'text-[#575652] font-semibold w-14 text-right'
+                              ? 'text-[#6EE7B7] font-semibold w-14 text-right'
+                              : 'text-[#A8A79F] font-semibold w-14 text-right'
                           }
                         >
                           {f.logitContribution >= 0 ? `+${f.logitContribution.toFixed(2)}` : f.logitContribution.toFixed(2)}
                         </span>
                       </div>
                     </div>
-                    <div className="w-full h-1.5 bg-[#F5F5F0] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#0F100E] rounded-full overflow-hidden">
                       <div
                         className={`h-full transition-all duration-200 ${
                           f.direction === 'risk'
                             ? 'bg-[#B91C1C]'
                             : f.direction === 'protective'
-                            ? 'bg-[#15803D]'
-                            : 'bg-[#A8A7A0]'
+                            ? 'bg-[#2F855A]'
+                            : 'bg-[#575652]'
                         }`}
                         style={{ width: `${Math.max(4, magnitude)}%` }}
                       />
                     </div>
-                    <p className="text-xs text-[#575652]">{f.detail}</p>
+                    <p className="text-xs text-[#A8A79F]">{f.detail}</p>
                   </div>
                 );
               })}
@@ -609,24 +609,24 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
 
       {/* Match Outcome Elo Forecaster */}
       {matchForecast && homeTeam && awayTeam && (
-        <section className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
+        <section className="bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#14532D]" />
-                <h3 className="text-sm font-semibold text-[#141413]">Match Outcome Forecaster (Elo Logistic Model)</h3>
+                <TrendingUp className="w-4 h-4 text-[#6EE7B7]" />
+                <h3 className="text-sm font-semibold text-[#F2F1EC]">Match Outcome Forecaster (Elo Logistic Model)</h3>
               </div>
-              <p className="text-xs text-[#575652]">
+              <p className="text-xs text-[#A8A79F]">
                 Estimates win probabilities from team win-loss record, league standing, tier baseline, and net run rate.
               </p>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-[#575652] cursor-pointer whitespace-nowrap shrink-0">
+            <label className="flex items-center gap-2 text-xs text-[#A8A79F] cursor-pointer whitespace-nowrap shrink-0">
               <input
                 type="checkbox"
                 checked={includeHomeAdvantage}
                 onChange={(e) => setIncludeHomeAdvantage(e.target.checked)}
-                className="accent-[#14532D] cursor-pointer"
+                className="accent-[#34D399] cursor-pointer"
               />
               <span>Include home advantage (+55 Elo)</span>
             </label>
@@ -634,49 +634,49 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
             <div className="space-y-1.5">
-              <label htmlFor="elo-home-select" className="text-xs text-[#575652] block">Home team</label>
+              <label htmlFor="elo-home-select" className="text-xs text-[#A8A79F] block">Home team</label>
               <select
                 id="elo-home-select"
                 value={homeTeam.id}
                 onChange={(e) => setHomeTeamId(e.target.value)}
-                className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-sm text-[#141413] focus:outline-none focus:border-[#14532D] cursor-pointer"
+                className="w-full bg-[#0F100E] border border-[#2C2D28] rounded-lg px-3 py-2 text-sm text-[#F2F1EC] focus:outline-none focus:border-[#2F855A] cursor-pointer"
               >
                 {teams.map((t) => (
-                  <option key={t.id} value={t.id} className="bg-white text-[#141413]">
+                  <option key={t.id} value={t.id} className="bg-[#171815] text-[#F2F1EC]">
                     {t.name} ({t.sport})
                   </option>
                 ))}
               </select>
-              <p className="text-xs font-mono tabular-nums text-[#575652]">
+              <p className="text-xs font-mono tabular-nums text-[#A8A79F]">
                 Elo {matchForecast.homeElo} · Record {homeTeam.wins}-{homeTeam.losses}-{homeTeam.draws}
               </p>
             </div>
 
             <div className="text-center py-2 space-y-1">
-              <p className="text-xs text-[#575652]">Projected scoreline</p>
-              <p className="text-2xl font-bold font-mono tabular-nums text-[#141413]">
+              <p className="text-xs text-[#A8A79F]">Projected scoreline</p>
+              <p className="text-2xl font-bold font-mono tabular-nums text-[#F2F1EC]">
                 {matchForecast.expectedScoreLine}
               </p>
-              <p className="text-xs text-[#14532D] font-medium">{matchForecast.confidenceLabel}</p>
+              <p className="text-xs text-[#6EE7B7] font-medium">{matchForecast.confidenceLabel}</p>
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="elo-away-select" className="text-xs text-[#575652] block">Away team</label>
+              <label htmlFor="elo-away-select" className="text-xs text-[#A8A79F] block">Away team</label>
               <select
                 id="elo-away-select"
                 value={awayTeam.id}
                 onChange={(e) => setAwayTeamId(e.target.value)}
-                className="w-full bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg px-3 py-2 text-sm text-[#141413] focus:outline-none focus:border-[#14532D] cursor-pointer"
+                className="w-full bg-[#0F100E] border border-[#2C2D28] rounded-lg px-3 py-2 text-sm text-[#F2F1EC] focus:outline-none focus:border-[#2F855A] cursor-pointer"
               >
                 {teams
                   .filter((t) => t.id !== homeTeam.id)
                   .map((t) => (
-                    <option key={t.id} value={t.id} className="bg-white text-[#141413]">
+                    <option key={t.id} value={t.id} className="bg-[#171815] text-[#F2F1EC]">
                       {t.name} ({t.sport})
                     </option>
                   ))}
               </select>
-              <p className="text-xs font-mono tabular-nums text-[#575652]">
+              <p className="text-xs font-mono tabular-nums text-[#A8A79F]">
                 Elo {matchForecast.awayElo} · Record {awayTeam.wins}-{awayTeam.losses}-{awayTeam.draws}
               </p>
             </div>
@@ -685,37 +685,37 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
           {/* Probability Bar */}
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-mono tabular-nums">
-              <span className="text-[#14532D] font-semibold">
+              <span className="text-[#6EE7B7] font-semibold">
                 {homeTeam.shortName} {matchForecast.homeWinPct}%
               </span>
               {matchForecast.drawPct > 0 && (
-                <span className="text-[#575652]">Draw {matchForecast.drawPct}%</span>
+                <span className="text-[#A8A79F]">Draw {matchForecast.drawPct}%</span>
               )}
-              <span className="text-[#1E3A4C] font-semibold">
+              <span className="text-[#93C5FD] font-semibold">
                 {awayTeam.shortName} {matchForecast.awayWinPct}%
               </span>
             </div>
-            <div className="w-full h-3 rounded-full overflow-hidden flex bg-[#F5F5F0]">
-              <div className="bg-[#15803D] h-full transition-all duration-200" style={{ width: `${matchForecast.homeWinPct}%` }} />
+            <div className="w-full h-3 rounded-full overflow-hidden flex bg-[#0F100E]">
+              <div className="bg-[#2F855A] h-full transition-all duration-200" style={{ width: `${matchForecast.homeWinPct}%` }} />
               {matchForecast.drawPct > 0 && (
-                <div className="bg-[#A8A7A0] h-full transition-all duration-200" style={{ width: `${matchForecast.drawPct}%` }} />
+                <div className="bg-[#575652] h-full transition-all duration-200" style={{ width: `${matchForecast.drawPct}%` }} />
               )}
-              <div className="bg-[#1E3A4C] h-full transition-all duration-200" style={{ width: `${matchForecast.awayWinPct}%` }} />
+              <div className="bg-[#3B82F6] h-full transition-all duration-200" style={{ width: `${matchForecast.awayWinPct}%` }} />
             </div>
-            <p className="text-xs text-[#575652]">{matchForecast.edgeSummary}</p>
+            <p className="text-xs text-[#A8A79F]">{matchForecast.edgeSummary}</p>
           </div>
         </section>
       )}
 
       {/* Squad Risk Triage Table */}
-      <section className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
-        <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E1DB]">
+      <section className="bg-[#171815] border border-[#2C2D28] rounded-lg overflow-hidden">
+        <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2C2D28]">
           <div>
-            <h3 className="text-sm font-semibold text-[#141413]">Squad Injury-Risk Triage</h3>
-            <p className="text-xs text-[#575652]">Select any row to inspect or simulate that athlete's workload curve.</p>
+            <h3 className="text-sm font-semibold text-[#F2F1EC]">Squad Injury-Risk Triage</h3>
+            <p className="text-xs text-[#A8A79F]">Select any row to inspect or simulate that athlete's workload curve.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 bg-[#F5F5F0] p-1 rounded-lg overflow-x-auto">
+            <div className="flex items-center gap-1 bg-[#0F100E] p-1 rounded-lg overflow-x-auto">
               {(['all', 'soccer', 'cricket', 'basketball', 'football', 'tennis'] as const).map((s) => (
                 <button
                   key={s}
@@ -723,8 +723,8 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                   onClick={() => setSportFilter(s)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md capitalize whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     sportFilter === s
-                      ? 'bg-[#EFEFE9] text-[#141413]'
-                      : 'text-[#575652] hover:text-[#141413]'
+                      ? 'bg-[#1F201C] text-[#F2F1EC]'
+                      : 'text-[#A8A79F] hover:text-[#F2F1EC]'
                   }`}
                 >
                   {s === 'all' ? 'All sports' : s}
@@ -734,7 +734,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
             <button
               type="button"
               onClick={exportTriageCsv}
-              className="px-3 py-1.5 bg-[#F5F5F0] hover:bg-[#EFEFE9] border border-[#E2E1DB] rounded-lg text-xs font-medium text-[#14532D] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 bg-[#0F100E] hover:bg-[#252621] border border-[#2C2D28] rounded-lg text-xs font-medium text-[#6EE7B7] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -745,7 +745,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#F5F5F0] text-[#575652] border-b border-[#E2E1DB]">
+              <tr className="bg-[#0F100E] text-[#A8A79F] border-b border-[#2C2D28]">
                 <th className="py-3 px-4 font-medium">Athlete</th>
                 <th className="py-3 px-3 font-medium">Sport</th>
                 <th className="py-3 px-3 font-medium">Team</th>
@@ -755,7 +755,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                 <th className="py-3 px-4 font-medium">Session guidance</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E1DB]">
+            <tbody className="divide-y divide-[#2C2D28]">
               {squadTriage.map(({ player, team, result }) => {
                 const isSelected = player.id === selectedPlayer.id;
                 return (
@@ -763,15 +763,15 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                     key={player.id}
                     onClick={() => setSelectedPlayerId(player.id)}
                     className={`cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#EFEFE9]' : 'hover:bg-[#F5F5F0]'
+                      isSelected ? 'bg-[#1F201C]' : 'hover:bg-[#1F201C]'
                     }`}
                   >
-                    <td className="py-3 px-4 font-medium text-[#141413] whitespace-nowrap">
+                    <td className="py-3 px-4 font-medium text-[#F2F1EC] whitespace-nowrap">
                       {player.name}
                     </td>
-                    <td className="py-3 px-3 text-[#575652] capitalize">{player.sport}</td>
-                    <td className="py-3 px-3 text-[#575652] whitespace-nowrap">{team?.name || 'Unassigned'}</td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#141413]">
+                    <td className="py-3 px-3 text-[#A8A79F] capitalize">{player.sport}</td>
+                    <td className="py-3 px-3 text-[#A8A79F] whitespace-nowrap">{team?.name || 'Unassigned'}</td>
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#F2F1EC]">
                       {result.acwr.toFixed(2)}
                     </td>
                     <td className={`py-3 px-3 text-right font-mono tabular-nums font-semibold ${RISK_TEXT_COLOR[result.riskTier]}`}>
@@ -780,7 +780,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
                     <td className={`py-3 px-3 font-medium whitespace-nowrap ${RISK_TEXT_COLOR[result.riskTier]}`}>
                       {RISK_LABEL[result.riskTier]}
                     </td>
-                    <td className="py-3 px-4 text-[#575652] max-w-xs truncate">
+                    <td className="py-3 px-4 text-[#A8A79F] max-w-xs truncate">
                       {result.recommendedAction}
                     </td>
                   </tr>
@@ -788,7 +788,7 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
               })}
               {squadTriage.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-[#575652]">
+                  <td colSpan={7} className="py-8 text-center text-[#A8A79F]">
                     No athletes match this sport filter.
                   </td>
                 </tr>
@@ -799,38 +799,38 @@ export const AiAnalyticsLab: React.FC<AiAnalyticsLabProps> = ({
       </section>
 
       {/* Model Equations & Academic Methodology Reference */}
-      <section className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-4">
+      <section className="bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-4">
         <div className="space-y-0.5">
-          <h3 className="text-sm font-semibold text-[#141413]">Mathematical Formulation &amp; Viva Reference</h3>
-          <p className="text-xs text-[#575652]">
+          <h3 className="text-sm font-semibold text-[#F2F1EC]">Mathematical Formulation &amp; Viva Reference</h3>
+          <p className="text-xs text-[#A8A79F]">
             Explicit model equations used in this Semester 6 prototype. In Semester 7, weights will be fitted via scikit-learn on labeled historical workload datasets with cross-validation (ROC-AUC, precision, recall).
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg p-3.5 space-y-1.5">
-            <p className="font-semibold text-[#14532D]">1. Acute:Chronic Workload Ratio</p>
-            <p className="font-mono text-[#141413]">sRPE = RPE × Duration (min)</p>
-            <p className="font-mono text-[#141413]">ACWR = Mean(7-day) / Mean(28-day)</p>
-            <p className="text-[#575652] leading-relaxed">
+          <div className="bg-[#0F100E] border border-[#2C2D28] rounded-lg p-3.5 space-y-1.5">
+            <p className="font-semibold text-[#6EE7B7]">1. Acute:Chronic Workload Ratio</p>
+            <p className="font-mono text-[#F2F1EC]">sRPE = RPE × Duration (min)</p>
+            <p className="font-mono text-[#F2F1EC]">ACWR = Mean(7-day) / Mean(28-day)</p>
+            <p className="text-[#A8A79F] leading-relaxed">
               Sweet spot 0.80–1.25; spikes &gt; 1.50 trigger elevated injury risk penalties (Gabbett workload threshold).
             </p>
           </div>
 
-          <div className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg p-3.5 space-y-1.5">
-            <p className="font-semibold text-[#14532D]">2. Logistic Injury-Risk Model</p>
-            <p className="font-mono text-[#141413]">P(risk) = 1 / (1 + e⁻ᶻ)</p>
-            <p className="font-mono text-[#575652] text-[11px]">z = −1.65 + w₁·ACWR + w₂·Sleep + w₃·HR + w₄·Temp + w₅·Rest</p>
-            <p className="text-[#575652] leading-relaxed">
+          <div className="bg-[#0F100E] border border-[#2C2D28] rounded-lg p-3.5 space-y-1.5">
+            <p className="font-semibold text-[#6EE7B7]">2. Logistic Injury-Risk Model</p>
+            <p className="font-mono text-[#F2F1EC]">P(risk) = 1 / (1 + e⁻ᶻ)</p>
+            <p className="font-mono text-[#A8A79F] text-[11px]">z = −1.65 + w₁·ACWR + w₂·Sleep + w₃·HR + w₄·Temp + w₅·Rest</p>
+            <p className="text-[#A8A79F] leading-relaxed">
               Every feature contribution is displayed in logit space above for full coach explainability.
             </p>
           </div>
 
-          <div className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-lg p-3.5 space-y-1.5">
-            <p className="font-semibold text-[#14532D]">3. Elo Win-Probability Model</p>
-            <p className="font-mono text-[#141413]">E_home = 1 / (1 + 10^−Δ/400)</p>
-            <p className="font-mono text-[#575652] text-[11px]">Δ = Elo_home + 55(home) − Elo_away</p>
-            <p className="text-[#575652] leading-relaxed">
+          <div className="bg-[#0F100E] border border-[#2C2D28] rounded-lg p-3.5 space-y-1.5">
+            <p className="font-semibold text-[#6EE7B7]">3. Elo Win-Probability Model</p>
+            <p className="font-mono text-[#F2F1EC]">E_home = 1 / (1 + 10^−Δ/400)</p>
+            <p className="font-mono text-[#A8A79F] text-[11px]">Δ = Elo_home + 55(home) − Elo_away</p>
+            <p className="text-[#A8A79F] leading-relaxed">
               Soccer reserves a draw band that narrows as rating separation grows; other sports distribute 100% between win/loss.
             </p>
           </div>

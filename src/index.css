@@ -5,17 +5,17 @@
   --font-display: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #F5F5F0;
-  --color-surface: #FFFFFF;
-  --color-subtle: #EFEFE9;
-  --color-line: #E2E1DB;
-  --color-line-strong: #CECCC4;
-  --color-ink: #141413;
-  --color-ink-secondary: #575652;
-  --color-ink-muted: #787771;
-  --color-pitch: #14532D;
-  --color-pitch-hover: #166534;
-  --color-pitch-tint: #EEF5F0;
+  --color-canvas: #0F100E;
+  --color-surface: #171815;
+  --color-subtle: #1F201C;
+  --color-line: #2C2D28;
+  --color-line-strong: #3E4039;
+  --color-ink: #F2F1EC;
+  --color-ink-secondary: #A8A79F;
+  --color-ink-muted: #7E7D76;
+  --color-pitch: #2F855A;
+  --color-pitch-hover: #276E4B;
+  --color-pitch-tint: #13251C;
 }
 
 @layer base {
@@ -23,6 +23,7 @@
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    color-scheme: dark;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

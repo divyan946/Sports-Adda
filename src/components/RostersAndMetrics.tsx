@@ -3,14 +3,16 @@ import { UserPlus, Search, Edit2, X } from 'lucide-react';
 import { OrgTier, Player, SportType, Team } from '../types';
 import { SPORT_CONFIGS } from '../data/sportConfigs';
 import { Avatar } from './Avatar';
+import { SaveResult } from '../utils/mongoClient';
 
 interface RostersAndMetricsProps {
   players: Player[];
   teams: Team[];
   currentSport: SportType;
   currentTier: OrgTier;
-  onAddPlayer: (player: Player) => void;
-  onUpdatePlayer: (player: Player) => void;
+  mongoConnected: boolean;
+  onAddPlayer: (player: Player) => Promise<SaveResult>;
+  onUpdatePlayer: (player: Player) => Promise<SaveResult>;
 }
 
 export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
@@ -18,6 +20,7 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
   teams,
   currentSport,
   currentTier,
+  mongoConnected,
   onAddPlayer,
   onUpdatePlayer,
 }) => {
@@ -43,48 +46,92 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
   const [newPosition, setNewPosition] = useState('Midfielder');
   const [newTeamId, setNewTeamId] = useState(sportTeams[0]?.id || '');
   const [newAge, setNewAge] = useState(16);
+  const [newStatus, setNewStatus] = useState<Player['status']>('active');
   const [newGpa, setNewGpa] = useState(3.6);
   const [newParentName, setNewParentName] = useState('Parent Guardian');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
-  const handleSavePlayer = (e: React.FormEvent) => {
+  const openAddModal = () => {
+    setEditingPlayer(null);
+    setNewName('');
+    setNewJersey(10);
+    setNewPosition('Midfielder');
+    setNewTeamId(sportTeams[0]?.id || '');
+    setNewAge(16);
+    setNewStatus('active');
+    setNewGpa(3.6);
+    setNewParentName('Parent Guardian');
+    setSaveError(null);
+    setIsAddModalOpen(true);
+  };
+
+  const handleSavePlayer = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newName.trim()) return;
+    if (!newName.trim() || isSaving) return;
+    setIsSaving(true);
+    setSaveError(null);
 
     const initialMetrics: Record<string, number> = {};
     sportConfig.statsKeys.forEach((k) => {
       initialMetrics[k.key] = Math.floor(Math.random() * 20) + 1;
     });
 
+    const safeJersey = Number.isFinite(Number(newJersey))
+      ? Math.min(999, Math.max(0, Math.trunc(Number(newJersey))))
+      : 0;
+    const safeAge = Number.isFinite(Number(newAge))
+      ? Math.min(99, Math.max(5, Math.trunc(Number(newAge))))
+      : 18;
+    const safeGpa = Number.isFinite(Number(newGpa))
+      ? Math.min(4, Math.max(0, Number(newGpa)))
+      : 3.6;
+
     const playerToSave: Player = {
       id: editingPlayer ? editingPlayer.id : `ply-${Date.now()}`,
       name: newName.trim(),
-      jerseyNumber: Number(newJersey),
-      position: newPosition,
-      sport: currentSport,
-      teamId: newTeamId || sportTeams[0]?.id,
-      avatarUrl: '',
-      age: Number(newAge),
-      status: 'active',
+      jerseyNumber: safeJersey,
+      position: newPosition.trim() || 'Player',
+      sport: editingPlayer ? editingPlayer.sport : currentSport,
+      teamId: newTeamId || sportTeams[0]?.id || '',
+      avatarUrl: editingPlayer?.avatarUrl || '',
+      age: safeAge,
+      status: newStatus,
       metrics: editingPlayer?.metrics || initialMetrics,
       tierData: {
+        ...(editingPlayer?.tierData || {}),
         parentName: newParentName,
-        parentEmail: 'guardian@athlete.org',
-        parentPhone: '+1 (555) 019-2834',
-        medicalClearance: true,
-        coppaConsent: true,
-        gpa: Number(newGpa),
-        academicEligibility: Number(newGpa) >= 2.5 ? 'eligible' : 'warning',
-        contractEnd: '2027-12-31',
-        salaryAnnual: 180000,
-        injuryRiskScore: 12,
-        trainingLoadIndex: 78,
-        biometricSyncStatus: 'synced',
+        parentEmail: editingPlayer?.tierData.parentEmail || 'guardian@athlete.org',
+        parentPhone: editingPlayer?.tierData.parentPhone || '+1 (555) 019-2834',
+        medicalClearance: editingPlayer?.tierData.medicalClearance ?? true,
+        coppaConsent: editingPlayer?.tierData.coppaConsent ?? true,
+        gpa: safeGpa,
+        academicEligibility: safeGpa >= 2.5 ? 'eligible' : 'warning',
+        contractEnd: editingPlayer?.tierData.contractEnd || '2027-12-31',
+        salaryAnnual: editingPlayer?.tierData.salaryAnnual ?? 180000,
+        injuryRiskScore: editingPlayer?.tierData.injuryRiskScore ?? 12,
+        trainingLoadIndex: editingPlayer?.tierData.trainingLoadIndex ?? 78,
+        biometricSyncStatus: editingPlayer?.tierData.biometricSyncStatus || 'synced',
       },
     };
 
-    if (editingPlayer) onUpdatePlayer(playerToSave);
-    else onAddPlayer(playerToSave);
+    const result = editingPlayer
+      ? await onUpdatePlayer(playerToSave)
+      : await onAddPlayer(playerToSave);
 
+    setIsSaving(false);
+    if (!result.ok) {
+      setSaveError(result.error || 'Could not save athlete to MongoDB.');
+      return;
+    }
+
+    setSaveNotice(
+      result.mode === 'mongodb'
+        ? `Saved ${playerToSave.name} to MongoDB Atlas (playerrecords).`
+        : `Saved ${playerToSave.name} locally.`
+    );
+    setTimeout(() => setSaveNotice(null), 4000);
     setIsAddModalOpen(false);
     setEditingPlayer(null);
     setNewName('');
@@ -92,31 +139,34 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
 
   return (
     <div className="space-y-6 pb-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#2C2D28] pb-5">
         <div className="space-y-1">
-          <p className="text-xs text-[#787771] font-medium">
-            {sportConfig.name} · <span className="capitalize">{currentTier} tier</span>
+          <p className="text-xs text-[#8A8982] font-medium">
+            {sportConfig.name} · <span className="capitalize">{currentTier} tier</span> ·{' '}
+            <span className={mongoConnected ? 'text-[#6EE7B7]' : 'text-[#FCD34D]'}>
+              {mongoConnected ? 'MongoDB connected' : 'Local fallback'}
+            </span>
           </p>
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#141413]">
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#F2F1EC]">
             Rosters &amp; Metrics
           </h1>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#787771]" />
+            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#8A8982]" />
             <input
               type="text"
               placeholder="Search athlete..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-white border border-[#E2E1DB] rounded-md pl-8 pr-3 py-1.5 text-xs text-[#141413] placeholder-[#787771] focus:outline-none focus:border-[#14532D] w-44"
+              className="bg-[#171815] border border-[#2C2D28] rounded-md pl-8 pr-3 py-1.5 text-xs text-[#F2F1EC] placeholder-[#7E7D76] focus:outline-none focus:border-[#2F855A] w-44"
             />
           </div>
           <select
             value={selectedTeamFilter}
             onChange={(e) => setSelectedTeamFilter(e.target.value)}
-            className="bg-white border border-[#E2E1DB] rounded-md px-2.5 py-1.5 text-xs text-[#141413] focus:outline-none focus:border-[#14532D]"
+            className="bg-[#171815] border border-[#2C2D28] rounded-md px-2.5 py-1.5 text-xs text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
           >
             <option value="all">All teams ({sportTeams.length})</option>
             {sportTeams.map((t) => (
@@ -127,11 +177,8 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
           </select>
           <button
             type="button"
-            onClick={() => {
-              setEditingPlayer(null);
-              setIsAddModalOpen(true);
-            }}
-            className="px-3.5 py-1.5 rounded-md bg-[#14532D] hover:bg-[#166534] text-white text-xs font-medium flex items-center gap-1.5 whitespace-nowrap"
+            onClick={openAddModal}
+            className="px-3.5 py-1.5 rounded-md bg-[#2F855A] hover:bg-[#276E4B] text-white text-xs font-medium flex items-center gap-1.5 whitespace-nowrap"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Add athlete</span>
@@ -139,11 +186,17 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
         </div>
       </div>
 
-      <section className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
+      {saveNotice && (
+        <div className="bg-[#13261B] border border-[#2F855A]/60 text-[#6EE7B7] text-xs px-3.5 py-2 rounded-md">
+          {saveNotice}
+        </div>
+      )}
+
+      <section className="bg-[#171815] border border-[#2C2D28] rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#F5F5F0] border-b border-[#E2E1DB] text-[#575652]">
+              <tr className="bg-[#0F100E] border-b border-[#2C2D28] text-[#A8A79F]">
                 <th className="py-3 px-4 font-semibold">Athlete</th>
                 <th className="py-3 px-3 font-semibold">No. &amp; Role</th>
                 <th className="py-3 px-3 font-semibold">Status</th>
@@ -160,10 +213,10 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                 <th className="py-3 px-4 font-semibold text-right w-14">Edit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E1DB]">
+            <tbody className="divide-y divide-[#2C2D28]">
               {filteredPlayers.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-10 text-center text-[#787771]">
+                  <td colSpan={9} className="py-10 text-center text-[#8A8982]">
                     No athletes match your filters.
                   </td>
                 </tr>
@@ -171,29 +224,29 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                 filteredPlayers.map((player) => {
                   const playerTeam = teams.find((t) => t.id === player.teamId);
                   return (
-                    <tr key={player.id} className="hover:bg-[#F5F5F0]/60 transition-colors">
+                    <tr key={player.id} className="hover:bg-[#1F201C]/70 transition-colors">
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2.5">
                           <Avatar name={player.name} size="sm" />
                           <div>
-                            <p className="font-semibold text-[#141413]">{player.name}</p>
-                            <p className="text-[11px] text-[#787771]">
+                            <p className="font-semibold text-[#F2F1EC]">{player.name}</p>
+                            <p className="text-[11px] text-[#8A8982]">
                               {playerTeam?.name || 'Unassigned'} · Age {player.age}
                             </p>
                           </div>
                         </div>
                       </td>
                       <td className="py-3 px-3">
-                        <span className="font-mono font-medium text-[#141413]">#{player.jerseyNumber}</span>
-                        <span className="block text-[11px] text-[#787771]">{player.position}</span>
+                        <span className="font-mono font-medium text-[#F2F1EC]">#{player.jerseyNumber}</span>
+                        <span className="block text-[11px] text-[#8A8982]">{player.position}</span>
                       </td>
                       <td className="py-3 px-3">
-                        <span className="capitalize font-medium text-[#15803D]">{player.status}</span>
+                        <span className="capitalize font-medium text-[#6EE7B7]">{player.status}</span>
                       </td>
                       {sportConfig.statsKeys.slice(0, 4).map((k) => {
                         const val = player.metrics[k.key] ?? '–';
                         return (
-                          <td key={k.key} className="py-3 px-3 text-right font-mono tabular-nums text-[#141413]">
+                          <td key={k.key} className="py-3 px-3 text-right font-mono tabular-nums text-[#F2F1EC]">
                             {val}
                             {k.type === 'percentage' && typeof val === 'number' ? '%' : ''}
                           </td>
@@ -202,28 +255,28 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                       <td className="py-3 px-4 text-right">
                         {currentTier === 'youth' && (
                           <div>
-                            <span className="font-medium text-[#141413] block">
+                            <span className="font-medium text-[#F2F1EC] block">
                               {player.tierData.parentName || 'On file'}
                             </span>
-                            <span className="text-[11px] text-[#15803D]">COPPA verified</span>
+                            <span className="text-[11px] text-[#6EE7B7]">COPPA verified</span>
                           </div>
                         )}
                         {currentTier === 'school' && (
                           <div>
-                            <span className="font-mono font-semibold tabular-nums text-[#141413] block">
+                            <span className="font-mono font-semibold tabular-nums text-[#F2F1EC] block">
                               {(player.tierData.gpa ?? 3.5).toFixed(2)} GPA
                             </span>
-                            <span className="text-[11px] capitalize text-[#15803D]">
+                            <span className="text-[11px] capitalize text-[#6EE7B7]">
                               {player.tierData.academicEligibility || 'Eligible'}
                             </span>
                           </div>
                         )}
                         {currentTier === 'pro' && (
                           <div className="font-mono tabular-nums">
-                            <span className="text-[#141413] font-medium block">
+                            <span className="text-[#F2F1EC] font-medium block">
                               Load {player.tierData.trainingLoadIndex ?? 85}
                             </span>
-                            <span className="text-[11px] text-[#787771]">
+                            <span className="text-[11px] text-[#8A8982]">
                               Risk {player.tierData.injuryRiskScore ?? 15}%
                             </span>
                           </div>
@@ -239,9 +292,13 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                             setNewPosition(player.position);
                             setNewTeamId(player.teamId);
                             setNewAge(player.age);
+                            setNewStatus(player.status);
+                            setNewGpa(player.tierData.gpa ?? 3.6);
+                            setNewParentName(player.tierData.parentName || 'Parent Guardian');
+                            setSaveError(null);
                             setIsAddModalOpen(true);
                           }}
-                          className="p-1.5 rounded hover:bg-[#EFEFE9] text-[#575652] hover:text-[#141413]"
+                          className="p-1.5 rounded hover:bg-[#252621] text-[#A8A79F] hover:text-[#F2F1EC]"
                           aria-label={`Edit ${player.name}`}
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -257,16 +314,16 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
       </section>
 
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#141413]/45 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E2E1DB] rounded-lg w-full max-w-lg p-6 space-y-4 shadow-[0_16px_48px_rgba(20,20,19,0.16)]">
-            <div className="flex items-center justify-between border-b border-[#E2E1DB] pb-3">
-              <h3 className="text-sm font-semibold text-[#141413]">
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div className="bg-[#171815] border border-[#2C2D28] rounded-lg w-full max-w-lg p-6 space-y-4 shadow-[0_16px_48px_rgba(20,20,19,0.16)]">
+            <div className="flex items-center justify-between border-b border-[#2C2D28] pb-3">
+              <h3 className="text-sm font-semibold text-[#F2F1EC]">
                 {editingPlayer ? 'Edit athlete profile' : `Add ${sportConfig.name} athlete`}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-[#787771] hover:text-[#141413] p-1"
+                className="text-[#8A8982] hover:text-[#F2F1EC] p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -275,43 +332,43 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
             <form onSubmit={handleSavePlayer} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[#575652] font-medium block">Full name</label>
+                  <label className="text-[#A8A79F] font-medium block">Full name</label>
                   <input
                     type="text"
                     required
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="e.g. Leo Hernandez"
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[#575652] font-medium block">Jersey number</label>
+                  <label className="text-[#A8A79F] font-medium block">Jersey number</label>
                   <input
                     type="number"
                     value={newJersey}
                     onChange={(e) => setNewJersey(Number(e.target.value))}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[#575652] font-medium block">Position</label>
+                  <label className="text-[#A8A79F] font-medium block">Position</label>
                   <input
                     type="text"
                     value={newPosition}
                     onChange={(e) => setNewPosition(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[#575652] font-medium block">Team</label>
+                  <label className="text-[#A8A79F] font-medium block">Team</label>
                   <select
                     value={newTeamId}
                     onChange={(e) => setNewTeamId(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   >
                     {sportTeams.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -322,21 +379,48 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                 </div>
               </div>
 
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-[#A8A79F] font-medium block">Age</label>
+                  <input
+                    type="number"
+                    min={5}
+                    max={99}
+                    value={newAge}
+                    onChange={(e) => setNewAge(Number(e.target.value))}
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[#A8A79F] font-medium block">Status</label>
+                  <select
+                    value={newStatus}
+                    onChange={(e) => setNewStatus(e.target.value as Player['status'])}
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
+                  >
+                    <option value="active">Active</option>
+                    <option value="injured">Injured</option>
+                    <option value="suspended">Suspended</option>
+                    <option value="probation">Probation</option>
+                  </select>
+                </div>
+              </div>
+
               {currentTier === 'youth' && (
                 <div className="space-y-1">
-                  <label className="text-[#575652] font-medium block">Guardian name</label>
+                  <label className="text-[#A8A79F] font-medium block">Guardian name</label>
                   <input
                     type="text"
                     value={newParentName}
                     onChange={(e) => setNewParentName(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
               )}
 
               {currentTier === 'school' && (
                 <div className="space-y-1">
-                  <label className="text-[#575652] font-medium block">Academic GPA</label>
+                  <label className="text-[#A8A79F] font-medium block">Academic GPA</label>
                   <input
                     type="number"
                     step="0.01"
@@ -344,24 +428,31 @@ export const RostersAndMetrics: React.FC<RostersAndMetricsProps> = ({
                     max="4.0"
                     value={newGpa}
                     onChange={(e) => setNewGpa(Number(e.target.value))}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
               )}
 
-              <div className="pt-3 border-t border-[#E2E1DB] flex items-center justify-end gap-2">
+              {saveError && (
+                <p className="text-[#FCA5A5] bg-[#2D1616] border border-[#7F1D1D] rounded-md px-3 py-2">
+                  {saveError}
+                </p>
+              )}
+
+              <div className="pt-3 border-t border-[#2C2D28] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-3.5 py-2 rounded-md border border-[#E2E1DB] text-[#575652] hover:text-[#141413] font-medium"
+                  className="px-3.5 py-2 rounded-md border border-[#2C2D28] text-[#A8A79F] hover:text-[#F2F1EC] font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-md bg-[#14532D] hover:bg-[#166534] text-white font-medium"
+                  disabled={isSaving}
+                  className="px-4 py-2 rounded-md bg-[#2F855A] hover:bg-[#276E4B] disabled:opacity-60 text-white font-medium"
                 >
-                  Save athlete
+                  {isSaving ? 'Saving...' : 'Save athlete'}
                 </button>
               </div>
             </form>

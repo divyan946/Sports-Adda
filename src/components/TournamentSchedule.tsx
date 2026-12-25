@@ -81,15 +81,15 @@ export const TournamentSchedule: React.FC<TournamentScheduleProps> = ({
 
   return (
     <div className="space-y-6 pb-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E1DB] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#2C2D28] pb-5">
         <div className="space-y-1">
-          <p className="text-xs text-[#787771] font-medium">{sportConfig.name} · Competition</p>
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#141413]">
+          <p className="text-xs text-[#8A8982] font-medium">{sportConfig.name} · Competition</p>
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#F2F1EC]">
             Tournaments &amp; Standings
           </h1>
         </div>
 
-        <div className="flex items-center bg-[#EFEFE9] border border-[#E2E1DB] p-0.5 rounded-md w-fit">
+        <div className="flex items-center bg-[#1F201C] border border-[#2C2D28] p-0.5 rounded-md w-fit">
           {([
             { id: 'bracket', label: 'Knockout' },
             { id: 'roundrobin', label: 'Standings' },
@@ -101,8 +101,8 @@ export const TournamentSchedule: React.FC<TournamentScheduleProps> = ({
               onClick={() => setActiveTab(tab.id)}
               className={`px-3 py-1.5 rounded text-xs font-medium whitespace-nowrap transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-white text-[#141413] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                  : 'text-[#575652] hover:text-[#141413]'
+                  ? 'bg-[#171815] text-[#F2F1EC] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                  : 'text-[#A8A79F] hover:text-[#F2F1EC]'
               }`}
             >
               {tab.label}
@@ -112,29 +112,29 @@ export const TournamentSchedule: React.FC<TournamentScheduleProps> = ({
       </div>
 
       {activeTab === 'bracket' && (
-        <section className="bg-white border border-[#E2E1DB] rounded-lg p-6 overflow-x-auto">
+        <section className="bg-[#171815] border border-[#2C2D28] rounded-lg p-6 overflow-x-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 min-w-[600px]">
             <div className="space-y-5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#787771]">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8A8982]">
                 Semifinals
               </h2>
               {bracketMatches.slice(0, 2).map((match) => (
-                <div key={match.id} className="border border-[#E2E1DB] rounded-md overflow-hidden">
-                  <div className="px-3.5 py-2 bg-[#F5F5F0] border-b border-[#E2E1DB] flex justify-between text-[11px] text-[#575652]">
-                    <span className="font-semibold text-[#141413]">{match.roundName}</span>
+                <div key={match.id} className="border border-[#2C2D28] rounded-md overflow-hidden">
+                  <div className="px-3.5 py-2 bg-[#0F100E] border-b border-[#2C2D28] flex justify-between text-[11px] text-[#A8A79F]">
+                    <span className="font-semibold text-[#F2F1EC]">{match.roundName}</span>
                     <span className="font-mono">{match.time}</span>
                   </div>
-                  <div className="divide-y divide-[#E2E1DB] text-xs">
-                    <div className={`px-3.5 py-2.5 flex justify-between items-center ${match.winner === match.team1 ? 'bg-[#EEF5F0] font-semibold text-[#141413]' : 'text-[#575652]'}`}>
+                  <div className="divide-y divide-[#2C2D28] text-xs">
+                    <div className={`px-3.5 py-2.5 flex justify-between items-center ${match.winner === match.team1 ? 'bg-[#13251C] font-semibold text-[#F2F1EC]' : 'text-[#A8A79F]'}`}>
                       <span>{match.team1}</span>
                       <span className="font-mono tabular-nums">{match.score1}</span>
                     </div>
-                    <div className={`px-3.5 py-2.5 flex justify-between items-center ${match.winner === match.team2 ? 'bg-[#EEF5F0] font-semibold text-[#141413]' : 'text-[#575652]'}`}>
+                    <div className={`px-3.5 py-2.5 flex justify-between items-center ${match.winner === match.team2 ? 'bg-[#13251C] font-semibold text-[#F2F1EC]' : 'text-[#A8A79F]'}`}>
                       <span>{match.team2}</span>
                       <span className="font-mono tabular-nums">{match.score2}</span>
                     </div>
                   </div>
-                  <div className="px-3.5 py-1.5 border-t border-[#E2E1DB] text-[11px] text-[#787771]">
+                  <div className="px-3.5 py-1.5 border-t border-[#2C2D28] text-[11px] text-[#8A8982]">
                     {match.venue} · {match.referee}
                   </div>
                 </div>
@@ -142,25 +142,25 @@ export const TournamentSchedule: React.FC<TournamentScheduleProps> = ({
             </div>
 
             <div className="space-y-5 flex flex-col justify-center">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#787771]">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8A8982]">
                 Final
               </h2>
-              <div className="border border-[#14532D] rounded-md overflow-hidden">
-                <div className="px-4 py-2 bg-[#14532D] text-white flex justify-between text-[11px] font-medium">
+              <div className="border border-[#2F855A] rounded-md overflow-hidden">
+                <div className="px-4 py-2 bg-[#2F855A] text-white flex justify-between text-[11px] font-medium">
                   <span className="uppercase tracking-wider">Championship Match</span>
                   <span className="font-mono">{bracketMatches[2].time}</span>
                 </div>
-                <div className="divide-y divide-[#E2E1DB] text-sm">
-                  <div className="px-4 py-3 flex justify-between items-center bg-[#EEF5F0] font-semibold text-[#141413]">
+                <div className="divide-y divide-[#2C2D28] text-sm">
+                  <div className="px-4 py-3 flex justify-between items-center bg-[#13251C] font-semibold text-[#F2F1EC]">
                     <span>{bracketMatches[2].team1}</span>
                     <span className="font-display text-2xl font-bold tabular-nums">{bracketMatches[2].score1}</span>
                   </div>
-                  <div className="px-4 py-3 flex justify-between items-center text-[#575652]">
+                  <div className="px-4 py-3 flex justify-between items-center text-[#A8A79F]">
                     <span>{bracketMatches[2].team2}</span>
                     <span className="font-display text-2xl font-bold tabular-nums">{bracketMatches[2].score2}</span>
                   </div>
                 </div>
-                <div className="px-4 py-2 border-t border-[#E2E1DB] bg-[#F5F5F0] text-[11px] text-[#575652]">
+                <div className="px-4 py-2 border-t border-[#2C2D28] bg-[#0F100E] text-[11px] text-[#A8A79F]">
                   {bracketMatches[2].venue} · Chief Official: {bracketMatches[2].referee}
                 </div>
               </div>
@@ -170,11 +170,11 @@ export const TournamentSchedule: React.FC<TournamentScheduleProps> = ({
       )}
 
       {activeTab === 'roundrobin' && (
-        <section className="bg-white border border-[#E2E1DB] rounded-lg overflow-hidden">
+        <section className="bg-[#171815] border border-[#2C2D28] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#F5F5F0] border-b border-[#E2E1DB] text-[#575652]">
+                <tr className="bg-[#0F100E] border-b border-[#2C2D28] text-[#A8A79F]">
                   <th className="py-3 px-4 font-semibold w-14">Pos</th>
                   <th className="py-3 px-4 font-semibold">Team</th>
                   <th className="py-3 px-3 font-semibold text-right">P</th>
@@ -185,31 +185,31 @@ export const TournamentSchedule: React.FC<TournamentScheduleProps> = ({
                   <th className="py-3 px-4 font-semibold text-right">Pts</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E1DB]">
+              <tbody className="divide-y divide-[#2C2D28]">
                 {sportTeams.map((team, idx) => (
-                  <tr key={team.id} className="hover:bg-[#F5F5F0]/60 transition-colors">
-                    <td className="py-3 px-4 font-mono tabular-nums text-[#787771]">{idx + 1}</td>
-                    <td className="py-3 px-4 font-semibold text-[#141413]">{team.name}</td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#575652]">
+                  <tr key={team.id} className="hover:bg-[#1F201C]/70 transition-colors">
+                    <td className="py-3 px-4 font-mono tabular-nums text-[#8A8982]">{idx + 1}</td>
+                    <td className="py-3 px-4 font-semibold text-[#F2F1EC]">{team.name}</td>
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#A8A79F]">
                       {team.wins + team.losses + team.draws}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#15803D] font-medium">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#6EE7B7] font-medium">
                       {team.wins}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#575652]">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#A8A79F]">
                       {team.draws}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#B91C1C]">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#FCA5A5]">
                       {team.losses}
                     </td>
                     {isCricket && (
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#575652]">
+                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#A8A79F]">
                         {team.netRunRate
                           ? `${team.netRunRate > 0 ? '+' : ''}${team.netRunRate.toFixed(3)}`
                           : '+0.000'}
                       </td>
                     )}
-                    <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-[#141413]">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-[#F2F1EC]">
                       {team.points}
                     </td>
                   </tr>
@@ -222,35 +222,35 @@ export const TournamentSchedule: React.FC<TournamentScheduleProps> = ({
 
       {activeTab === 'venues' && (
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-2.5">
-            <h2 className="text-sm font-semibold text-[#141413]">Apex Regional Complex — Pitch 1</h2>
-            <div className="divide-y divide-[#E2E1DB] text-xs">
+          <div className="bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-2.5">
+            <h2 className="text-sm font-semibold text-[#F2F1EC]">Apex Regional Complex — Pitch 1</h2>
+            <div className="divide-y divide-[#2C2D28] text-xs">
               <div className="py-2 flex justify-between">
-                <span className="font-mono text-[#787771]">10:00 – 12:00</span>
-                <span className="text-[#141413]">U17 Premier Semifinal A</span>
+                <span className="font-mono text-[#8A8982]">10:00 – 12:00</span>
+                <span className="text-[#F2F1EC]">U17 Premier Semifinal A</span>
               </div>
               <div className="py-2 flex justify-between">
-                <span className="font-mono text-[#787771]">12:30 – 14:30</span>
-                <span className="text-[#15803D]">Open turf slot</span>
+                <span className="font-mono text-[#8A8982]">12:30 – 14:30</span>
+                <span className="text-[#6EE7B7]">Open turf slot</span>
               </div>
               <div className="py-2 flex justify-between">
-                <span className="font-mono text-[#787771]">15:00 – 17:00</span>
-                <span className="text-[#141413]">Varsity State Cup</span>
+                <span className="font-mono text-[#8A8982]">15:00 – 17:00</span>
+                <span className="text-[#F2F1EC]">Varsity State Cup</span>
               </div>
             </div>
           </div>
 
-          <div className="bg-white border border-[#E2E1DB] rounded-lg p-5 space-y-2.5">
-            <h2 className="text-sm font-semibold text-[#141413]">Officials Clearance Log</h2>
-            <div className="divide-y divide-[#E2E1DB] text-xs text-[#575652]">
+          <div className="bg-[#171815] border border-[#2C2D28] rounded-lg p-5 space-y-2.5">
+            <h2 className="text-sm font-semibold text-[#F2F1EC]">Officials Clearance Log</h2>
+            <div className="divide-y divide-[#2C2D28] text-xs text-[#A8A79F]">
               <div className="py-2">
-                <span className="font-medium text-[#141413]">Arthur Pendelton</span> · SafeSport &amp; Grassroots Badge
+                <span className="font-medium text-[#F2F1EC]">Arthur Pendelton</span> · SafeSport &amp; Grassroots Badge
               </div>
               <div className="py-2">
-                <span className="font-medium text-[#141413]">Dario Martinez</span> · Grade 5 Official · No club conflict
+                <span className="font-medium text-[#F2F1EC]">Dario Martinez</span> · Grade 5 Official · No club conflict
               </div>
               <div className="py-2">
-                <span className="font-medium text-[#141413]">Elena Rostova</span> · Chief Official · Background cleared
+                <span className="font-medium text-[#F2F1EC]">Elena Rostova</span> · Chief Official · Background cleared
               </div>
             </div>
           </div>

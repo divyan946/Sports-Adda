@@ -108,14 +108,14 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141413]/45">
-      <div className="bg-white border border-[#E2E1DB] w-full max-w-lg rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
-        <div className="px-5 py-4 border-b border-[#E2E1DB] flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+      <div className="bg-[#171815] border border-[#2C2D28] w-full max-w-lg rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="px-5 py-4 border-b border-[#2C2D28] flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-[#141413]">Withdraw Funds</h2>
-            <p className="text-xs text-[#787771]">Simulated payout to UPI, bank, or debit card</p>
+            <h2 className="text-sm font-semibold text-[#F2F1EC]">Withdraw Funds</h2>
+            <p className="text-xs text-[#8A8982]">Simulated payout to UPI, bank, or debit card</p>
           </div>
-          <button type="button" onClick={handleClose} className="p-1 text-[#787771] hover:text-[#141413]">
+          <button type="button" onClick={handleClose} className="p-1 text-[#8A8982] hover:text-[#F2F1EC]">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -123,41 +123,41 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
         <div className="p-5 overflow-y-auto text-xs">
           {receipt ? (
             <div className="py-4 space-y-4 text-center">
-              <CheckCircle2 className="w-9 h-9 text-[#15803D] mx-auto" />
+              <CheckCircle2 className="w-9 h-9 text-[#6EE7B7] mx-auto" />
               <div className="space-y-1">
-                <p className="text-xs text-[#787771]">Payout recorded</p>
-                <p className="font-mono text-2xl font-semibold tabular-nums text-[#141413]">
+                <p className="text-xs text-[#8A8982]">Payout recorded</p>
+                <p className="font-mono text-2xl font-semibold tabular-nums text-[#F2F1EC]">
                   {formatCurrency(receipt.net)}
                 </p>
               </div>
-              <div className="bg-[#F5F5F0] border border-[#E2E1DB] rounded-md p-4 text-left space-y-2 font-mono">
+              <div className="bg-[#0F100E] border border-[#2C2D28] rounded-md p-4 text-left space-y-2 font-mono">
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#787771]">Reference</span>
-                  <span className="text-[#141413]">{receipt.id}</span>
+                  <span className="text-[#8A8982]">Reference</span>
+                  <span className="text-[#F2F1EC]">{receipt.id}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#787771]">Destination</span>
-                  <span className="text-[#141413] text-right truncate">{receipt.destination}</span>
+                  <span className="text-[#8A8982]">Destination</span>
+                  <span className="text-[#F2F1EC] text-right truncate">{receipt.destination}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#787771]">Settlement</span>
-                  <span className="text-[#141413]">{receipt.speedLabel}</span>
+                  <span className="text-[#8A8982]">Settlement</span>
+                  <span className="text-[#F2F1EC]">{receipt.speedLabel}</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleClose}
-                className="w-full py-2.5 bg-[#14532D] hover:bg-[#166534] text-white font-medium rounded-md"
+                className="w-full py-2.5 bg-[#2F855A] hover:bg-[#276E4B] text-white font-medium rounded-md"
               >
                 Return to ledger
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="flex items-center justify-between p-3.5 bg-[#F5F5F0] border border-[#E2E1DB] rounded-md">
+              <div className="flex items-center justify-between p-3.5 bg-[#0F100E] border border-[#2C2D28] rounded-md">
                 <div>
-                  <p className="text-[11px] text-[#787771]">Available balance</p>
-                  <p className="font-mono text-xl font-semibold tabular-nums text-[#141413]">
+                  <p className="text-[11px] text-[#8A8982]">Available balance</p>
+                  <p className="font-mono text-xl font-semibold tabular-nums text-[#F2F1EC]">
                     {formatCurrency(availableBalance)}
                   </p>
                 </div>
@@ -167,7 +167,7 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                     setAmount(availableBalance);
                     setAmountStr(availableBalance.toString());
                   }}
-                  className="px-2.5 py-1.5 rounded border border-[#E2E1DB] bg-white hover:bg-[#EFEFE9] text-[#141413] font-medium"
+                  className="px-2.5 py-1.5 rounded border border-[#2C2D28] bg-[#171815] hover:bg-[#252621] text-[#F2F1EC] font-medium"
                 >
                   Use max
                 </button>
@@ -188,8 +188,8 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                       onClick={() => setMethod(item.id)}
                       className={`py-2 px-3 rounded-md border flex items-center justify-center gap-1.5 font-medium transition-colors ${
                         active
-                          ? 'bg-[#EEF5F0] border-[#14532D] text-[#14532D]'
-                          : 'bg-white border-[#E2E1DB] text-[#575652] hover:text-[#141413]'
+                          ? 'bg-[#13251C] border-[#2F855A] text-[#6EE7B7]'
+                          : 'bg-[#171815] border-[#2C2D28] text-[#A8A79F] hover:text-[#F2F1EC]'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -212,15 +212,15 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                         }}
                         className={`w-full p-2.5 rounded-md border text-left flex items-center justify-between ${
                           !customVpa && selectedVpa === u.vpa
-                            ? 'bg-[#EEF5F0] border-[#14532D]'
-                            : 'bg-white border-[#E2E1DB] hover:bg-[#F5F5F0]'
+                            ? 'bg-[#13251C] border-[#2F855A]'
+                            : 'bg-[#171815] border-[#2C2D28] hover:bg-[#1F201C]'
                         }`}
                       >
                         <div>
-                          <p className="font-mono font-medium text-[#141413]">{u.vpa}</p>
-                          <p className="text-[11px] text-[#787771]">{u.name}</p>
+                          <p className="font-mono font-medium text-[#F2F1EC]">{u.vpa}</p>
+                          <p className="text-[11px] text-[#8A8982]">{u.name}</p>
                         </div>
-                        <span className="text-[11px] text-[#787771]">{u.app}</span>
+                        <span className="text-[11px] text-[#8A8982]">{u.app}</span>
                       </button>
                     ))}
                   </div>
@@ -229,7 +229,7 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                     value={customVpa}
                     onChange={(e) => setCustomVpa(e.target.value)}
                     placeholder="Or enter custom UPI ID (name@bank)"
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
               )}
@@ -243,13 +243,13 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                       onClick={() => setSelectedBank(b.id)}
                       className={`w-full p-2.5 rounded-md border text-left flex items-center justify-between ${
                         selectedBank === b.id
-                          ? 'bg-[#EEF5F0] border-[#14532D]'
-                          : 'bg-white border-[#E2E1DB] hover:bg-[#F5F5F0]'
+                          ? 'bg-[#13251C] border-[#2F855A]'
+                          : 'bg-[#171815] border-[#2C2D28] hover:bg-[#1F201C]'
                       }`}
                     >
                       <div>
-                        <p className="font-medium text-[#141413]">{b.name}</p>
-                        <p className="font-mono text-[11px] text-[#787771]">
+                        <p className="font-medium text-[#F2F1EC]">{b.name}</p>
+                        <p className="font-mono text-[11px] text-[#8A8982]">
                           {b.accountNumber} · {b.type}
                         </p>
                       </div>
@@ -260,59 +260,59 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
                       type="button"
                       onClick={() => setSpeed('instant')}
                       className={`p-2 rounded-md border text-left ${
-                        speed === 'instant' ? 'bg-[#EEF5F0] border-[#14532D]' : 'bg-white border-[#E2E1DB]'
+                        speed === 'instant' ? 'bg-[#13251C] border-[#2F855A]' : 'bg-[#171815] border-[#2C2D28]'
                       }`}
                     >
-                      <p className="font-medium text-[#141413]">Instant (1% fee)</p>
+                      <p className="font-medium text-[#F2F1EC]">Instant (1% fee)</p>
                     </button>
                     <button
                       type="button"
                       onClick={() => setSpeed('standard')}
                       className={`p-2 rounded-md border text-left ${
-                        speed === 'standard' ? 'bg-[#EEF5F0] border-[#14532D]' : 'bg-white border-[#E2E1DB]'
+                        speed === 'standard' ? 'bg-[#13251C] border-[#2F855A]' : 'bg-[#171815] border-[#2C2D28]'
                       }`}
                     >
-                      <p className="font-medium text-[#141413]">Standard ACH (free)</p>
+                      <p className="font-medium text-[#F2F1EC]">Standard ACH (free)</p>
                     </button>
                   </div>
                 </div>
               )}
 
               {method === 'card' && (
-                <div className="p-3 bg-[#F5F5F0] border border-[#E2E1DB] rounded-md">
-                  <p className="font-medium text-[#141413]">Visa Business Debit •••• 4421</p>
-                  <p className="text-[11px] text-[#787771] mt-0.5">1% transfer fee applies</p>
+                <div className="p-3 bg-[#0F100E] border border-[#2C2D28] rounded-md">
+                  <p className="font-medium text-[#F2F1EC]">Visa Business Debit •••• 4421</p>
+                  <p className="text-[11px] text-[#8A8982] mt-0.5">1% transfer fee applies</p>
                 </div>
               )}
 
               <div className="space-y-1">
-                <label className="font-medium text-[#575652] block">Amount (USD)</label>
+                <label className="font-medium text-[#A8A79F] block">Amount (USD)</label>
                 <input
                   type="number"
                   min={1}
                   max={availableBalance}
                   value={amountStr}
                   onChange={(e) => handleAmountChange(e.target.value)}
-                  className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-base font-semibold tabular-nums text-[#141413] focus:outline-none focus:border-[#14532D]"
+                  className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-base font-semibold tabular-nums text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-medium text-[#575652] block">Memo</label>
+                <label className="font-medium text-[#A8A79F] block">Memo</label>
                 <input
                   type="text"
                   value={memo}
                   onChange={(e) => setMemo(e.target.value)}
-                  className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                  className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                 />
               </div>
 
-              <div className="p-3 bg-[#F5F5F0] border border-[#E2E1DB] rounded-md space-y-1 font-mono">
-                <div className="flex justify-between text-[#575652]">
+              <div className="p-3 bg-[#0F100E] border border-[#2C2D28] rounded-md space-y-1 font-mono">
+                <div className="flex justify-between text-[#A8A79F]">
                   <span>Fee</span>
                   <span>{feeAmount === 0 ? '$0.00' : `−${formatCurrency(feeAmount)}`}</span>
                 </div>
-                <div className="flex justify-between font-semibold text-[#141413] pt-1 border-t border-[#E2E1DB]">
+                <div className="flex justify-between font-semibold text-[#F2F1EC] pt-1 border-t border-[#2C2D28]">
                   <span>Net payout</span>
                   <span>{formatCurrency(netDeposit)}</span>
                 </div>
@@ -321,7 +321,7 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
               <button
                 type="submit"
                 disabled={isProcessing || amount <= 0 || amount > availableBalance}
-                className="w-full py-2.5 bg-[#14532D] hover:bg-[#166534] text-white font-medium rounded-md flex items-center justify-center gap-1.5 disabled:opacity-60"
+                className="w-full py-2.5 bg-[#2F855A] hover:bg-[#276E4B] text-white font-medium rounded-md flex items-center justify-center gap-1.5 disabled:opacity-60"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>{isProcessing ? 'Processing...' : `Confirm payout of ${formatCurrency(netDeposit)}`}</span>

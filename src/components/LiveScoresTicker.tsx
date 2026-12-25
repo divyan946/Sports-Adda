@@ -19,11 +19,11 @@ export const LiveScoresTicker: React.FC<LiveScoresTickerProps> = ({
     <section className="space-y-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#787771]">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8A8982]">
             Scoreboard
           </h2>
-          <span className="text-xs text-[#575652]">
-            · <span className="font-mono tabular-nums text-[#B91C1C] font-medium">{liveCount}</span> in play
+          <span className="text-xs text-[#A8A79F]">
+            · <span className="font-mono tabular-nums text-[#FCA5A5] font-medium">{liveCount}</span> in play
           </span>
         </div>
       </div>
@@ -37,19 +37,19 @@ export const LiveScoresTicker: React.FC<LiveScoresTickerProps> = ({
             <div
               key={match.id}
               onClick={() => onSelectMatch(match.id)}
-              className="bg-white border border-[#E2E1DB] hover:border-[#CECCC4] rounded-lg p-4 cursor-pointer transition-colors flex flex-col justify-between gap-3"
+              className="bg-[#171815] border border-[#2C2D28] hover:border-[#3E4039] rounded-lg p-4 cursor-pointer transition-colors flex flex-col justify-between gap-3"
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#575652] capitalize truncate">
+                <span className="text-[#A8A79F] capitalize truncate">
                   {match.sport} · {match.courtPitch}
                 </span>
                 {isLive ? (
-                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#B91C1C] shrink-0">
+                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#FCA5A5] shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C]" />
                     {config.periodName.slice(0, 1)}{match.currentPeriod} {match.clock}
                   </span>
                 ) : (
-                  <span className="font-mono text-[11px] text-[#787771] shrink-0">
+                  <span className="font-mono text-[11px] text-[#8A8982] shrink-0">
                     {match.status === 'scheduled' ? match.scheduledTime : 'FT'}
                   </span>
                 )}
@@ -57,32 +57,32 @@ export const LiveScoresTicker: React.FC<LiveScoresTickerProps> = ({
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`text-sm truncate ${isLive && match.homeScore >= match.awayScore ? 'font-semibold text-[#141413]' : 'text-[#575652]'}`}>
+                  <span className={`text-sm truncate ${isLive && match.homeScore >= match.awayScore ? 'font-semibold text-[#F2F1EC]' : 'text-[#A8A79F]'}`}>
                     {match.homeTeam.name}
                   </span>
-                  <span className="font-display text-2xl font-bold tabular-nums leading-none text-[#141413]">
+                  <span className="font-display text-2xl font-bold tabular-nums leading-none text-[#F2F1EC]">
                     {match.status === 'scheduled' ? '–' : match.homeScore}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`text-sm truncate ${isLive && match.awayScore > match.homeScore ? 'font-semibold text-[#141413]' : 'text-[#575652]'}`}>
+                  <span className={`text-sm truncate ${isLive && match.awayScore > match.homeScore ? 'font-semibold text-[#F2F1EC]' : 'text-[#A8A79F]'}`}>
                     {match.awayTeam.name}
                   </span>
-                  <span className="font-display text-2xl font-bold tabular-nums leading-none text-[#141413]">
+                  <span className="font-display text-2xl font-bold tabular-nums leading-none text-[#F2F1EC]">
                     {match.status === 'scheduled' ? '–' : match.awayScore}
                   </span>
                 </div>
               </div>
 
-              <div className="pt-2.5 border-t border-[#E2E1DB] flex items-center justify-between text-xs">
-                <span className="text-[#787771] truncate">{match.venue}</span>
+              <div className="pt-2.5 border-t border-[#2C2D28] flex items-center justify-between text-xs">
+                <span className="text-[#8A8982] truncate">{match.venue}</span>
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onOpenScorekeeper(match.id);
                   }}
-                  className="text-[#14532D] hover:underline font-medium shrink-0 ml-2"
+                  className="text-[#6EE7B7] hover:underline font-medium shrink-0 ml-2"
                 >
                   Scorekeeper
                 </button>

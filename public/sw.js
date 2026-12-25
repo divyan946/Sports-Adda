@@ -1,5 +1,5 @@
 // Apex Pitch Group Progressive Web App Service Worker
-const CACHE_NAME = 'apex-pitch-group-v1';
+const CACHE_NAME = 'apex-pitch-group-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -46,6 +46,7 @@ self.addEventListener('fetch', (event) => {
 
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+  if (requestUrl.pathname.startsWith('/api/')) return;
 
   // Network-first for navigation so local dev/Go Live always gets fresh HTML
   if (event.request.mode === 'navigate') {

@@ -127,21 +127,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141413]/45">
-      <div className="bg-white border border-[#E2E1DB] w-full max-w-xl rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
-        <div className="px-5 py-4 border-b border-[#E2E1DB] flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+      <div className="bg-[#171815] border border-[#2C2D28] w-full max-w-xl rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="px-5 py-4 border-b border-[#2C2D28] flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-[#141413]">
+            <h2 className="text-sm font-semibold text-[#F2F1EC]">
               {authMode === 'login' ? 'Sign in to Apex Pitch Group' : 'Create Digital Sports ID'}
             </h2>
-            <p className="text-xs text-[#787771]">Local session switcher for demonstration</p>
+            <p className="text-xs text-[#8A8982]">Local session switcher for demonstration</p>
           </div>
-          <button type="button" onClick={onClose} className="p-1 text-[#787771] hover:text-[#141413]">
+          <button type="button" onClick={onClose} className="p-1 text-[#8A8982] hover:text-[#F2F1EC]">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="px-5 pt-3 border-b border-[#E2E1DB] flex gap-4 text-xs">
+        <div className="px-5 pt-3 border-b border-[#2C2D28] flex gap-4 text-xs">
           <button
             type="button"
             onClick={() => {
@@ -150,8 +150,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }}
             className={`pb-2.5 font-medium border-b-2 transition-colors ${
               authMode === 'login'
-                ? 'border-[#14532D] text-[#141413]'
-                : 'border-transparent text-[#787771] hover:text-[#141413]'
+                ? 'border-[#2F855A] text-[#F2F1EC]'
+                : 'border-transparent text-[#8A8982] hover:text-[#F2F1EC]'
             }`}
           >
             Sign in
@@ -164,8 +164,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }}
             className={`pb-2.5 font-medium border-b-2 transition-colors ${
               authMode === 'signup'
-                ? 'border-[#14532D] text-[#141413]'
-                : 'border-transparent text-[#787771] hover:text-[#141413]'
+                ? 'border-[#2F855A] text-[#F2F1EC]'
+                : 'border-transparent text-[#8A8982] hover:text-[#F2F1EC]'
             }`}
           >
             Create account
@@ -174,7 +174,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         <div className="p-5 overflow-y-auto space-y-5 text-xs">
           {errorMsg && (
-            <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-md text-[#B91C1C]">
+            <div className="p-3 bg-[#2D1616] border border-[#7F1D1D] rounded-md text-[#FCA5A5]">
               {errorMsg}
             </div>
           )}
@@ -182,7 +182,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {authMode === 'login' ? (
             <>
               <div className="space-y-2">
-                <p className="font-medium text-[#575652]">Quick switch account</p>
+                <p className="font-medium text-[#A8A79F]">Quick switch account</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {Object.entries(MOCK_USER_PROFILES).map(([key, profile]) => {
                     const isCurrent = currentUser?.role === profile.role;
@@ -193,14 +193,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         onClick={() => handleQuickDemoLogin(key)}
                         className={`p-2.5 rounded-md border text-left flex items-center gap-2.5 transition-colors ${
                           isCurrent
-                            ? 'bg-[#EEF5F0] border-[#14532D]'
-                            : 'bg-white border-[#E2E1DB] hover:bg-[#F5F5F0]'
+                            ? 'bg-[#13251C] border-[#2F855A]'
+                            : 'bg-[#171815] border-[#2C2D28] hover:bg-[#1F201C]'
                         }`}
                       >
                         <Avatar name={profile.name} size="sm" />
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#141413] truncate">{profile.name}</p>
-                          <p className="text-[11px] text-[#787771] capitalize">
+                          <p className="font-semibold text-[#F2F1EC] truncate">{profile.name}</p>
+                          <p className="text-[11px] text-[#8A8982] capitalize">
                             {profile.role} · {profile.tier}
                           </p>
                         </div>
@@ -210,30 +210,30 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
               </div>
 
-              <form onSubmit={handleLoginSubmit} className="space-y-3.5 pt-3 border-t border-[#E2E1DB]">
+              <form onSubmit={handleLoginSubmit} className="space-y-3.5 pt-3 border-t border-[#2C2D28]">
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Email or Sports ID</label>
+                  <label className="font-medium text-[#A8A79F] block">Email or Sports ID</label>
                   <input
                     type="text"
                     value={loginIdentifier}
                     onChange={(e) => setLoginIdentifier(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Password</label>
+                  <label className="font-medium text-[#A8A79F] block">Password</label>
                   <div className="relative">
-                    <Lock className="w-3.5 h-3.5 text-[#787771] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-3.5 h-3.5 text-[#8A8982] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
-                      className="w-full bg-white border border-[#E2E1DB] rounded-md pl-8 pr-9 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                      className="w-full bg-[#171815] border border-[#2C2D28] rounded-md pl-8 pr-9 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#787771] hover:text-[#141413]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8A8982] hover:text-[#F2F1EC]"
                     >
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -242,7 +242,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2.5 bg-[#14532D] hover:bg-[#166534] text-white font-medium rounded-md flex items-center justify-center gap-1.5 disabled:opacity-60"
+                  className="w-full py-2.5 bg-[#2F855A] hover:bg-[#276E4B] text-white font-medium rounded-md flex items-center justify-center gap-1.5 disabled:opacity-60"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Signing in...' : 'Sign in'}</span>
@@ -252,7 +252,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           ) : (
             <form onSubmit={handleSignUpSubmit} className="space-y-4">
               <div className="space-y-2">
-                <p className="font-medium text-[#575652]">Select role</p>
+                <p className="font-medium text-[#A8A79F]">Select role</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {ROLE_OPTIONS.map((r) => (
                     <button
@@ -261,12 +261,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       onClick={() => setSignupRole(r.role)}
                       className={`p-2.5 rounded-md border text-left transition-colors ${
                         signupRole === r.role
-                          ? 'bg-[#EEF5F0] border-[#14532D]'
-                          : 'bg-white border-[#E2E1DB] hover:bg-[#F5F5F0]'
+                          ? 'bg-[#13251C] border-[#2F855A]'
+                          : 'bg-[#171815] border-[#2C2D28] hover:bg-[#1F201C]'
                       }`}
                     >
-                      <p className="font-semibold text-[#141413]">{r.title}</p>
-                      <p className="text-[11px] text-[#787771] mt-0.5 leading-snug">{r.desc}</p>
+                      <p className="font-semibold text-[#F2F1EC]">{r.title}</p>
+                      <p className="text-[11px] text-[#8A8982] mt-0.5 leading-snug">{r.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -274,49 +274,49 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Full name</label>
+                  <label className="font-medium text-[#A8A79F] block">Full name</label>
                   <input
                     type="text"
                     required
                     value={signupName}
                     onChange={(e) => setSignupName(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Email</label>
+                  <label className="font-medium text-[#A8A79F] block">Email</label>
                   <input
                     type="email"
                     required
                     value={signupEmail}
                     onChange={(e) => setSignupEmail(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Phone</label>
+                  <label className="font-medium text-[#A8A79F] block">Phone</label>
                   <input
                     type="tel"
                     value={signupPhone}
                     onChange={(e) => setSignupPhone(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Club or school</label>
+                  <label className="font-medium text-[#A8A79F] block">Club or school</label>
                   <input
                     type="text"
                     value={signupOrg}
                     onChange={(e) => setSignupOrg(e.target.value)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Primary sport</label>
+                  <label className="font-medium text-[#A8A79F] block">Primary sport</label>
                   <select
                     value={signupSport}
                     onChange={(e) => setSignupSport(e.target.value as SportType)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   >
                     {Object.entries(SPORT_CONFIGS).map(([key, cfg]) => (
                       <option key={key} value={key}>
@@ -326,11 +326,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="font-medium text-[#575652] block">Tier</label>
+                  <label className="font-medium text-[#A8A79F] block">Tier</label>
                   <select
                     value={signupTier}
                     onChange={(e) => setSignupTier(e.target.value as OrgTier)}
-                    className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 text-[#141413] focus:outline-none focus:border-[#14532D]"
+                    className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                   >
                     <option value="youth">Youth league</option>
                     <option value="school">School athletics</option>
@@ -340,20 +340,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="font-medium text-[#575652] block">UPI handle (optional)</label>
+                <label className="font-medium text-[#A8A79F] block">UPI handle (optional)</label>
                 <input
                   type="text"
                   value={signupUpi}
                   onChange={(e) => setSignupUpi(e.target.value)}
                   placeholder="name@okhdfcbank"
-                  className="w-full bg-white border border-[#E2E1DB] rounded-md px-3 py-2 font-mono text-[#141413] focus:outline-none focus:border-[#14532D]"
+                  className="w-full bg-[#171815] border border-[#2C2D28] rounded-md px-3 py-2 font-mono text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 bg-[#14532D] hover:bg-[#166534] text-white font-medium rounded-md flex items-center justify-center gap-1.5 disabled:opacity-60"
+                className="w-full py-2.5 bg-[#2F855A] hover:bg-[#276E4B] text-white font-medium rounded-md flex items-center justify-center gap-1.5 disabled:opacity-60"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>{isSubmitting ? 'Creating pass...' : 'Issue Sports ID'}</span>

@@ -52,18 +52,18 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141413]/45">
-      <div className="bg-white border border-[#E2E1DB] w-full max-w-md rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
-        <div className="px-5 py-3.5 border-b border-[#E2E1DB] flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+      <div className="bg-[#171815] border border-[#2C2D28] w-full max-w-md rounded-lg shadow-[0_16px_48px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="px-5 py-3.5 border-b border-[#2C2D28] flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-[#141413]">Digital Sports ID</h2>
-            <p className="text-[11px] text-[#787771]">Venue accreditation and gate pass</p>
+            <h2 className="text-sm font-semibold text-[#F2F1EC]">Digital Sports ID</h2>
+            <p className="text-[11px] text-[#8A8982]">Venue accreditation and gate pass</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1 text-[#787771] hover:text-[#141413]"
+            className="p-1 text-[#8A8982] hover:text-[#F2F1EC]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -71,8 +71,8 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
 
         <div className="p-5 overflow-y-auto space-y-4">
           {/* Clean printed-pass card */}
-          <div className="rounded-lg border border-[#141413] bg-[#141413] text-white p-5 space-y-4">
-            <div className="flex items-start justify-between border-b border-[#2E2D2B] pb-3">
+          <div className="rounded-lg border border-[#3E4039] bg-[#0B0C0A] text-white p-5 space-y-4">
+            <div className="flex items-start justify-between border-b border-[#2C2D28] pb-3">
               <div>
                 <p className="font-display text-lg font-bold tracking-wider uppercase leading-none">
                   Apex Pitch Group
@@ -100,12 +100,12 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
                   <p className="text-[11px] text-[#A8A7A0] truncate mt-0.5">{sportConfig.name}</p>
                 </div>
               </div>
-              <div className="bg-white p-1.5 rounded shrink-0">
-                <QrCode className="w-11 h-11 text-[#141413]" />
+              <div className="bg-[#171815] p-1.5 rounded shrink-0">
+                <QrCode className="w-11 h-11 text-[#F2F1EC]" />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#2E2D2B] space-y-1.5 text-[11px]">
+            <div className="pt-3 border-t border-[#2C2D28] space-y-1.5 text-[11px]">
               <div className="flex justify-between gap-3">
                 <span className="text-[#A8A7A0]">Organization</span>
                 <span className="text-white text-right truncate">{user.organizationName}</span>
@@ -134,23 +134,23 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
             <button
               type="button"
               onClick={handleDownloadPass}
-              className="py-2 px-3 rounded-md bg-white hover:bg-[#F5F5F0] border border-[#E2E1DB] text-xs font-medium text-[#141413] flex items-center justify-center gap-1.5"
+              className="py-2 px-3 rounded-md bg-[#171815] hover:bg-[#1F201C] border border-[#2C2D28] text-xs font-medium text-[#F2F1EC] flex items-center justify-center gap-1.5"
             >
-              <Download className="w-3.5 h-3.5 text-[#575652]" />
+              <Download className="w-3.5 h-3.5 text-[#A8A79F]" />
               <span>{isDownloading ? 'Exporting...' : 'Save pass'}</span>
             </button>
             <button
               type="button"
               onClick={onSwitchUser}
-              className="py-2 px-3 rounded-md bg-white hover:bg-[#F5F5F0] border border-[#E2E1DB] text-xs font-medium text-[#141413] flex items-center justify-center gap-1.5"
+              className="py-2 px-3 rounded-md bg-[#171815] hover:bg-[#1F201C] border border-[#2C2D28] text-xs font-medium text-[#F2F1EC] flex items-center justify-center gap-1.5"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-[#575652]" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#A8A79F]" />
               <span>Switch account</span>
             </button>
           </div>
 
           {user.bio && (
-            <p className="text-xs text-[#575652] leading-relaxed border-t border-[#E2E1DB] pt-3">
+            <p className="text-xs text-[#A8A79F] leading-relaxed border-t border-[#2C2D28] pt-3">
               {user.bio}
             </p>
           )}
@@ -161,7 +161,7 @@ export const IdentityCardModal: React.FC<IdentityCardModalProps> = ({
               onSignOut();
               onClose();
             }}
-            className="w-full py-2 rounded-md border border-[#E2E1DB] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-medium text-[#B91C1C] flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2 rounded-md border border-[#2C2D28] hover:bg-[#2D1616] hover:border-[#7F1D1D] text-xs font-medium text-[#FCA5A5] flex items-center justify-center gap-1.5 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign out</span>

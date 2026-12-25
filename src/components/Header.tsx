@@ -49,19 +49,19 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenInstallApp,
 }) => {
   return (
-    <header className="sticky top-0 z-40 w-full bg-white border-b border-[#E2E1DB]">
+    <header className="sticky top-0 z-40 w-full bg-[#171815] border-b border-[#2C2D28]">
       <div className="max-w-[1380px] mx-auto px-4 lg:px-7 h-14 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6 min-w-0">
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-7 h-7 rounded bg-[#14532D] text-white font-display font-bold text-sm flex items-center justify-center tracking-wide">
+            <div className="w-7 h-7 rounded bg-[#2F855A] text-white font-display font-bold text-sm flex items-center justify-center tracking-wide">
               AP
             </div>
-            <span className="font-semibold text-[15px] tracking-tight text-[#141413] whitespace-nowrap">
+            <span className="font-semibold text-[15px] tracking-tight text-[#F2F1EC] whitespace-nowrap">
               Apex Pitch Group
             </span>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-1 border-l border-[#E2E1DB] pl-5 overflow-x-auto">
+          <nav className="hidden lg:flex items-center gap-1 border-l border-[#2C2D28] pl-5 overflow-x-auto">
             {SPORTS_LIST.map((sport) => {
               const isSelected = currentSport === sport.id;
               return (
@@ -72,8 +72,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => onSportChange(sport.id)}
                   className={`px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     isSelected
-                      ? 'bg-[#14532D] text-white'
-                      : 'text-[#575652] hover:text-[#141413] hover:bg-[#EFEFE9]'
+                      ? 'bg-[#2F855A] text-white'
+                      : 'text-[#A8A79F] hover:text-[#F2F1EC] hover:bg-[#252621]'
                   }`}
                 >
                   {sport.label}
@@ -84,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="hidden md:flex items-center bg-[#F5F5F0] border border-[#E2E1DB] rounded p-0.5">
+          <div className="hidden md:flex items-center bg-[#0F100E] border border-[#2C2D28] rounded p-0.5">
             {TIER_LIST.map((tier) => (
               <button
                 key={tier.id}
@@ -93,8 +93,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => onTierChange(tier.id)}
                 className={`px-2 py-1 rounded-sm text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                   currentTier === tier.id
-                    ? 'bg-white text-[#141413] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                    : 'text-[#575652] hover:text-[#141413]'
+                    ? 'bg-[#171815] text-[#F2F1EC] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    : 'text-[#A8A79F] hover:text-[#F2F1EC]'
                 }`}
               >
                 {tier.label}
@@ -106,11 +106,11 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-live-matches-btn"
             type="button"
             onClick={onOpenLiveScores}
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E1DB] bg-white hover:bg-[#F5F5F0] text-xs font-medium text-[#141413] whitespace-nowrap shrink-0"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#2C2D28] bg-[#171815] hover:bg-[#1F201C] text-xs font-medium text-[#F2F1EC] whitespace-nowrap shrink-0"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C]" />
             <span>Live</span>
-            <span className="font-mono tabular-nums text-[#B91C1C]">{liveMatchesCount}</span>
+            <span className="font-mono tabular-nums text-[#FCA5A5]">{liveMatchesCount}</span>
           </button>
 
           <select
@@ -118,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
             value={currentRole}
             onChange={(e) => onRoleChange(e.target.value as UserRole)}
             aria-label="Current User Role"
-            className="hidden xl:block bg-white border border-[#E2E1DB] rounded px-2.5 py-1.5 text-xs font-medium text-[#141413] focus:outline-none focus:border-[#14532D]"
+            className="hidden xl:block bg-[#171815] border border-[#2C2D28] rounded px-2.5 py-1.5 text-xs font-medium text-[#F2F1EC] focus:outline-none focus:border-[#2F855A]"
           >
             <option value="admin">Admin</option>
             <option value="coach">Coach</option>
@@ -131,10 +131,10 @@ export const Header: React.FC<HeaderProps> = ({
             id="install-app-header-btn"
             type="button"
             onClick={onOpenInstallApp}
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E1DB] bg-white hover:bg-[#F5F5F0] text-xs font-medium text-[#141413] whitespace-nowrap shrink-0"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#2C2D28] bg-[#171815] hover:bg-[#1F201C] text-xs font-medium text-[#F2F1EC] whitespace-nowrap shrink-0"
             title="Install app on this device"
           >
-            <Download className="w-3.5 h-3.5 text-[#575652]" />
+            <Download className="w-3.5 h-3.5 text-[#A8A79F]" />
             <span className="hidden md:inline">Install</span>
           </button>
 
@@ -143,20 +143,20 @@ export const Header: React.FC<HeaderProps> = ({
               id="header-user-identity-pass-btn"
               type="button"
               onClick={onOpenIdentityPass}
-              className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded border border-[#E2E1DB] bg-white hover:bg-[#F5F5F0] text-xs whitespace-nowrap shrink-0"
+              className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded border border-[#2C2D28] bg-[#171815] hover:bg-[#1F201C] text-xs whitespace-nowrap shrink-0"
               title="Open Digital Sports ID"
             >
               <Avatar name={currentUser.name} size="xs" />
-              <span className="hidden sm:inline font-medium text-[#141413] max-w-[110px] truncate">
+              <span className="hidden sm:inline font-medium text-[#F2F1EC] max-w-[110px] truncate">
                 {currentUser.name}
               </span>
-              <QrCode className="w-3.5 h-3.5 text-[#575652]" />
+              <QrCode className="w-3.5 h-3.5 text-[#A8A79F]" />
             </button>
           ) : (
             <button
               type="button"
               onClick={() => onOpenAuth('login')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#14532D] hover:bg-[#166534] text-white text-xs font-medium whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#2F855A] hover:bg-[#276E4B] text-white text-xs font-medium whitespace-nowrap shrink-0"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Sign in</span>
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Compact mobile sport switcher strip */}
-      <div className="lg:hidden border-t border-[#E2E1DB] bg-[#F5F5F0] px-4 py-1.5 flex items-center gap-1 overflow-x-auto">
+      <div className="lg:hidden border-t border-[#2C2D28] bg-[#0F100E] px-4 py-1.5 flex items-center gap-1 overflow-x-auto">
         {SPORTS_LIST.map((sport) => {
           const isSelected = currentSport === sport.id;
           return (
@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => onSportChange(sport.id)}
               className={`px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap shrink-0 ${
-                isSelected ? 'bg-[#14532D] text-white' : 'text-[#575652]'
+                isSelected ? 'bg-[#2F855A] text-white' : 'text-[#A8A79F]'
               }`}
             >
               {sport.label}

@@ -79,9 +79,25 @@ Open **[http://localhost:3000](http://localhost:3000)** in Chrome, Edge, Safari,
 
 ---
 
+## 🍃 MongoDB Database Setup (Optional)
+
+The backend (`server.ts` + `server/models.ts`) uses **Express + Mongoose (MongoDB)**. If `MONGODB_URI` is not set, the app runs smoothly using offline browser `localStorage` fallback.
+
+1. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Set your connection string inside `.env`:
+   - **Local MongoDB:** `MONGODB_URI=mongodb://127.0.0.1:27017/apex_pitch_group`
+   - **MongoDB Atlas (Free Cloud Cluster):** `MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/apex_pitch_group`
+3. Run `npm run dev` — you will see `MongoDB connected: apex_pitch_group` in the terminal, and **Academic Hub**, **IoT Telemetry** time-series packets, and **RFID gate scans** will persist directly to MongoDB.
+
+---
+
 ## 🛠️ Available Scripts
 
-- `npm run dev` - Starts the Vite local development server on port 3000.
+- `npm run dev` - Starts the Express + Vite full-stack dev server on port 3000 (`tsx server.ts`).
+- `npm start` - Starts the production Node server (`node server.ts`, run `npm run build` first).
 - `npm run build` - Builds the optimized production static files into the `dist/` directory.
 - `npm run preview` - Previews the production build locally.
 - `npm run lint` - Runs TypeScript type checking (`tsc --noEmit`).
